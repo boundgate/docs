@@ -2577,7 +2577,7 @@ VPN in the administrator's profile.</p>
 <h2 id="common-features">Common features<a class="headerlink" href="#common-features" title="Permanent link">&para;</a></h2>
 <p>The monitors use the same list as the configuration pages:</p>
 <ul>
-<li><strong>Summary cards</strong> at the top count the tunnels or peers per state and per
+<li><strong>Summary cards</strong> at the top of the IPsec and WireGuard monitors count the tunnels or peers per state and per
   age (uptime or handshake age). Clicking an entry of a card filters the list
   to it; clicking it again removes the filter.</li>
 <li><strong>Search and filters</strong>: the search field searches all columns, or one
@@ -2675,6 +2675,7 @@ tunnel address, public address, traffic and uptime. <strong>Disconnect</strong> 
 user's session. <strong>Export JSON</strong> saves the raw state of all tunnels.</p>
 <p>See <a href="../ipsec/">IPsec</a> for the configuration.</p>
 <h2 id="openvpn-monitor">OpenVPN Monitor<a class="headerlink" href="#openvpn-monitor" title="Permanent link">&para;</a></h2>
+<p><img alt="Dashboard &gt; OpenVPN Monitor" src="../../../assets/screenshots/vpn-monitors/openvpn-monitor.png" /></p>
 <p>The monitor shows one row per connected user or peer of each server
 instance, one row per client instance, and one <em>Listening</em> row for a server
 without connections. <strong>By instance</strong> groups the rows; <strong>List</strong> shows them
@@ -2729,7 +2730,7 @@ flat.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>End Session</strong> disconnects the selected users or peers after a
+<p><strong>OpenVPN</strong> in the toolbar opens <strong>VPN &gt; OpenVPN</strong>. <strong>End Session</strong> disconnects the selected users or peers after a
 confirmation. The client is told to exit rather than reconnect, and the user's
 mapping in the Firewall User Monitor ends at once.</p>
 <p>See <a href="../openvpn/">OpenVPN</a> for the configuration.</p>
