@@ -352,3 +352,6 @@ office* (Branch-Office → Internal and port4 (DMZ)). See
 - [Local-In Policy](local-in-policy.md): traffic to the firewall itself
 - [Interfaces & Zones](interfaces-zones.md), [SD-WAN](sd-wan.md) and [Routing](routing.md): the interfaces a policy names and how the outgoing interface is chosen
 - [Traffic Shaping](traffic-shaping.md): bandwidth limits and priorities for the traffic a policy accepts
+- [Load Balancing](load-balancing.md): virtual servers as the destination of a policy
+- [Diagnostics](diagnostics.md#debug-flow): Debug Flow traces a packet through the policies
+- [DHCP](dhcp.md#reservations-and-devices): device address objects from DHCP reservations

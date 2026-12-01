@@ -315,3 +315,5 @@ within five minutes is blocked for an hour on both interfaces.
 - [Objects](objects.md): addresses, services and schedules used in policies
 - [Geo Blocking](security-profiles/geo-blocking.md): country profiles
 - [Monitoring & Logs](../monitoring-logs.md): Local Traffic and Security logs
+- [DHCP](dhcp.md) and [DNS](dns.md): the services behind the implicit rows
+- [Diagnostics](diagnostics.md#debug-flow): Debug Flow shows which rule handles a packet

@@ -395,3 +395,5 @@ after the member has been alive again for a minute.
 - [Firewall Policy](firewall-policy.md)
 - [NAT](central-snat.md)
 - [Objects](objects.md)
+- [Traffic Shaping](traffic-shaping.md)
+- [Diagnostics](diagnostics.md#ping-traceroute-and-dns-lookup): ping and traceroute through a chosen member

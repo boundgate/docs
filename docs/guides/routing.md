@@ -304,3 +304,4 @@ their hit counts and active sessions.
 - [Firewall Policy](firewall-policy.md)
 - [IPsec VPN](vpn/ipsec.md)
 - [Objects](objects.md)
+- [Diagnostics](diagnostics.md#route-lookup): Route Lookup for a destination

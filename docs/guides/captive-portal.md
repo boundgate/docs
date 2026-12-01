@@ -257,3 +257,4 @@ matched by the user-based policy.
 - [User identity](users-authentication/user-identity.md)
 - [Interfaces & Zones](interfaces-zones.md)
 - [Firewall Policy](firewall-policy.md)
+- [DHCP](dhcp.md#captive-portal-uri-option-114): the captive portal URI handed out by DHCP

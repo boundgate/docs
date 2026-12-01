@@ -454,3 +454,6 @@ Addresses.
 - [NAT](central-snat.md): NAT modes, Central SNAT rules
 - [Interfaces & Zones](interfaces-zones.md): interface networks and DHCP reservations
 - [Geo Blocking](security-profiles/geo-blocking.md): country profiles
+- [Load Balancing](load-balancing.md): virtual servers, which publish several real servers on one address
+- [DNS](dns.md#split-dns-for-a-published-web-server): internal names for a published server
+- [Traffic Shaping](traffic-shaping.md): internet services in shaping policies
