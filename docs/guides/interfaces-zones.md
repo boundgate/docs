@@ -142,7 +142,7 @@ configured as [Local-In Policy](local-in-policy.md).
 | Default gateway | **Same as Interface IP** or a specified address. |
 | DNS server | **Same as System DNS**, **Same as Interface IP** or specified addresses. |
 | Lease time (s) | Validity of a lease in seconds. |
-| IP Address Assignment Rules | Fixed addresses for known clients. **Add from DHCP Client List** creates a rule from a current lease. The implicit last rule assigns addresses from the range to unknown clients. |
+| Client Address Rules | Fixed addresses for known clients. **Add from Current Leases** creates a rule from a current lease. The implicit last rule assigns addresses from the range to unknown clients. |
 
 The leases are shown under **Dashboard > DHCP Monitor**.
 

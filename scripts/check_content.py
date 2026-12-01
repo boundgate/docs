@@ -13,6 +13,11 @@ Fails (exit 1) when a tracked text file contains:
 * any token whose SHA-256 is listed in scripts/denylist.sha256 (names that
   must never be published; stored as hashes so the list itself discloses
   nothing);
+* a phrase whose normalised form is listed in scripts/copied-text.deny
+  (wording of the reference firewall's GUI and documentation, rewritten
+  once in our own words; stored as "<word count> <sha256>" so the list does
+  not republish it; normalised: lower case, runs of other characters than
+  a-z and 0-9 replaced by one space);
 * the upstream project name outside the files in UPSTREAM_NAME_ALLOWED.
 
 Usage: python3 scripts/check_content.py [paths...]   (default: whole repository)
@@ -64,6 +69,7 @@ IPV6_ALLOWED_NETS = [ipaddress.ip_network(n) for n in ("2001:db8::/32", "fe80::/
 PRIVATE_TLD = re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:internal|lan|corp|localdomain)\b", re.IGNORECASE)
 
 TOKEN = re.compile(r"[a-z0-9][a-z0-9._-]*[a-z0-9]", re.IGNORECASE)
+WORD = re.compile(r"[a-z0-9]+")
 
 
 def load_denylist() -> set[str]:
@@ -75,6 +81,32 @@ def load_denylist() -> set[str]:
             if line and not line.startswith("#"):
                 hashes.add(line.split()[0].lower())
     return hashes
+
+
+def load_copied_phrases() -> dict[int, set[str]]:
+    path = ROOT / "scripts" / "copied-text.deny"
+    phrases: dict[int, set[str]] = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line:
+                count, digest = line.split()
+                phrases.setdefault(int(count), set()).add(digest.lower())
+    return phrases
+
+
+def copied_phrase_lines(text: str, phrases: dict[int, set[str]]) -> list[int]:
+    """Line numbers where a denylisted phrase starts (the text is one word stream, so a phrase
+    split over two lines or interrupted by markup is found as well)."""
+    lower = text.lower()
+    matches = list(WORD.finditer(lower))
+    words = [m.group(0) for m in matches]
+    lines = []
+    for count, digests in phrases.items():
+        for i in range(len(words) - count + 1):
+            if hashlib.sha256(" ".join(words[i:i + count]).encode()).hexdigest() in digests:
+                lines.append(lower.count("\n", 0, matches[i].start()) + 1)
+    return sorted(lines)
 
 
 def tracked_files() -> list[pathlib.Path]:
@@ -111,15 +143,16 @@ def token_hashes(token: str) -> list[str]:
     return [hashlib.sha256(v.encode()).hexdigest() for v in variants if v]
 
 
-def check_file(path: pathlib.Path, denylist: set[str]) -> list[str]:
+def check_file(path: pathlib.Path, denylist: set[str], phrases: dict[int, set[str]]) -> list[str]:
     rel = path.relative_to(ROOT).as_posix()
-    if rel in SKIP_FILES or path.suffix.lower() not in TEXT_SUFFIXES or rel == "scripts/denylist.sha256":
+    if rel in SKIP_FILES or path.suffix.lower() not in TEXT_SUFFIXES or rel in ("scripts/denylist.sha256", "scripts/copied-text.deny"):
         return []
     try:
         text = path.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
         return []
-    problems = []
+    problems = [f"{rel}:{n}: wording copied from another product, write it in our own words"
+                for n in copied_phrase_lines(text, phrases)]
     for lineno, line in enumerate(text.splitlines(), 1):
         where = f"{rel}:{lineno}"
         for pat in VENDOR_PATTERNS:
@@ -147,11 +180,12 @@ def check_file(path: pathlib.Path, denylist: set[str]) -> list[str]:
 
 def main(argv: list[str]) -> int:
     denylist = load_denylist()
+    phrases = load_copied_phrases()
     files = [pathlib.Path(a).resolve() for a in argv] if argv else tracked_files()
     problems = []
     for f in files:
         if f.is_file():
-            problems.extend(check_file(f, denylist))
+            problems.extend(check_file(f, denylist, phrases))
     for p in problems:
         print(p)
     if problems:

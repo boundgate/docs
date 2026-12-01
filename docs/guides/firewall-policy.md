@@ -92,11 +92,11 @@ or security events only, a DENY policy logs the traffic it blocks.
 
 ## The policy list
 
-![Firewall Policy list in Interface Pair View](../assets/screenshots/firewall-policy/policy-list.png)
+![Firewall Policy list grouped by interface pair](../assets/screenshots/firewall-policy/policy-list.png)
 
 The list has two views, selected with the view button next to **Export**:
 
-- **Interface Pair View** groups the policies under a heading per
+- **Grouped by Interface Pair** puts the policies under a heading per
   incoming and outgoing interface pair, for example
   *Internal → port4 (DMZ)*. The number after the heading is the number of
   policies in the group. Within a group, policies keep their global order.
@@ -322,14 +322,15 @@ office* (Branch-Office → Internal and port4 (DMZ)). See
 - **Logs:** **Show matching logs** in the context menu or **View matching
   logs** in the editor opens **Log & Report > Forward Traffic** with the
   sessions the policy handled.
-- **Policy match:** the **Policy match** button above the list opens a tool
-  that finds the policy a given connection would match. Enter the incoming
-  interface, protocol, source, destination and, if needed, ports; the
-  outgoing interface is taken from the routing table unless it is set. The
-  result names the matching policy and lists every policy above it with the
-  reason it did not match. **Show in list** jumps to the policy.
+- **Policy match:** the **Policy match** button above the list opens the
+  **Policy Test**, which finds the policy a given connection would match.
+  Enter the incoming interface, protocol, source, destination and, if
+  needed, ports; the outgoing interface is taken from the routing table
+  unless it is set. The result names the matching policy and lists every
+  policy above it with the reason it did not match. **Show in list** jumps
+  to the policy.
 
-![Policy match tool with a connection that only the Implicit Deny matches](../assets/screenshots/firewall-policy/policy-match.png)
+![Policy Test with a connection that only the Implicit Deny matches](../assets/screenshots/firewall-policy/policy-match.png)
 
 ## Limitations
 
