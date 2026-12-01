@@ -1214,6 +1214,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Phase 2 selectors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-selectors-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the selectors do
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enter-the-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enter the selectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -3146,6 +3174,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. Phase 2 selectors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-selectors-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the selectors do
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enter-the-selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enter the selectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -3413,8 +3469,8 @@ used by this tunnel.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
 <p>Three things together make traffic flow through a site-to-site tunnel:</p>
 <ol>
-<li><strong>The tunnel</strong> authenticates the two gateways and negotiates the keys. Its
-   phase 2 selectors name the networks on both sides.</li>
+<li><strong>The tunnel</strong> authenticates the two gateways and negotiates the keys.
+   Its phase 2 selectors are the networks the two gateways agree to carry.</li>
 <li><strong>A static route</strong> for each remote network, with the tunnel interface as
    interface, sends the traffic into the tunnel.</li>
 <li><strong>Firewall policies</strong> allow the traffic, one for each direction.</li>
@@ -3433,10 +3489,19 @@ used by this tunnel.</p>
 <p>The tunnel comes up when the first packet is routed into it, or right after
 it is saved when <strong>Auto-negotiate</strong> is on. Either gateway can start it.</p>
 <h2 id="configuration-example">Configuration example<a class="headerlink" href="#configuration-example" title="Permanent link">¶</a></h2>
+<p>Steps 1 to 3 fill in the three sections of one editor, which is saved at the
+end of step 3. Steps 4 and 5 add the route and the policies that make
+traffic use the tunnel; step 6 is the matching configuration of the remote
+gateway.</p>
 <h3 id="1-create-the-tunnel-network">1. Create the tunnel: Network<a class="headerlink" href="#1-create-the-tunnel-network" title="Permanent link">¶</a></h3>
-<p>Go to <strong>VPN &gt; IPsec Tunnels</strong>, click <strong>Create New</strong> and fill in the general
+<p>Create the tunnel and tell it which peer to reach and from which interface.
+Go to <strong>VPN &gt; IPsec Tunnels</strong>, click <strong>Create New</strong> and fill in the general
 settings and the <strong>Network</strong> section.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-network.png" data-title="Site-to-site tunnel Branch-Office: general and network settings" data-desc-position="bottom"><img alt="Site-to-site tunnel Branch-Office: general and network settings" src="../../../../assets/screenshots/ipsec/s2s-network.png"></a></p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-network.png" data-title="Tunnel editor of Branch-Office: general settings and Network section" data-desc-position="bottom"><img alt="Tunnel editor of Branch-Office: general settings and Network section" src="../../../../assets/screenshots/ipsec/s2s-network.png"></a>
+<br>
+<figcaption><strong>VPN &gt; IPsec Tunnels</strong>, editor of <em>Branch-Office</em>: general settings and the <strong>Network</strong> section</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -3459,15 +3524,15 @@ settings and the <strong>Network</strong> section.</p>
 </tr>
 <tr>
 <td>IP Version</td>
-<td>IP version of the outer addresses (the gateways). The traffic inside can be IPv4, IPv6 or both, set by the phase 2 selectors.</td>
+<td>IP version of the outer addresses (the gateways). The traffic inside can be IPv4, IPv6 or both, set by the phase 2 selectors. Example: IPv4.</td>
 </tr>
 <tr>
 <td>Remote Gateway</td>
-<td><strong>Static IP Address</strong>: the peer has a fixed address. <strong>Dynamic DNS</strong>: the peer is found by its host name, which the firewall resolves when it connects. <strong>Dialup User</strong> creates a <a href="../remote-access/">remote access</a> tunnel instead.</td>
+<td><strong>Static IP Address</strong>: the peer has a fixed address. <strong>Dynamic DNS</strong>: the peer is found by its host name, which the firewall resolves when it connects. <strong>Dialup User</strong> creates a <a href="../remote-access/">remote access</a> tunnel instead. Example: Static IP Address.</td>
 </tr>
 <tr>
 <td>IP Address</td>
-<td>Static IP Address: the peer's address, for example 203.0.113.50.</td>
+<td>Static IP Address: the peer's address. Example: 203.0.113.50.</td>
 </tr>
 <tr>
 <td>Dynamic DNS</td>
@@ -3479,11 +3544,11 @@ settings and the <strong>Network</strong> section.</p>
 </tr>
 <tr>
 <td>Local Gateway</td>
-<td><strong>Interface Address</strong>, or <strong>Specify</strong> another address of the outgoing interface (<strong>Local Address</strong>), for example a second public address.</td>
+<td><strong>Interface Address</strong>, or <strong>Specify</strong> another address of the outgoing interface (<strong>Local Address</strong>), for example a second public address. Example: Interface Address.</td>
 </tr>
 <tr>
 <td>NAT Traversal</td>
-<td><strong>Enable</strong>: UDP encapsulation when NAT is detected. <strong>Forced</strong>: always.</td>
+<td><strong>Enable</strong>: UDP encapsulation when NAT is detected. <strong>Forced</strong>: always. Example: Enable.</td>
 </tr>
 <tr>
 <td>Dead Peer Detection</td>
@@ -3507,8 +3572,17 @@ settings and the <strong>Network</strong> section.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Result:</strong> the Network section names the peer 203.0.113.50 and the
+interface port2 (WAN). Nothing is saved yet; continue in the same editor.</p>
 <h3 id="2-authentication-and-phase-1">2. Authentication and phase 1<a class="headerlink" href="#2-authentication-and-phase-1" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-authentication.png" data-title="Authentication and phase 1 proposal" data-desc-position="bottom"><img alt="Authentication and phase 1 proposal" src="../../../../assets/screenshots/ipsec/s2s-authentication.png"></a></p>
+<p>Choose how the two gateways prove their identity and which algorithms
+protect the IKE SA, in the <strong>Authentication</strong> and <strong>Phase 1 Proposal</strong>
+sections of the same editor.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-authentication.png" data-title="Tunnel editor of Branch-Office: Authentication and Phase 1 Proposal sections" data-desc-position="bottom"><img alt="Tunnel editor of Branch-Office: Authentication and Phase 1 Proposal sections" src="../../../../assets/screenshots/ipsec/s2s-authentication.png"></a>
+<br>
+<figcaption>Editor of <em>Branch-Office</em>, continued: the <strong>Authentication</strong> and <strong>Phase 1 Proposal</strong> sections with the default proposals</figcaption>
+</figure>
 <table>
 <thead>
 <tr>
@@ -3519,11 +3593,11 @@ settings and the <strong>Network</strong> section.</p>
 <tbody>
 <tr>
 <td>Method</td>
-<td><strong>Pre-shared Key</strong> or <strong>Signature</strong> (certificate).</td>
+<td><strong>Pre-shared Key</strong> or <strong>Signature</strong> (certificate, see <a href="#optional-certificates-instead-of-a-pre-shared-key">below</a>). Example: Pre-shared Key.</td>
 </tr>
 <tr>
 <td>Pre-shared Key</td>
-<td>The shared secret, 6 to 128 characters. It is never shown again after saving; leave the field empty to keep the stored key. Use a long random value.</td>
+<td>The shared secret, 6 to 128 characters; the remote gateway needs the same. It is never shown again after saving; leave the field empty to keep the stored key. Use a long random value.</td>
 </tr>
 <tr>
 <td>Certificate</td>
@@ -3534,28 +3608,16 @@ settings and the <strong>Network</strong> section.</p>
 <td>Signature: the CA that issued the remote gateway's certificate.</td>
 </tr>
 <tr>
-<td>IKE</td>
-<td><strong>Version 1</strong> or <strong>Version 2</strong> (default).</td>
-</tr>
-<tr>
 <td>Accepted Peer ID</td>
-<td>The identity the peer must present. Empty: any identity.</td>
+<td>The identity the peer must present. Empty: any identity. Example: empty.</td>
 </tr>
 <tr>
 <td>Peer ID Type</td>
 <td>Shown when a peer ID is entered: <strong>Automatic</strong>, <strong>Name (FQDN)</strong>, <strong>E-mail (user@name)</strong>, <strong>Key ID</strong>, <strong>IP Address</strong> or <strong>Distinguished Name</strong>. The type is compared as well as the value.</td>
 </tr>
 <tr>
-<td>Encryption - Authentication</td>
-<td>Phase 1 proposals, one per row; <strong>Add proposal</strong> adds a row.</td>
-</tr>
-<tr>
-<td>Recommended</td>
-<td>Sets one proposal, AES256 - SHA256, and Diffie-Hellman group 20.</td>
-</tr>
-<tr>
 <td>Diffie-Hellman Groups</td>
-<td>Groups offered with every proposal. Default: 20 and 21.</td>
+<td>Groups offered with every phase 1 proposal. Default: 20 and 21, kept in the example.</td>
 </tr>
 <tr>
 <td>Key Lifetime (s)</td>
@@ -3563,7 +3625,7 @@ settings and the <strong>Network</strong> section.</p>
 </tr>
 <tr>
 <td>Local ID</td>
-<td>The identity this firewall sends. Empty: the address of the outgoing interface; with <strong>Signature</strong>, the subject of the certificate.</td>
+<td>The identity this firewall sends. Empty: the address of the outgoing interface; with <strong>Signature</strong>, the subject of the certificate. Example: empty (sends 203.0.113.2).</td>
 </tr>
 <tr>
 <td>Rekey</td>
@@ -3575,40 +3637,103 @@ settings and the <strong>Network</strong> section.</p>
 </tr>
 </tbody>
 </table>
-<p>The settings that depend on the IKE version:</p>
+<p>The IKE version and the phase 1 proposal depend on what the remote gateway
+supports. Use IKEv2 unless the remote gateway has only IKEv1:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">IKEv2</label><label for="__tabbed_1_2">IKEv1</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<ul>
-<li>All phase 1 encryption algorithms are offered, including AES128GCM,
-  AES256GCM and CHACHA20POLY1305 with a pseudo-random function
-  (for example AES256GCM - PRFSHA384).</li>
-<li><strong>MOBIKE</strong> is available in the advanced network options.</li>
-<li>Dead peer detection uses the IKEv2 retransmission timers, which are
-  common to all IKEv2 tunnels of the firewall (see
-  <a href="../#limitations">Limitations</a>).</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IKE</td>
+<td><strong>Version 2</strong> (default).</td>
+</tr>
+<tr>
+<td>Encryption - Authentication</td>
+<td>One row per proposal, <strong>Add proposal</strong> for more. Every encryption algorithm can be used: AES with an integrity algorithm, or AES-GCM and CHACHA20POLY1305 with a pseudo-random function. Example: the five default rows shown above. To offer a single proposal instead, click <strong>Recommended</strong> (AES256 - SHA256 with group 20).</td>
+</tr>
+</tbody>
+</table>
+<p>IKEv2 defines authenticated encryption (AES-GCM, CHACHA20POLY1305) for
+the IKE SA, so all phase 1 algorithms are offered.</p>
 </div>
 <div class="tabbed-block">
-<ul>
-<li><strong>Mode</strong>: <strong>Main (ID protection)</strong> (default) or <strong>Aggressive</strong>. Use
-  main mode unless the remote gateway requires aggressive mode; see
-  <a href="../#aggressive-mode">Aggressive mode</a>.</li>
-<li>Phase 1 proposals with AES-GCM or CHACHA20POLY1305 are refused when
-  saving: IKEv1 has no authenticated encryption for the IKE SA. Use, for
-  example, AES256 - SHA256.</li>
-<li>The IKE SA is always reauthenticated when it is renewed.</li>
-<li>A peer counts as dead after <strong>DPD Retry Count</strong> × <strong>DPD Retry
-  Interval</strong> seconds without an answer, per tunnel.</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IKE</td>
+<td><strong>Version 1</strong>.</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td><strong>Main (ID protection)</strong> (default). <strong>Aggressive</strong> only if the remote gateway requires it; see <a href="../#aggressive-mode">Aggressive mode</a>.</td>
+</tr>
+<tr>
+<td>Encryption - Authentication</td>
+<td>An encryption algorithm with an integrity algorithm, one row per proposal. Example: AES256 - SHA256 with group 20 (<strong>Recommended</strong>).</td>
+</tr>
+</tbody>
+</table>
+<p>IKEv1 has no authenticated encryption for the IKE SA: saving refuses
+phase 1 proposals with AES-GCM or CHACHA20POLY1305.</p>
 </div>
 </div>
 </div>
+<p><strong>Result:</strong> the gateways will authenticate with the pre-shared key and use
+the first phase 1 proposal and group that the remote gateway also offers.
+Continue with the phase 2 selectors in the same editor.</p>
 <h3 id="3-phase-2-selectors">3. Phase 2 selectors<a class="headerlink" href="#3-phase-2-selectors" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-phase2.png" data-title="Phase 2 selectors of Branch-Office" data-desc-position="bottom"><img alt="Phase 2 selectors of Branch-Office" src="../../../../assets/screenshots/ipsec/s2s-phase2.png"></a></p>
-<p>Each selector names a local and a remote network. Click <strong>Create New</strong> to add
-a selector, or the pencil icon to edit one. For <em>Branch-Office</em>: local
-192.0.2.0/24, remote 198.51.100.128/25.</p>
+<p>Define what the tunnel carries and how that traffic is encrypted, in the
+<strong>Phase 2 Selectors</strong> section, then save the tunnel.</p>
+<h4 id="what-the-selectors-do">What the selectors do<a class="headerlink" href="#what-the-selectors-do" title="Permanent link">¶</a></h4>
+<p>A selector is a pair of networks, local and remote, that the two gateways
+agree to carry through the tunnel. On this firewall the selectors do not
+decide which packets enter the tunnel: every packet that the routing table
+sends to the tunnel interface is encrypted with the tunnel's SA, and
+firewall policies decide what is allowed in each direction (steps 4 and 5).
+The selectors matter to the <strong>remote gateway</strong>: a gateway that works with
+policies instead of a tunnel interface sends only traffic inside the
+selectors into the tunnel and drops decrypted traffic outside them.</p>
+<p>What to enter therefore depends on the remote gateway:</p>
+<table>
+<thead>
+<tr>
+<th>Remote gateway</th>
+<th>Selectors on both sides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Works with policies, or not known</td>
+<td>The exact networks, mirrored: local here = remote there. They must cover every network that is routed into the tunnel on either side.</td>
+</tr>
+<tr>
+<td>Also route-based (has a tunnel interface)</td>
+<td><code>0.0.0.0/0</code> to <code>0.0.0.0/0</code> (and <code>::/0</code> to <code>::/0</code> for IPv6). Routes and policies then decide alone, and a new network needs only a route and a policy, not a new selector.</td>
+</tr>
+</tbody>
+</table>
+<p>The example uses the exact networks: local 192.0.2.0/24 (Office LAN and
+DMZ), remote 198.51.100.128/25 (Branch LAN).</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-phase2.png" data-title="Tunnel editor of Branch-Office: Phase 2 Selectors section" data-desc-position="bottom"><img alt="Tunnel editor of Branch-Office: Phase 2 Selectors section" src="../../../../assets/screenshots/ipsec/s2s-phase2.png"></a>
+<br>
+<figcaption>Editor of <em>Branch-Office</em>, continued: the <strong>Phase 2 Selectors</strong> section with one IPv4 selector</figcaption>
+</figure>
+<h4 id="enter-the-selectors">Enter the selectors<a class="headerlink" href="#enter-the-selectors" title="Permanent link">¶</a></h4>
+<p>Click <strong>Create New</strong> to add a selector, or the pencil icon to edit one.</p>
 <table>
 <thead>
 <tr>
@@ -3619,7 +3744,7 @@ a selector, or the pencil icon to edit one. For <em>Branch-Office</em>: local
 <tbody>
 <tr>
 <td>Name</td>
-<td>1 to 35 characters; defaults to the tunnel name.</td>
+<td>1 to 35 characters; defaults to the tunnel name. Example: <em>Branch-Office</em>.</td>
 </tr>
 <tr>
 <td>Local Address / Remote Address</td>
@@ -3627,7 +3752,7 @@ a selector, or the pencil icon to edit one. For <em>Branch-Office</em>: local
 </tr>
 <tr>
 <td>Phase 2 Proposal</td>
-<td>Encryption and authentication, one row per proposal.</td>
+<td>Encryption and authentication, one row per proposal. CHACHA20POLY1305 is offered with IKEv2 only. Example: the defaults.</td>
 </tr>
 <tr>
 <td>Enable replay detection</td>
@@ -3663,33 +3788,65 @@ a selector, or the pencil icon to edit one. For <em>Branch-Office</em>: local
 </tr>
 </tbody>
 </table>
-<p>The advanced settings (from <strong>Phase 2 Proposal</strong> to <strong>Key Lifetime</strong>) are
-shared by all selectors of a tunnel, because they are negotiated together;
-saving refuses selectors whose advanced settings differ.</p>
+<p>The settings from <strong>Phase 2 Proposal</strong> to <strong>Key Lifetime</strong> apply to the whole
+tunnel: all its selectors are negotiated as one SA, so saving refuses
+selectors whose settings differ.</p>
+<p>The number of selectors depends on the IKE version:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">IKEv2</label><label for="__tabbed_2_2">IKEv1</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Add as many selectors as needed; they are negotiated together as one
-pair of SAs. To carry IPv6 as well, add a second selector, for example
-local 2001:db8:0:10::/64, remote 2001:db8:0:80::/64. CHACHA20POLY1305
-can be used in the phase 2 proposal.</p>
+<table>
+<thead>
+<tr>
+<th>Selectors</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One or more</td>
+<td>One row per network pair. Example: <em>Branch-Office</em>, local 192.0.2.0/24, remote 198.51.100.128/25. To carry IPv6 as well, add a second row, for example <em>Branch-Office-v6</em>, local 2001:db8:0:10::/64, remote 2001:db8:0:80::/64.</td>
+</tr>
+</tbody>
+</table>
+<p>IKEv2 negotiates several selector pairs in one child SA, so all rows of
+the tunnel share its single SA.</p>
 </div>
 <div class="tabbed-block">
-<p>A tunnel takes <strong>one</strong> selector: IKEv1 negotiates one address pair per
-SA and the tunnel interface uses a single SA. If the remote side has
-several networks, use a summary network or <code>0.0.0.0/0</code> on both sides
-when the remote gateway accepts it; the routes and policies still decide
-what passes. CHACHA20POLY1305 is refused in the phase 2 proposal.</p>
+<table>
+<thead>
+<tr>
+<th>Selectors</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly one</td>
+<td>Example: <em>Branch-Office</em>, local 192.0.2.0/24, remote 198.51.100.128/25. If the remote side has several networks, use a summary network, or <code>0.0.0.0/0</code> on both sides when the remote gateway accepts it.</td>
+</tr>
+</tbody>
+</table>
+<p>IKEv1 needs a separate phase 2 for each network pair, but a tunnel
+interface uses a single SA; saving therefore refuses a second selector.</p>
 </div>
 </div>
 </div>
-<p>Click <strong>Save</strong>. The tunnel is applied, and the tunnel interface is created
-and appears in <strong>Network &gt; Interfaces</strong> under the outgoing interface. The
-panel next to the editor sums up what is still needed: routes and policies.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-route-info.png" data-title="Information panel of a route-based tunnel" data-desc-position="bottom"><img alt="Information panel of a route-based tunnel" src="../../../../assets/screenshots/ipsec/s2s-route-info.png"></a></p>
+<p>Click <strong>Save</strong>.</p>
+<p><strong>Result:</strong> the tunnel is listed in <strong>VPN &gt; IPsec Tunnels</strong>, and its tunnel
+interface <em>Branch-Office</em> appears in <strong>Network &gt; Interfaces</strong> under port2
+(WAN). No traffic uses it yet.</p>
+<p><strong>Next steps:</strong></p>
+<ol>
+<li><a href="#4-route-the-remote-networks">Route the remote networks</a> to the tunnel
+   interface (step 4).</li>
+<li><a href="#5-allow-the-traffic">Allow the traffic</a> with a policy for each
+   direction (step 5).</li>
+</ol>
 <h3 id="4-route-the-remote-networks">4. Route the remote networks<a class="headerlink" href="#4-route-the-remote-networks" title="Permanent link">¶</a></h3>
-<p>Go to <strong>Network &gt; Static Routes</strong>, click <strong>Create New</strong> and add a route for
-each remote network, with the tunnel as <strong>Interface</strong>:</p>
+<p>Send the traffic for the branch network into the tunnel. Go to <strong>Network &gt;
+Static Routes</strong>, click <strong>Create New</strong> and add a route for each remote
+network, with the tunnel as <strong>Interface</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -3716,14 +3873,19 @@ each remote network, with the tunnel as <strong>Interface</strong>:</p>
 </tr>
 </tbody>
 </table>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/static-routes.png" data-title="Static route to the branch network" data-desc-position="bottom"><img alt="Static route to the branch network" src="../../../../assets/screenshots/ipsec/static-routes.png"></a></p>
 <p>If <strong>policy routes</strong> send LAN traffic to a WAN link, add a policy route
 with the action <strong>Stop Policy Routing</strong> for the destination <em>Branch LAN</em>
 above them, so that branch traffic follows the routing table. See
 <a href="../../../routing/#route-to-a-network-behind-a-tunnel">Static &amp; Policy Routes</a>.</p>
+<p><strong>Result:</strong> the route list shows 198.51.100.128/25 through <em>Branch-Office</em>.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/static-routes.png" data-title="Network &gt; Static Routes with the route to the branch network" data-desc-position="bottom"><img alt="Network &gt; Static Routes with the route to the branch network" src="../../../../assets/screenshots/ipsec/static-routes.png"></a>
+<br>
+<figcaption><strong>Network &gt; Static Routes</strong>: the default route and the route 198.51.100.128/25 through the tunnel interface <em>Branch-Office</em></figcaption>
+</figure>
 <h3 id="5-allow-the-traffic">5. Allow the traffic<a class="headerlink" href="#5-allow-the-traffic" title="Permanent link">¶</a></h3>
-<p>Go to <strong>Policy &amp; Objects &gt; Firewall Policy</strong> and create a policy for each
-direction that is allowed:</p>
+<p>Allow the traffic between the networks, one policy per direction. Go to
+<strong>Policy &amp; Objects &gt; Firewall Policy</strong> and create:</p>
 <table>
 <thead>
 <tr>
@@ -3761,8 +3923,11 @@ direction that is allowed:</p>
 <em>SD-WAN</em>), so that branch traffic is accepted by the tunnel policies. IKE and
 ESP to the firewall itself are allowed automatically for configured tunnels;
 no Local-In policy is needed.</p>
+<p><strong>Result:</strong> the head office side is complete. As soon as the remote gateway
+is configured (step 6), the first packet from the Office LAN to the branch
+brings the tunnel up; see <a href="#result">Result</a>.</p>
 <h3 id="6-configure-the-remote-gateway">6. Configure the remote gateway<a class="headerlink" href="#6-configure-the-remote-gateway" title="Permanent link">¶</a></h3>
-<p>The remote gateway is configured as the mirror image:</p>
+<p>Configure the branch gateway as the mirror image of this firewall:</p>
 <table>
 <thead>
 <tr>
@@ -3831,11 +3996,7 @@ no Local-In policy is needed.</p>
 </tr>
 <tr>
 <td>Selectors</td>
-<td>Any number of network pairs; the networks must be the same on both sides, mirrored</td>
-</tr>
-<tr>
-<td>Phase 1 proposal</td>
-<td>Any of the phase 1 algorithms, for example AES256GCM-PRFSHA384 with group 20</td>
+<td>The same network pairs, mirrored</td>
 </tr>
 </tbody>
 </table>
@@ -3861,15 +4022,13 @@ no Local-In policy is needed.</p>
 <td>Selectors</td>
 <td>One network pair, mirrored</td>
 </tr>
-<tr>
-<td>Phase 1 proposal</td>
-<td>A cipher with an integrity algorithm, for example AES256-SHA256 with group 20</td>
-</tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
+<p><strong>Result:</strong> the tunnel comes up with the first packet between the two
+networks, from either side.</p>
 <h3 id="optional-certificates-instead-of-a-pre-shared-key">Optional: certificates instead of a pre-shared key<a class="headerlink" href="#optional-certificates-instead-of-a-pre-shared-key" title="Permanent link">¶</a></h3>
 <p>With <strong>Method</strong> <strong>Signature</strong>, both gateways authenticate with certificates
 instead of a shared secret:</p>
@@ -3900,7 +4059,11 @@ remote IP set, static routes to the tunnel can use it as gateway.</p>
 <li><strong>Dashboard &gt; IPsec Monitor</strong> shows <em>Branch-Office</em> with phase 1 and the
   phase 2 selector up, and the bytes received and sent.</li>
 </ul>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/ipsec-monitor.png" data-title="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" data-desc-position="bottom"><img alt="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" src="../../../../assets/screenshots/ipsec/ipsec-monitor.png"></a></p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/ipsec-monitor.png" data-title="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" data-desc-position="bottom"><img alt="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" src="../../../../assets/screenshots/ipsec/ipsec-monitor.png"></a>
+<br>
+<figcaption><strong>Dashboard &gt; IPsec Monitor</strong>: <em>Branch-Office</em> up, and <em>Remote-Access</em> expanded with the connected user <em>alice</em></figcaption>
+</figure>
 <ul>
 <li><strong>Network &gt; Interfaces</strong> shows the tunnel interface <em>Branch-Office</em> with
   the status up, under port2 (WAN).</li>
@@ -3912,13 +4075,11 @@ remote IP set, static routes to the tunnel can use it as gateway.</p>
 <h2 id="why-it-works">Why it works<a class="headerlink" href="#why-it-works" title="Permanent link">¶</a></h2>
 <h3 id="routes-decide-selectors-must-agree">Routes decide, selectors must agree<a class="headerlink" href="#routes-decide-selectors-must-agree" title="Permanent link">¶</a></h3>
 <p>The tunnel interface hands every packet routed to it to the tunnel's SA,
-whatever its addresses. The selectors are what the two gateways agreed to
-carry. A policy-based remote gateway checks each decrypted packet against
-the selectors and drops packets outside them; it also uses its selectors to
-decide what it sends into the tunnel. The selectors must therefore cover all
-networks that are routed into the tunnel on either side. Between two
-route-based gateways, <code>0.0.0.0/0</code> to <code>0.0.0.0/0</code> (and <code>::/0</code> to <code>::/0</code>) is a
-common choice: routes and policies then decide alone.</p>
+whatever its addresses, and decrypted packets arrive on the tunnel interface,
+where the firewall policies check them. The selectors are only what the two
+gateways agreed on, which is why a route and policies are needed in addition
+to them, and why <code>0.0.0.0/0</code> selectors are enough between two route-based
+gateways (see <a href="#what-the-selectors-do">What the selectors do</a>).</p>
 <p>When the two sides propose different selectors, IKEv2 lets the responder
 narrow them to the overlap; if there is none, the phase 2 fails with
 <em>TS_UNACCEPTABLE</em>. IKEv1 requires the selectors to match exactly.</p>
