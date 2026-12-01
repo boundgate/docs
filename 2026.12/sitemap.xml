@@ -53,6 +53,38 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/administrators/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/api/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/backup-restore/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/certificates/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/firmware-updates/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/high-availability/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/settings/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/system/snmp-lldp/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/2026.12/guides/vpn/ipsec/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -62,6 +94,26 @@
     </url>
     <url>
          <loc>https://docs.boundgate.org/2026.12/guides/vpn/wireguard/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/monitoring/dashboards/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/monitoring/detected-devices/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/monitoring/firewall-user-monitor/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/monitoring/logs/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/monitoring/monitors/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
