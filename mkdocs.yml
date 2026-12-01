@@ -1,0 +1,95 @@
+site_name: Boundgate documentation
+site_url: https://docs.boundgate.org/
+site_description: User documentation for Boundgate, a firewall operating system based on OPNsense.
+repo_url: https://github.com/boundgate/docs
+repo_name: boundgate/docs
+edit_uri: edit/main/docs/
+copyright: >-
+  Documentation text licensed under
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  OPNsense&reg; is a registered trademark of Deciso B.V.; Boundgate is not affiliated with or endorsed by Deciso B.V.
+
+strict: true
+
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - content.action.edit
+    - search.highlight
+    - search.suggest
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+
+extra:
+  version:
+    provider: mike
+    default: latest
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Install: getting-started/install.md
+      - Switch from OPNsense: getting-started/switch-from-opnsense.md
+  - Configuration guides:
+      - Firewall Policy: guides/firewall-policy.md
+      - Central SNAT: guides/central-snat.md
+      - Local-In Policy: guides/local-in-policy.md
+      - Interfaces & Zones: guides/interfaces-zones.md
+      - SD-WAN: guides/sd-wan.md
+      - VPN:
+          - IPsec: guides/vpn/ipsec.md
+          - WireGuard: guides/vpn/wireguard.md
+          - OpenVPN: guides/vpn/openvpn.md
+      - Users & Authentication: guides/users-authentication.md
+      - Captive Portal: guides/captive-portal.md
+      - Security Profiles:
+          - guides/security-profiles/index.md
+          - Geo Blocking: guides/security-profiles/geo-blocking.md
+  - Monitoring & Logs: monitoring-logs.md
+  - Release notes: release-notes/index.md
+  - About: about.md

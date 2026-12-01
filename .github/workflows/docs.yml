@@ -1,0 +1,64 @@
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Version label of the platform series these sources document
+  # (2026.12 = first Boundgate release on OPNsense 26.7). See README.md.
+  DOCS_VERSION: "2026.12"
+  DOCS_ALIAS: latest
+  NO_MKDOCS_2_WARNING: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install pinned dependencies
+        run: pip install --require-hashes -r requirements.txt
+      - name: Content check
+        run: python3 scripts/check_content.py
+      - name: Build (strict)
+        run: mkdocs build --strict
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install pinned dependencies
+        run: pip install --require-hashes -r requirements.txt
+      - name: Deploy version with mike
+        run: |
+          version="$DOCS_VERSION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages --depth=1 || true
+          mike deploy --push --update-aliases "$version" "$DOCS_ALIAS"
+          mike set-default --push "$DOCS_ALIAS"
