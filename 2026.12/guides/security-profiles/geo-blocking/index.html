@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/security-profiles/geo-blocking/">
       
       
-        <link rel="prev" href="../">
+        <link rel="prev" href="../application-control/">
       
       
-        <link rel="next" href="../../system/administrators/">
+        <link rel="next" href="../intrusion-prevention/">
       
       
         
@@ -1030,6 +1030,30 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1079,6 +1103,118 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antivirus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AntiVirus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -1148,10 +1284,93 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#settings" class="md-nav__link">
+  <a href="#concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#block-list-and-allow-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Block-list and Allow-list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-never-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is never blocked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-address-is-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which address is checked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-profile-acts-on-a-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a profile acts on a policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traffic-to-the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traffic to the firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#country-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Country data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-profile-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The profile list
       
     </span>
   </a>
@@ -1159,10 +1378,38 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-profiles-apply" class="md-nav__link">
+  <a href="#create-a-geo-blocking-profile" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where profiles apply
+        Create a Geo Blocking profile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create a Geo Blocking profile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#profile-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profile settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-a-profile-to-a-firewall-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply a profile to a firewall policy
       
     </span>
   </a>
@@ -1170,10 +1417,110 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limits" class="md-nav__link">
+  <a href="#block-countries-for-traffic-to-the-firewall" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limits
+        Block countries for traffic to the firewall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Block countries for traffic to the firewall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-a-single-local-in-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a single Local-In policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-access-only-from-the-countries-of-the-offices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote access only from the countries of the offices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-internal-clients-away-from-a-few-countries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep internal clients away from a few countries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protect-a-published-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protect a published server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related topics
       
     </span>
   </a>
@@ -1184,6 +1531,230 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intrusion-prevention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intrusion Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssl-inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSL/SSH Inspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threat-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-service-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet Service Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scan-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan Protection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1852,10 +2423,93 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#settings" class="md-nav__link">
+  <a href="#concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#block-list-and-allow-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Block-list and Allow-list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-never-blocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is never blocked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-address-is-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which address is checked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-profile-acts-on-a-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a profile acts on a policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#traffic-to-the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traffic to the firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#country-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Country data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-profile-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The profile list
       
     </span>
   </a>
@@ -1863,10 +2517,38 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-profiles-apply" class="md-nav__link">
+  <a href="#create-a-geo-blocking-profile" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Where profiles apply
+        Create a Geo Blocking profile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create a Geo Blocking profile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#profile-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profile settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-a-profile-to-a-firewall-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply a profile to a firewall policy
       
     </span>
   </a>
@@ -1874,10 +2556,110 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limits" class="md-nav__link">
+  <a href="#block-countries-for-traffic-to-the-firewall" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limits
+        Block countries for traffic to the firewall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Block countries for traffic to the firewall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-a-single-local-in-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a single Local-In policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#remote-access-only-from-the-countries-of-the-offices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote access only from the countries of the offices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-internal-clients-away-from-a-few-countries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep internal clients away from a few countries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protect-a-published-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protect a published server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related topics
       
     </span>
   </a>
@@ -1911,31 +2693,330 @@
 
 <h1 id="geo-blocking">Geo Blocking<a class="headerlink" href="#geo-blocking" title="Permanent link">&para;</a></h1>
 <p><strong>Menu:</strong> Security Profiles &gt; Geo Blocking</p>
-<p>A Geo Blocking profile allows or blocks traffic by country.</p>
-<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<p>A Geo Blocking profile blocks traffic by country. You list countries and
+choose whether they are blocked (<strong>Block-list</strong>) or are the only ones allowed
+(<strong>Allow-list</strong>). The same profile can then be used in three places:</p>
 <ul>
-<li><strong>Mode:</strong> block-list (block the selected countries) or allow-list (allow only
-  the selected countries).</li>
-<li><strong>Direction:</strong> source, destination or both.</li>
-<li><strong>Exceptions</strong> and <strong>logging</strong>.</li>
+<li>on <strong>firewall policies</strong>, for traffic through the firewall;</li>
+<li>on <strong>Local-In policies</strong>, for selected traffic to the firewall itself;</li>
+<li>in the <strong>Local-In settings</strong>, for all traffic to the firewall on chosen
+  interfaces, including VPN listeners and administrative access.</li>
 </ul>
-<h2 id="where-profiles-apply">Where profiles apply<a class="headerlink" href="#where-profiles-apply" title="Permanent link">&para;</a></h2>
+<p>The country of an address comes from the GeoIP database of the firewall.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<h3 id="block-list-and-allow-list">Block-list and Allow-list<a class="headerlink" href="#block-list-and-allow-list" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Blocked</th>
+<th>Passes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block-list</td>
+<td>Addresses in the listed countries</td>
+<td>All other addresses, including addresses without a country</td>
+</tr>
+<tr>
+<td>Allow-list</td>
+<td>Every public address outside the listed countries, including addresses without a country</td>
+<td>Addresses in the listed countries</td>
+</tr>
+</tbody>
+</table>
+<p>A Block-list suits a few countries you never exchange traffic with. An
+Allow-list suits services that are only used from a known set of countries,
+for example remote access for staff who work in two or three countries.</p>
+<p>Addresses without a country in the GeoIP database are mostly unused or
+reserved address space. A Block-list lets them pass, an Allow-list blocks
+them.</p>
+<h3 id="what-is-never-blocked">What is never blocked<a class="headerlink" href="#what-is-never-blocked" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Traffic through the firewall:</strong> attach the profile to
-  <a href="../../firewall-policy/">firewall policies</a>.</li>
-<li><strong>Traffic to the firewall</strong> (VPN, web interface, SSH): select the profile in
-  <strong>Policy &amp; Objects &gt; Local-In Policy &gt; Settings</strong> for chosen interfaces, or
-  on individual <a href="../../local-in-policy/">Local-In policies</a>.</li>
+<li>Private and special-use ranges: the RFC 1918 private networks, shared
+  address space (RFC 6598), loopback, link-local and multicast addresses, and
+  their IPv6 equivalents (unique local, link-local, multicast).</li>
+<li>The <strong>Exceptions</strong> of the profile.</li>
+<li>For traffic to the firewall itself, also the <strong>Never lock out</strong> list
+  (<strong>System &gt; Settings</strong>, login lockout) and, for the Local-In setting, the
+  networks connected to the selected interface.</li>
 </ul>
-<p>Private address ranges, the networks of the selected interface and the
-addresses on the <strong>Never lock out</strong> list are never blocked. Changes to
-Local-In Geo Blocking are applied with a rollback timer, and a change that
-would block the administrator's own address is refused.</p>
-<p>Country data comes from the GeoIP database configured on the firewall.
-Blocked connections appear in <a href="../../../monitoring-logs/">Log &amp; Report</a>.</p>
-<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
-<p>Existing connections are not ended when a profile changes. For web traffic handled
-by the web proxy, only the source address is checked.</p>
+<h3 id="which-address-is-checked">Which address is checked<a class="headerlink" href="#which-address-is-checked" title="Permanent link">&para;</a></h3>
+<p>For firewall policies, the profile's <strong>Check</strong> setting decides whether the
+source, the destination or both addresses of a connection are looked up.
+Policies for traffic arriving from the internet usually check the source;
+policies for outbound traffic usually check the destination. For traffic to
+the firewall itself, the remote address is always checked.</p>
+<h3 id="how-a-profile-acts-on-a-policy">How a profile acts on a policy<a class="headerlink" href="#how-a-profile-acts-on-a-policy" title="Permanent link">&para;</a></h3>
+<p>A Geo Blocking profile adds an implicit DENY in front of the policy that uses
+it. Connections of the policy from or to a blocked country are dropped; the
+rest of the policy's traffic is handled by the policy as usual, including its
+other security profiles. The profile never makes a policy match more traffic
+than before.</p>
+<p>Geo Blocking is available in both inspection modes. In a proxy-based policy,
+web and DNS traffic that is handed to the proxy is checked by its source
+address only.</p>
+<h3 id="traffic-to-the-firewall">Traffic to the firewall<a class="headerlink" href="#traffic-to-the-firewall" title="Permanent link">&para;</a></h3>
+<p>The Local-In setting is evaluated before the Local-In policies and the
+firewall policies, and it works also while the Local-In policies are
+switched off. It covers everything addressed to the firewall on the selected
+interfaces: IPsec, OpenVPN and WireGuard listeners, the web interface, SSH,
+DNS, NTP and ping. A VPN client in a blocked country is dropped before it can
+authenticate. Optionally, connections the firewall opens itself towards
+blocked countries are blocked as well.</p>
+<p>Traffic inside a VPN tunnel is not traffic to the firewall: it is handled by
+the firewall policies of the tunnel interface, which can use the same profile.</p>
+<h3 id="country-data">Country data<a class="headerlink" href="#country-data" title="Permanent link">&para;</a></h3>
+<p>Countries are looked up in the GeoIP database. Its source is set under
+<strong>System &gt; Firmware &amp; Updates</strong> on the <strong>Update Settings</strong> tab, and it is
+refreshed automatically. Without a database the country tables stay empty:
+Block-lists then block nothing and Allow-lists are not applied, and the
+profile list shows a note. See <a href="../security-updates/">Security updates</a>.</p>
+<h2 id="the-profile-list">The profile list<a class="headerlink" href="#the-profile-list" title="Permanent link">&para;</a></h2>
+<p><img alt="Geo Blocking profile list" src="../../../assets/screenshots/geo-blocking/profile-list.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Name of the profile, with the <strong>GEO</strong> badge. Disabled profiles are greyed out.</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>Block-list or Allow-list.</td>
+</tr>
+<tr>
+<td>Countries/Regions</td>
+<td>The selected countries, with flags.</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Source, Destination or Source and destination.</td>
+</tr>
+<tr>
+<td>Entries</td>
+<td>Number of address ranges in the profile's country table, compared with the firewall's table-entries limit.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text.</td>
+</tr>
+<tr>
+<td>Ref.</td>
+<td>Number of firewall policies, Local-In policies and settings that use the profile. Click it to list them.</td>
+</tr>
+</tbody>
+</table>
+<p>Select profiles to <strong>Edit</strong>, <strong>Clone</strong>, <strong>Enable</strong>, <strong>Disable</strong> or
+<strong>Delete</strong> them. A profile in use can not
+be deleted; the message names the policies that use it.</p>
+<h2 id="create-a-geo-blocking-profile">Create a Geo Blocking profile<a class="headerlink" href="#create-a-geo-blocking-profile" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>Security Profiles &gt; Geo Blocking</strong> and click <strong>Create New</strong>.</li>
+<li>Enter a <strong>Name</strong> and, optionally, <strong>Comments</strong>.</li>
+<li>Under <strong>Countries/Regions</strong>, choose the <strong>Mode</strong> and select the countries.
+   Type to search; a continent heading selects all its countries.</li>
+<li>Choose what to <strong>Check</strong>.</li>
+<li>Add <strong>Exceptions</strong> for public addresses that must never be blocked.</li>
+<li>Leave <strong>Log blocked traffic</strong> on to see the blocks in Log &amp; Report.</li>
+<li>Click <strong>Save</strong>. Then attach the profile to policies or to the Local-In
+   settings as described below.</li>
+</ol>
+<p><img alt="Editing the Geo Blocking profile Office countries" src="../../../assets/screenshots/geo-blocking/profile-edit.png" /></p>
+<h3 id="profile-settings">Profile settings<a class="headerlink" href="#profile-settings" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 letters, digits, spaces, dots, dashes and underscores. Must be unique.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text shown in the list.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>On</strong>: the profile is active wherever it is used. <strong>Off</strong>: it blocks nothing.</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td><strong>Block-list</strong>: traffic from or to the listed countries is blocked, everything else passes. <strong>Allow-list</strong>: only the listed countries pass, every other public address is blocked.</td>
+</tr>
+<tr>
+<td>Countries/Regions</td>
+<td>One or more countries or regions (required). Continent headings select all their countries.</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Which address of a policy's traffic is looked up: <strong>Source</strong>, <strong>Destination</strong> or <strong>Source and destination</strong>. Traffic to the firewall is always checked by the remote address.</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>Address objects and addresses that this profile never blocks, for example the public addresses of administrators, partners or monitoring services. One per row.</td>
+</tr>
+<tr>
+<td>Log blocked traffic</td>
+<td>Records blocked connections: Log &amp; Report (security events, forward and local traffic) and the Security dashboard show them with the profile and the country. On by default.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Additional Information</strong> panel next to the form explains how the
+profile acts, lists the objects that use it under <strong>References</strong> and links
+the related pages: Firewall Policy, Local-In Policy, the GeoIP database and
+the geography address objects. <strong>API Preview</strong> shows the request that saving
+the form sends.</p>
+<h2 id="apply-a-profile-to-a-firewall-policy">Apply a profile to a firewall policy<a class="headerlink" href="#apply-a-profile-to-a-firewall-policy" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Firewall Policy</strong> and open an ACCEPT policy.</li>
+<li>Under <strong>Security Profiles</strong>, switch on <strong>Geo Blocking</strong> and select the
+   profile.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>The policy list marks policies with a Geo Blocking profile with the <strong>GEO</strong>
+badge. DENY policies carry no security profiles.</p>
+<h2 id="block-countries-for-traffic-to-the-firewall">Block countries for traffic to the firewall<a class="headerlink" href="#block-countries-for-traffic-to-the-firewall" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Local-In Policy</strong> and open the <strong>Settings</strong> tab.</li>
+<li>In the section <strong>Geo Blocking</strong>, select the profile under <strong>Geo Blocking
+   profile</strong>.</li>
+<li>Select the <strong>Interfaces</strong>, usually the internet-facing interfaces.
+   Internal interfaces are not needed: their clients have private addresses,
+   which are never blocked.</li>
+<li>Optionally switch on <strong>Also connections from this firewall</strong>.</li>
+<li>Check the note below the fields: it tells you whether your current
+   address would be blocked.</li>
+<li>Click <strong>Save</strong> and confirm the change within the rollback time.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geo Blocking profile</td>
+<td>The profile whose countries are blocked (or, with an Allow-list, the only ones allowed) for connections to this firewall. <strong>Off</strong> by default.</td>
+</tr>
+<tr>
+<td>Interfaces</td>
+<td>Interfaces on which traffic to the firewall is checked.</td>
+</tr>
+<tr>
+<td>Also connections from this firewall</td>
+<td>Also blocks connections that the firewall opens itself towards blocked countries on these interfaces, for example to site-to-site VPN peers, update or DNS servers. Off by default. Connections of the web proxy, which carry the traffic of proxy-based policies, are not affected.</td>
+</tr>
+</tbody>
+</table>
+<p>The change is part of the Local-In settings and is applied with their
+rollback timer. A confirmation from an address that the new setting would
+block is refused, and the change is rolled back.</p>
+<h3 id="on-a-single-local-in-policy">On a single Local-In policy<a class="headerlink" href="#on-a-single-local-in-policy" title="Permanent link">&para;</a></h3>
+<p>An ACCEPT Local-In policy can carry its own Geo Blocking profile, for
+example to restrict one service to a few countries while the rest of the
+firewall stays open. Open the policy under <strong>Policy &amp; Objects &gt; Local-In
+Policy</strong> and select the profile under <strong>Geo Blocking</strong>. This applies only
+while the Local-In policies are switched on.</p>
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<h3 id="remote-access-only-from-the-countries-of-the-offices">Remote access only from the countries of the offices<a class="headerlink" href="#remote-access-only-from-the-countries-of-the-offices" title="Permanent link">&para;</a></h3>
+<p>The demo configuration contains the profile <em>Office countries</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode</td>
+<td>Allow-list</td>
+</tr>
+<tr>
+<td>Countries/Regions</td>
+<td>United Kingdom, Ireland, Netherlands, Belgium, Germany, France</td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Source</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>Branch LAN</td>
+</tr>
+<tr>
+<td>Log blocked traffic</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<p>Selected in the Local-In settings for the <em>WAN</em> and <em>WAN2</em> interfaces, it
+drops IPsec, WireGuard and administrative connections from every public
+address outside these countries, before any authentication takes place. The
+branch office network is listed as an exception so that the site-to-site
+tunnel keeps working whatever the GeoIP data says about it.</p>
+<h3 id="keep-internal-clients-away-from-a-few-countries">Keep internal clients away from a few countries<a class="headerlink" href="#keep-internal-clients-away-from-a-few-countries" title="Permanent link">&para;</a></h3>
+<p>Create a Block-list profile with the countries and <strong>Check</strong> set to
+<strong>Destination</strong>, and attach it to the outbound policy, for example <em>LAN to
+Internet</em>. Connections to addresses in those countries are dropped; all
+other internet traffic is inspected as before.</p>
+<h3 id="protect-a-published-server">Protect a published server<a class="headerlink" href="#protect-a-published-server" title="Permanent link">&para;</a></h3>
+<p>On the policy that publishes a server, a Block-list profile with <strong>Check</strong>
+set to <strong>Source</strong> drops visitors from the listed countries.</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Profile list:</strong> <strong>Entries</strong> must be greater than zero. Zero entries mean
+  the GeoIP database is not loaded yet.</li>
+<li><strong>Ref. column:</strong> shows where the profile is used.</li>
+<li><strong>Local-In settings:</strong> the note below the Geo Blocking fields states
+  whether your current address is blocked and why it is not.</li>
+<li><strong>Log &amp; Report &gt; Security:</strong> every blocked connection is a security event
+  of the engine <em>Geo Blocking</em>, naming the profile, whether the source or the
+  destination was checked, the country and the policy. Blocks of traffic to
+  the firewall name the Local-In policy or <em>Local-In: Geo Blocking</em>.</li>
+<li><strong>Log &amp; Report &gt; Forward Traffic</strong> and <strong>Local Traffic:</strong> the blocked
+  connections appear as denied sessions with their country.</li>
+<li><strong>Dashboard &gt; Security:</strong> the tile <em>Geo Blocking blocked</em> counts the
+  blocks, and the <em>Geo Blocking</em> widget lists them per country and per
+  profile.</li>
+</ul>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Connections that are already open are not ended when a profile starts
+  blocking; only new connections are checked.</li>
+<li>Country data is only as accurate as the GeoIP database. Addresses of
+  mobile networks, cloud providers and VPN services can be registered in a
+  different country from where they are used.</li>
+<li>In proxy-based policies, web and DNS traffic handed to the proxy is checked
+  by its source address only.</li>
+<li>Geo Blocking of traffic to the firewall is recorded in Log &amp; Report only
+  while the collection of local traffic is switched on.</li>
+<li>The <strong>Policy Test</strong> of the firewall policy list does not evaluate Geo
+  Blocking.</li>
+</ul>
+<h2 id="related-topics">Related topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Security Profiles</a></li>
+<li><a href="../../firewall-policy/">Firewall Policy</a></li>
+<li><a href="../../local-in-policy/">Local-In Policy</a></li>
+<li><a href="../threat-feeds/">Threat Feeds</a></li>
+<li><a href="../scan-protection/">Scan protection</a></li>
+<li><a href="../security-updates/">Security updates</a></li>
+<li><a href="../diagnostics/">Diagnostics</a></li>
+</ul>
 
 
 
@@ -1971,7 +3052,7 @@ by the web proxy, only the source address is checked.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Security Profiles">
+          <a href="../application-control/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Application Control">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1981,20 +3062,20 @@ by the web proxy, only the source address is checked.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Security Profiles
+                Application Control
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../system/administrators/" class="md-footer__link md-footer__link--next" aria-label="Next: Administrators &amp; Admin Profiles">
+          <a href="../intrusion-prevention/" class="md-footer__link md-footer__link--next" aria-label="Next: Intrusion Prevention">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Administrators & Admin Profiles
+                Intrusion Prevention
               </div>
             </div>
             <div class="md-footer__button md-icon">

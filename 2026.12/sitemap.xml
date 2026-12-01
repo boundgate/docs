@@ -49,7 +49,55 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/antivirus/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/application-control/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/diagnostics/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/dns-filter/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/file-filter/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/geo-blocking/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/internet-service-database/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/intrusion-prevention/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/scan-protection/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/security-updates/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/ssl-inspection/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/threat-feeds/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/web-filter/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>

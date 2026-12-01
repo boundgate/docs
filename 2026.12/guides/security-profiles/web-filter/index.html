@@ -1,0 +1,3556 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User documentation for Boundgate, an open-source firewall operating system.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/security-profiles/web-filter/">
+      
+      
+        <link rel="prev" href="../antivirus/">
+      
+      
+        <link rel="next" href="../dns-filter/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Web Filter - Boundgate documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/boundgate.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#web-filter" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Boundgate documentation" class="md-header__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Boundgate documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Web Filter
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Boundgate documentation" class="md-nav__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Boundgate documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../firewall-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../central-snat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-in-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-In Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces & Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SD-WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VPN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vpn/ipsec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPsec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vpn/wireguard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vpn/openvpn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vpn/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN Monitors & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users & Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users &amp; Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users-authentication/users-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users-authentication/ldap-radius/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDAP and RADIUS servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users-authentication/user-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../users-authentication/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../captive-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Captive Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Profiles
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Profiles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../antivirus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AntiVirus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Filter
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-a-web-filter-profile-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a web filter profile applies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-category-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The category database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#factory-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-web-filter-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a web filter profile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create a web filter profile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#category-based-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Category Based Filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#category-usage-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Category Usage Quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#static-url-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static URL Filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search Engines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-flow-based-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In flow-based policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-category-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Category Overrides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Category Overrides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-category-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a category override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local categories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#office-flow-based-filtering-with-url-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Office: flow-based filtering with URL rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guest-proxy-based-filtering-with-block-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest: proxy-based filtering with block pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warning-before-social-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warning before social networks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correcting-a-rating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correcting a rating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../application-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geo-blocking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geo Blocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intrusion-prevention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intrusion Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../file-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ssl-inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSL/SSH Inspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threat-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-service-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet Service Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scan-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan Protection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/administrators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrators & Admin Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/firmware-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware & Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/snmp-lldp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP & LLDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Logs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring & Logs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../monitoring-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring &amp; Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../monitoring/dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../monitoring/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../monitoring/firewall-user-monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall User Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../monitoring/detected-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detected Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../monitoring/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs & Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://boundgate.org" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-a-web-filter-profile-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where a web filter profile applies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of evaluation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-category-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The category database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#factory-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-web-filter-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a web filter profile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create a web filter profile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#category-based-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Category Based Filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#category-usage-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Category Usage Quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#static-url-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static URL Filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search Engines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-flow-based-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In flow-based policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-category-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Category Overrides
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Category Overrides">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-category-override" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a category override
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local categories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#office-flow-based-filtering-with-url-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Office: flow-based filtering with URL rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guest-proxy-based-filtering-with-block-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest: proxy-based filtering with block pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warning-before-social-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warning before social networks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correcting-a-rating" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correcting a rating
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/security-profiles/web-filter.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="web-filter">Web Filter<a class="headerlink" href="#web-filter" title="Permanent link">&para;</a></h1>
+<p><strong>Menu:</strong> Security Profiles &gt; Web Filter</p>
+<p>A web filter profile decides which web sites the clients of a
+<a href="../../firewall-policy/">firewall policy</a> may open. Sites are judged by their
+<strong>category</strong> (gambling, social networking, malicious web sites and so on) and
+by a <strong>static URL filter</strong> of your own entries. For each category the profile
+chooses an action: allow, monitor, block, show a warning page or ask the user
+to sign in. Proxy-based policies can also enforce safe search, limit the daily
+time spent in a category and let authorised users override a block.</p>
+<p>Domains that the category database rates wrongly, or not at all, are
+re-rated on <strong>Security Profiles &gt; Web Category Overrides</strong>, described at the
+end of this guide. An override applies to every web filter profile and to the
+DNS filter.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<h3 id="where-a-web-filter-profile-applies">Where a web filter profile applies<a class="headerlink" href="#where-a-web-filter-profile-applies" title="Permanent link">&para;</a></h3>
+<p>A profile does nothing on its own. It is selected in the <strong>Security
+Profiles</strong> section of an ACCEPT policy and filters the web traffic that the
+policy accepts. The same profile can be used by several policies, flow-based
+and proxy-based alike; the <strong>Ref.</strong> column of the profile list shows how many
+policy profile combinations use it.</p>
+<p>What the profile can do depends on the policy's <strong>inspection mode</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Flow-based policy</th>
+<th>Proxy-based policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain HTTP</td>
+<td>Full URL; a blocked request gets a block page</td>
+<td>Full URL; block page</td>
+</tr>
+<tr>
+<td>HTTPS without full SSL inspection</td>
+<td>Server name only (URL entries with a path do not match); a blocked connection is reset, no block page</td>
+<td>Server name only; a blocked connection is ended</td>
+</tr>
+<tr>
+<td>HTTPS with full SSL inspection</td>
+<td>Not available (full inspection needs proxy-based mode)</td>
+<td>Full URL; block, warning and sign-in pages</td>
+</tr>
+<tr>
+<td>Warning and Authenticate</td>
+<td>Treated as Block</td>
+<td>Warning page / sign-in page</td>
+</tr>
+<tr>
+<td>Category usage quota</td>
+<td>Not applied</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>Override, safe search, YouTube restriction</td>
+<td>Not available</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>QUIC (HTTP/3)</td>
+<td>Blocked, browsers fall back to TLS</td>
+<td>Blocked, browsers fall back to TLS</td>
+</tr>
+</tbody>
+</table>
+<p>The profile editor repeats the flow-based limits in its last section, <strong>In
+flow-based policies</strong>, so the effect of a profile is visible where it is
+edited. For HTTPS the full URL is only known when the connection is
+decrypted: use a proxy-based policy with an
+<a href="../ssl-inspection/">SSL/SSH Inspection</a> profile set to <strong>Full SSL
+Inspection</strong> for path-based rules and block pages on HTTPS.</p>
+<h3 id="order-of-evaluation">Order of evaluation<a class="headerlink" href="#order-of-evaluation" title="Permanent link">&para;</a></h3>
+<p>For every request the profile checks, in this order:</p>
+<ol>
+<li><strong>Static URL filter</strong>, top to bottom. The first matching entry decides:
+   <strong>Block</strong> blocks, <strong>Monitor</strong> passes and logs, <strong>Allow</strong> passes without the
+   category check.</li>
+<li><strong>Web Category Overrides</strong>: the most specific override (a URL before its
+   domain, a domain before its parent domain) replaces the category of the
+   site.</li>
+<li><strong>Category action</strong>: the categories of the site are compared with the
+   profile. Block (or an override of the block, see below) comes first, then
+   Authenticate, Warning and Monitor. A site in no selected category passes.</li>
+</ol>
+<p>A site can be listed in more than one category. Broad categories such as
+<em>Mixed Adult Content</em> are only used when the site has no more specific
+category.</p>
+<p>A plain HTTP request whose host name does not resolve to the address the
+client connected to is blocked: the profile judges the name, so the name and
+the destination must belong together.</p>
+<h3 id="the-category-database">The category database<a class="headerlink" href="#the-category-database" title="Permanent link">&para;</a></h3>
+<p>Categories come from the UT1 web category lists of Université Toulouse
+Capitole (licence CC BY-SA 4.0). The firewall downloads the database itself;
+the cards above the profile list show its state:</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Category database</td>
+<td>Number of domains and URLs, time of the last update, <strong>Update now</strong> to download it immediately. While no database has been downloaded, category based filtering is inactive and a warning is shown.</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Name of the list, licence and attribution.</td>
+</tr>
+<tr>
+<td>Look up a URL</td>
+<td>Enter a host name or URL and click <strong>Check</strong> to see its categories (including Web Category Overrides).</td>
+</tr>
+</tbody>
+</table>
+<p>The automatic update interval (daily, weekly or manual only) is set under
+<strong>System &gt; Firmware &amp; Updates</strong> with the other update services; see
+<a href="../security-updates/">Security updates</a>.</p>
+<p>The categories are grouped as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Categories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security Risk</td>
+<td>Malicious Websites, Phishing, Cryptojacking, DDoS Services, Stalkerware, Dialers, Hacking, Residential Proxies</td>
+</tr>
+<tr>
+<td>Adult/Mature Content</td>
+<td>Pornography, Mixed Adult Content, Lingerie and Swimsuit, Dating, Gambling, Drug Abuse, Violence and Hate, Weapons and Dangerous Material, Sects, Astrology, Sex Education</td>
+</tr>
+<tr>
+<td>Potentially Liable</td>
+<td>Piracy (Warez), Proxy Avoidance (three variants), VPN Services, DNS over HTTPS, Remote Access, Dynamic DNS, Exam Cheating, Fake News, URL Shorteners, Marketingware, Advertising</td>
+</tr>
+<tr>
+<td>Bandwidth Consuming</td>
+<td>Streaming Media, Internet Radio, Software Downloads, File Sharing and Storage, Software Updates, Games, Educational Games, Manga and Comics</td>
+</tr>
+<tr>
+<td>General Interest - Personal</td>
+<td>Blogs, Celebrities, Chat, Cooking, Forums, Job Search, Mobile Phone Content, Shopping, Social Networking, Sports, Web-based Email, Child Education, News and Media, Artificial Intelligence, Translation</td>
+</tr>
+<tr>
+<td>General Interest - Business</td>
+<td>Banking, Finance, Cryptocurrency, Information Security, Web Hosting</td>
+</tr>
+<tr>
+<td>Local Categories</td>
+<td>Your own categories from <strong>Web Category Overrides &gt; Local Categories</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="factory-profiles">Factory profiles<a class="headerlink" href="#factory-profiles" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>default</td>
+<td>Blocks Malicious Websites, Phishing, Cryptojacking, DDoS Services, Stalkerware, Dialers, Pornography, Mixed Adult Content and Weapons and Dangerous Material.</td>
+</tr>
+<tr>
+<td>monitor-all</td>
+<td>Monitors every category: all visited sites are logged, nothing is blocked.</td>
+</tr>
+</tbody>
+</table>
+<p>Factory profiles can be edited, cloned and used like your own.</p>
+<p><img alt="Web Filter profile list" src="../../../assets/screenshots/web-filter/profile-list.png" /></p>
+<h2 id="create-a-web-filter-profile">Create a web filter profile<a class="headerlink" href="#create-a-web-filter-profile" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>Security Profiles &gt; Web Filter</strong> and click <strong>Create New</strong>, or
+   select a profile and click <strong>Clone</strong> to start from a copy.</li>
+<li>Enter a <strong>Name</strong> and, optionally, <strong>Comments</strong>.</li>
+<li>Under <strong>Category Based Filter</strong>, set the action of the categories (see
+   below).</li>
+<li>Add entries to the <strong>Static URL Filter</strong> where single sites need a
+   different treatment.</li>
+<li>For proxy-based policies, set <strong>Category Usage Quota</strong>, <strong>Override</strong> and
+   <strong>Search Engines</strong> as needed.</li>
+<li>Choose the <strong>Logging</strong> option and click <strong>OK</strong>. The change is applied
+   immediately; if applying fails, a banner offers <strong>Retry</strong>.</li>
+<li>Select the profile in the <strong>Security Profiles</strong> section of a firewall
+   policy (<strong>Web Filter</strong> toggle). <strong>+ Create</strong> next to the selector opens
+   this editor from the policy.</li>
+</ol>
+<h3 id="general">General<a class="headerlink" href="#general" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 letters, digits, dots, dashes and underscores; unique among the web filter profiles. Shown in the policy and in the logs.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text shown in the list.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="category-based-filter">Category Based Filter<a class="headerlink" href="#category-based-filter" title="Permanent link">&para;</a></h3>
+<p><img alt="Category Based Filter of the profile Office" src="../../../assets/screenshots/web-filter/profile-categories.png" /></p>
+<p>The table lists every category by group. Select one or more categories (or a
+whole group with <strong>Set</strong>) and choose the action. Categories without a
+selected action are allowed. The summary line counts the categories per
+action.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allow</td>
+<td>The category passes and is not logged (unless <strong>Log all URLs</strong> is on).</td>
+</tr>
+<tr>
+<td>Monitor</td>
+<td>The category passes and every request is logged as a security event.</td>
+</tr>
+<tr>
+<td>Block</td>
+<td>The request is blocked: a block page for plain HTTP and decrypted HTTPS, a reset or closed connection for HTTPS that is not decrypted.</td>
+</tr>
+<tr>
+<td>Warning</td>
+<td>Proxy-based: a warning page with <strong>Proceed</strong> and <strong>Go back</strong>. After <strong>Proceed</strong> the client may open the category (or the domain, see Warning prompt) for the warning interval. In flow-based policies the category is blocked.</td>
+</tr>
+<tr>
+<td>Authenticate</td>
+<td>Proxy-based: a sign-in page. Members of the groups chosen for the category may sign in and then open it for the warning interval. In flow-based policies the category is blocked.</td>
+</tr>
+</tbody>
+</table>
+<p>The following fields appear when a category uses Warning or Authenticate:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warning interval</td>
+<td>Hours, minutes and seconds a client may open the category after <strong>Proceed</strong> or after signing in; then the page is shown again. Default 5 minutes, at most 23 h 59 min 59 s.</td>
+</tr>
+<tr>
+<td>Warning prompt</td>
+<td><strong>Per category</strong>: one Proceed allows every site of the warned category. <strong>Per domain</strong>: the warning is shown again for every other domain of the category.</td>
+</tr>
+<tr>
+<td>Groups allowed to authenticate</td>
+<td>For each Authenticate category, the user groups (<strong>User &amp; Authentication &gt; User Groups</strong>) whose members may sign in. A sign-in only unlocks the categories of the user's own groups. Credentials are checked against the firewall users and the LDAP or RADIUS servers of the groups, never against the administrators.</td>
+</tr>
+</tbody>
+</table>
+<p>Warning and sign-in pages need a page the browser can display: for HTTPS
+this means full SSL inspection. With certificate inspection only, such HTTPS
+connections are ended unless the client already proceeded on a plain HTTP
+page of the same category.</p>
+<h3 id="category-usage-quota">Category Usage Quota<a class="headerlink" href="#category-usage-quota" title="Permanent link">&para;</a></h3>
+<p>Proxy-based policies only. A quota gives each client address a daily time
+budget for a category that has the action Monitor, Warning or Authenticate.
+Every minute with requests to the category counts as one minute; when the
+budget is used up, the category is blocked for that client until midnight.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Category</td>
+<td>A category with the action Monitor, Warning or Authenticate. Set the action first; <strong>Create New</strong> is unavailable while no category qualifies.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Time (the only type).</td>
+</tr>
+<tr>
+<td>Minutes per day</td>
+<td>1 to 1440.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="override">Override<a class="headerlink" href="#override" title="Permanent link">&para;</a></h3>
+<p>Proxy-based policies only. With an override, authorised users can open a
+blocked category for a limited time: the block page asks for a sign-in or
+for the override password. Entries of the static URL filter cannot be
+overridden. HTTPS needs full SSL inspection to show the page. Every override,
+every failed attempt and every request allowed by an override is logged with
+the user name.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Let users bypass blocked categories</td>
+<td>Switches the override on.</td>
+</tr>
+<tr>
+<td>Override with</td>
+<td><strong>User groups</strong>: users sign in with their network account. <strong>Password</strong>: one shared override password.</td>
+</tr>
+<tr>
+<td>Groups allowed to bypass</td>
+<td>User groups whose members may override (User groups only).</td>
+</tr>
+<tr>
+<td>Override password</td>
+<td>The shared password (Password only). It is stored as a hash and never shown again; leave the field empty to keep the stored password.</td>
+</tr>
+<tr>
+<td>Applies to</td>
+<td><strong>Device (IP address)</strong>: everyone using the client address. <strong>User</strong>: only the signed-in user on that device; a sign-in of another user there ends the override (User groups only).</td>
+</tr>
+<tr>
+<td>Allows</td>
+<td><strong>Category</strong>: the blocked categories of the page, on every web site. <strong>Domain</strong>: only the web site of the page.</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>How long an override lasts, 1 minute to 23 h 59 min. Default 15 minutes.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="static-url-filter">Static URL Filter<a class="headerlink" href="#static-url-filter" title="Permanent link">&para;</a></h3>
+<p><img alt="Static URL Filter, Search Engines and Logging of the profile Office" src="../../../assets/screenshots/web-filter/profile-url-filter.png" /></p>
+<p>Entries are checked from top to bottom before the categories; the first
+matching entry decides. Click <strong>Create New</strong> to add a row, the trash icon to
+remove one.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL</td>
+<td>The pattern, for example <code>example.com</code> or <code>example.com/path</code>.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td><strong>Simple</strong>: the domain and its subdomains, or a URL prefix (domain/path); a leading <code>http://</code> or <code>https://</code> is ignored. <strong>Wildcard</strong>: shell-style pattern (<code>*</code>, <code>?</code>) matched against the host name and against host plus path. <strong>Regular Expression</strong>: matched against host plus path.</td>
+</tr>
+<tr>
+<td>Action</td>
+<td><strong>Block</strong>, <strong>Allow</strong> (skips the category check) or <strong>Monitor</strong> (passes and logs).</td>
+</tr>
+</tbody>
+</table>
+<p>In flow-based policies, entries with a path only match plain HTTP, and
+regular expressions with alternatives or groups can only block or monitor
+(by server name), not allow.</p>
+<h3 id="search-engines">Search Engines<a class="headerlink" href="#search-engines" title="Permanent link">&para;</a></h3>
+<p>Proxy-based policies only, for plain HTTP and for HTTPS with full SSL
+inspection. Without decryption, use the safe search of a
+<a href="../dns-filter/">DNS filter</a> profile instead.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enforce safe search</td>
+<td>Google, Bing, DuckDuckGo and Yandex searches always use their strict safe search setting; the proxy adds the search engine's parameter to the request.</td>
+</tr>
+<tr>
+<td>YouTube Restricted Mode</td>
+<td><strong>Off</strong>, <strong>Moderate</strong> or <strong>Strict</strong> YouTube restricted mode (sent as a request header). Strict hides more videos than Moderate.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log all URLs</td>
+<td>Blocked and monitored requests are always logged as security events. On: allowed requests are logged too, for complete reporting. Logging also requires the policy's <strong>Log traffic</strong> setting to include security events.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-flow-based-policies">In flow-based policies<a class="headerlink" href="#in-flow-based-policies" title="Permanent link">&para;</a></h3>
+<p>A read-only list of what changes when the profile is used by a flow-based
+policy (see the table under Concepts).</p>
+<h2 id="web-category-overrides">Web Category Overrides<a class="headerlink" href="#web-category-overrides" title="Permanent link">&para;</a></h2>
+<p><strong>Menu:</strong> Security Profiles &gt; Web Category Overrides</p>
+<p>A category override gives a domain, an address or a URL prefix a category of
+your choice. It applies to every web filter profile, flow-based and
+proxy-based, and (for domains) to the <a href="../dns-filter/">DNS filter</a>. Use it to
+correct a wrong rating, to rate a site the database does not know, or to put
+sites into a <strong>local category</strong> of your own. The profiles then allow,
+monitor, warn or block the site by its new category, and the block page
+names the new category.</p>
+<p>The static URL filter of a web filter profile and the own block and allow
+lists of a DNS filter profile still decide first.</p>
+<p>The page has two tabs, <strong>Overrides</strong> and <strong>Local Categories</strong>.</p>
+<p><img alt="Web Category Overrides grouped by category" src="../../../assets/screenshots/web-filter/category-overrides.png" /></p>
+<p>The <strong>Overrides</strong> list shows the URL, the <strong>Original Category</strong> (the rating
+of the category database, <em>Unrated</em> when the database has no entry), the
+<strong>Status</strong>, <strong>Comments</strong> and <strong>Ref.</strong>, the number of web filter and DNS
+filter profiles that block or monitor the new category; click it to see
+them. The list can be grouped <strong>By category</strong> or shown <strong>By URL</strong>.</p>
+<h3 id="create-a-category-override">Create a category override<a class="headerlink" href="#create-a-category-override" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <strong>Security Profiles &gt; Web Category Overrides</strong> and click <strong>Create
+   New</strong>.</li>
+<li>Enter one or more URLs, one per row. Each row becomes an override with the
+   same category.</li>
+<li>Click <strong>Look up rating</strong> to see the current rating of the first URL.</li>
+<li>Under <strong>Override to</strong>, choose the <strong>Category</strong> group and the
+   <strong>Sub-Category</strong>.</li>
+<li>Click <strong>OK</strong>. The override is applied immediately.</li>
+</ol>
+<p><img alt="Editing the category override of casino.example.net" src="../../../assets/screenshots/web-filter/category-override-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL</td>
+<td>A domain (with its subdomains), an address, or a URL prefix (domain/path). Scheme, port and a trailing slash are removed. The most specific override wins: a URL before its domain, a domain before its parent domain. When creating, several entries can be entered, one per row.</td>
+</tr>
+<tr>
+<td>Look up rating</td>
+<td>Shows the <strong>Current rating</strong> (and whether it comes from a local override) and the <strong>Original Category</strong> from the database.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> or <strong>Disabled</strong>. A disabled override is kept but does not apply.</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>The category group; <strong>Local Categories</strong> are the ones of the Local Categories tab.</td>
+</tr>
+<tr>
+<td>Sub-Category</td>
+<td>The category the URL is treated as.</td>
+</tr>
+</tbody>
+</table>
+<p>URL overrides (with a path) apply to plain HTTP and decrypted HTTPS. HTTPS
+that is not decrypted is judged by the server name, so only domain overrides
+apply to it. The DNS filter only uses domain overrides.</p>
+<h3 id="local-categories">Local categories<a class="headerlink" href="#local-categories" title="Permanent link">&para;</a></h3>
+<p>A local category is a category of your own, for example <em>Partner portals</em> or
+<em>Approved streaming</em>. It appears in the category tables of every web filter
+and DNS filter profile in the group <strong>Local Categories</strong> with the action
+Allow; set the action there. Sites get into a local category through category
+overrides.</p>
+<ol>
+<li>On the <strong>Local Categories</strong> tab click <strong>Create New</strong>.</li>
+<li>Enter the <strong>Name</strong> (up to 63 characters, no commas, quotes or the
+   characters <code>| = : ;</code>), choose the <strong>Status</strong> and add <strong>Comments</strong>.</li>
+<li>Click <strong>OK</strong>, then create category overrides into the new category.</li>
+</ol>
+<p>The list shows the <strong>Number of Override URLs</strong> and the <strong>Profile
+references</strong> of each local category. Overrides into a disabled local
+category do not apply: the sites keep their list categories. Up to 127
+local categories can be created.</p>
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<p>The demo configuration used for the screenshots has two web filter profiles
+and seven category overrides. The demo sites below example.com, example.net
+and example.org are rated by overrides:</p>
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>casino.example.net, poker.example.org</td>
+<td>Gambling</td>
+</tr>
+<tr>
+<td>games.example.org</td>
+<td>Games</td>
+</tr>
+<tr>
+<td>video.example.com</td>
+<td>Streaming Media</td>
+</tr>
+<tr>
+<td>social.example.net</td>
+<td>Social Networking</td>
+</tr>
+<tr>
+<td>login-verify.example.com</td>
+<td>Phishing</td>
+</tr>
+<tr>
+<td>files.example.org</td>
+<td>File Sharing and Storage</td>
+</tr>
+</tbody>
+</table>
+<h3 id="office-flow-based-filtering-with-url-rules">Office: flow-based filtering with URL rules<a class="headerlink" href="#office-flow-based-filtering-with-url-rules" title="Permanent link">&para;</a></h3>
+<p>The policy <em>LAN to Internet</em> uses flow-based inspection with the profile
+<strong>Office</strong>:</p>
+<ul>
+<li><strong>Category Based Filter:</strong> the categories of <em>default</em> plus Gambling
+  blocked; Games, Streaming Media, Social Networking and File Sharing and
+  Storage monitored.</li>
+<li><strong>Static URL Filter:</strong> <code>files.example.org/share</code> Simple, <strong>Block</strong> (the
+  sharing area of an otherwise monitored site); <code>www.example.net</code> Simple,
+  <strong>Monitor</strong>.</li>
+</ul>
+<p>Result: casino.example.net is blocked (HTTPS by a connection reset, plain
+HTTP with a block page), games.example.org passes and is logged as
+monitored, and a plain HTTP download from files.example.org/share is
+blocked by the URL filter while the rest of files.example.org passes and is
+monitored.</p>
+<h3 id="guest-proxy-based-filtering-with-block-pages">Guest: proxy-based filtering with block pages<a class="headerlink" href="#guest-proxy-based-filtering-with-block-pages" title="Permanent link">&para;</a></h3>
+<p>The policy <em>Guest internet</em> uses proxy-based inspection with the profile
+<strong>Guest</strong>: the <em>default</em> categories plus Gambling, Games and File Sharing
+and Storage blocked, Streaming Media and Social Networking monitored. Guests
+opening casino.example.net get the block page with the reason <em>Gambling</em>,
+the URL, their address and the time. To show block pages for HTTPS sites
+too, add an SSL/SSH Inspection profile with <strong>Full SSL Inspection</strong> to the
+policy and install its CA certificate on the guest devices.</p>
+<h3 id="warning-before-social-networks">Warning before social networks<a class="headerlink" href="#warning-before-social-networks" title="Permanent link">&para;</a></h3>
+<p>To let staff decide for themselves, set Social Networking to <strong>Warning</strong> in
+a proxy-based profile, keep <strong>Warning interval</strong> at 5 minutes and <strong>Warning
+prompt</strong> at <strong>Per category</strong>. The first visit to a social network shows the
+warning page; after <strong>Proceed</strong>, social networks open without a page for
+five minutes.</p>
+<h3 id="correcting-a-rating">Correcting a rating<a class="headerlink" href="#correcting-a-rating" title="Permanent link">&para;</a></h3>
+<p>A supplier portal at portal.example.com is rated <em>Web-based Email</em> and
+blocked in a profile. Create a category override for <code>portal.example.com</code>
+into <strong>General Interest - Business &gt; Finance</strong> (or into a local category
+<em>Partner portals</em> that every profile allows). All profiles, and the DNS
+filter, treat the portal by its new category immediately.</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Look up a URL</strong> (card on the Web Filter page) and <strong>Look up rating</strong>
+  (category override editor) show how a site is categorised.</li>
+<li><strong>Security Profiles &gt; Diagnostics</strong> looks up a domain, URL or address in
+  every engine and shows what each profile would do and why; see
+  <a href="../diagnostics/">Diagnostics</a>.</li>
+<li><strong>Log &amp; Report &gt; Security</strong> lists the web filter events with the action,
+  profile, policy, category or URL rule, client and host. Filter on the
+  category <em>webfilter</em> or on a profile. Each event links to the session in
+  <strong>Forward Traffic</strong>.</li>
+<li><strong>Dashboard &gt; Security</strong> counts the web filter events by action and lists
+  the top blocked categories and sites; see
+  <a href="../../../monitoring-logs/">Monitoring &amp; Logs</a>.</li>
+<li>The <strong>Ref.</strong> column of the profile list and the references panel show
+  which policies use a profile; the policy list shows the profile badges of
+  each policy.</li>
+</ul>
+<p><img alt="Web filter events of the profile Guest in Log &amp; Report &gt; Security" src="../../../assets/screenshots/web-filter/security-log.png" /></p>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Without full SSL inspection, HTTPS is judged by the server name in the
+  TLS handshake. Connections without a server name (Encrypted Client Hello,
+  connections to bare addresses) are not categorised.</li>
+<li>QUIC (HTTP/3) is blocked for policies with a web filter so that browsers
+  use TLS, which can be inspected.</li>
+<li>In flow-based policies, Warning and Authenticate categories are blocked,
+  quotas do not apply, and override, safe search and YouTube restriction are
+  not available.</li>
+<li>Safe search and YouTube restriction in the web filter need plain HTTP or
+  full SSL inspection.</li>
+<li>Category based filtering is inactive until the category database has
+  been downloaded.</li>
+<li>Category quotas count per client address, not per user.</li>
+</ul>
+<h2 id="related-topics">Related topics<a class="headerlink" href="#related-topics" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../">Security Profiles overview</a></li>
+<li><a href="../dns-filter/">DNS Filter</a></li>
+<li><a href="../ssl-inspection/">SSL/SSH Inspection</a></li>
+<li><a href="../../firewall-policy/">Firewall Policy</a></li>
+<li><a href="../../../monitoring-logs/">Monitoring &amp; Logs</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../antivirus/" class="md-footer__link md-footer__link--prev" aria-label="Previous: AntiVirus">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                AntiVirus
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../dns-filter/" class="md-footer__link md-footer__link--next" aria-label="Next: DNS Filter">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                DNS Filter
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Documentation text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://boundgate.org" target="_blank" rel="noopener" title="Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pkg.boundgate.org" target="_blank" rel="noopener" title="Package repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/boundgate/core" target="_blank" rel="noopener" title="Source" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
