@@ -1,18 +1,19 @@
 # Boundgate documentation
 
 Boundgate is a firewall operating system based on OPNsense. It organises the
-firewall around ordered policies between interfaces, a central source NAT
-table, security profiles attached to policies and a log view per session,
-while keeping the configuration format and packages of its upstream platform.
+firewall around ordered policies between interfaces, with source NAT set on
+each policy (or, in the optional Central SNAT mode, in one central table),
+security profiles attached to policies and a log view per session, while
+keeping the configuration format and packages of its upstream platform.
 
 ## Where to start
 
 - [Install](getting-started/install.md): installer images and requirements.
 - [Firewall Policy](guides/firewall-policy.md): how traffic through the
   firewall is allowed, denied and logged.
-- [Central SNAT](guides/central-snat.md) and
-  [Local-In Policy](guides/local-in-policy.md): source NAT and traffic to the
-  firewall itself.
+- [NAT](guides/central-snat.md) and
+  [Local-In Policy](guides/local-in-policy.md): NAT modes, source and
+  destination NAT, and traffic to the firewall itself.
 - [Monitoring & Logs](monitoring-logs.md): sessions, events and dashboards.
 
 ## Conventions

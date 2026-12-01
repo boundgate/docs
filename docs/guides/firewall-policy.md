@@ -69,11 +69,18 @@ a **Create** entry for the object type being selected.
 
 ### NAT
 
-In the default Central SNAT mode a policy carries no NAT settings. Source NAT
-for accepted traffic comes from the rules in
-[Central SNAT](central-snat.md), and published servers are configured as
-destination NAT under **Policy & Objects > DNAT & Virtual IPs**. The policy
-for a published server uses the server's internal address as destination.
+In the default policy-based NAT mode each ACCEPT policy carries its own
+source NAT settings: the **NAT** switch (on for a new policy) translates the
+source address to the address of the outgoing interface or to an IP pool. A
+published server is a virtual IP under **Policy & Objects > Virtual IPs**,
+used as the destination of the policy that allows the traffic to it.
+
+In the optional Central SNAT mode a policy carries no NAT settings apart
+from NAT46 / NAT64. Source NAT for accepted traffic comes from the rules in
+**Policy & Objects > Central SNAT**, virtual IPs under **Policy & Objects >
+DNAT & Virtual IPs** apply on their own, and the policy for a published
+server uses the server's internal address as destination. See
+[NAT](central-snat.md) for both modes and how to switch between them.
 
 ### Security profiles and logging
 
@@ -107,6 +114,7 @@ The list has two views, selected with the view button next to **Export**:
 | Service | Services and service groups; *ALL* when unrestricted |
 | Action | ACCEPT or DENY |
 | Security Profiles | Attached profiles and the inspection mode |
+| NAT / IP Pool | Policy-based NAT: whether the policy translates, and its IP pools. Central SNAT mode: the matching Central SNAT rules (optional column) |
 | Log | *All* (all sessions), *Security events*, *Violation* (blocked traffic) or not logged |
 | Bytes / Hits | Traffic and packets counted since the last filter reload or counter reset |
 
@@ -149,8 +157,10 @@ conditions on single columns. **Export** saves the list as CSV or JSON.
    the picker.
 4. Under **Source & Destination**, choose the **IP version** and select the
    **Source**, **Destination** and **Service** objects.
-5. For an ACCEPT policy, choose the inspection mode and the security
-   profiles under **Security Profiles**.
+5. For an ACCEPT policy, choose the inspection mode and check the NAT
+   settings under **Firewall/Network Options** (in policy-based NAT mode NAT
+   is on for a new policy), then choose the security profiles under
+   **Security Profiles**.
 6. Under **Logging Options**, choose what to log.
 7. Click **Save**. The policy is applied immediately.
 
@@ -183,8 +193,11 @@ conditions on single columns. **Export** saves the list as CSV or JSON.
 | Setting | Description |
 |---|---|
 | Inspection mode | **Flow-based** inspects packets as they pass; **Proxy-based** terminates web connections on the firewall to inspect their content. Profile options that do not apply to the selected mode are hidden. |
-| NAT | In Central SNAT mode, a note links to the Central SNAT rules that translate this policy's traffic. |
-| NAT46 / NAT64 | Translation between IPv4 and IPv6 for this policy: **Off** (default), **NAT46** or **NAT64**. |
+| NAT | Policy-based NAT: translates the source address of the accepted traffic; on for a new policy. Central SNAT mode: a note links to the Central SNAT rules that translate this policy's traffic. |
+| NAT type | Policy-based NAT, with NAT on: **NAT** (same IP version), **NAT46** or **NAT64**. |
+| IP pool configuration | Policy-based NAT, with NAT on: **Use Outgoing Interface Address** or **Use Dynamic IP Pool** (one IPv4 and / or one IPv6 pool). |
+| Source port translation | Policy-based NAT, with NAT on: **Always**, **When port conflicts** (default) or **Never**. |
+| NAT46 / NAT64 | Central SNAT mode: translation between IPv4 and IPv6 for this policy, **Off** (default), **NAT46** or **NAT64**. |
 
 ### Security Profiles
 
@@ -237,7 +250,8 @@ IPv6. Both are on by default.
 The examples use the objects of the demo configuration: the zone
 *Internal* (LAN and voice VLAN), the zone *Untrusted* (guest VLAN), the DMZ
 port, the factory SD-WAN zone *SD-WAN* with the members *ISP-A* and
-*ISP-B*, and the IPsec tunnel *Branch-Office*.
+*ISP-B*, and the IPsec tunnel *Branch-Office*. The demo configuration runs
+in Central SNAT mode; the examples give the settings for both NAT modes.
 
 ### Internet access for the office
 
@@ -251,17 +265,21 @@ port, the factory SD-WAN zone *SD-WAN* with the members *ISP-A* and
 | Service | ALL |
 | Action | ACCEPT |
 | Log traffic | All sessions |
+| NAT (policy-based NAT) | On, **Use Outgoing Interface Address** |
 
-Source NAT to the address of the outgoing WAN interface comes from a Central
-SNAT rule with the outgoing interface *SD-WAN*.
+In policy-based NAT mode the policy translates the source to the address of
+the outgoing WAN interface. In Central SNAT mode the policy has no NAT
+setting; a Central SNAT rule with the outgoing interface *SD-WAN* does the
+same translation.
 
 ### Publishing a web server in the DMZ
 
-1. Under **Policy & Objects > DNAT & Virtual IPs**, create a virtual IP that
-   maps the public address 203.0.113.4 on the WAN interface to the web
-   server 192.0.2.130.
-2. Create an address object *Web Server* for 192.0.2.130 and
-   2001:db8:0:20::130.
+1. Under **Policy & Objects > Virtual IPs** (**DNAT & Virtual IPs** in
+   Central SNAT mode), create a virtual IP *Web-Server-VIP* that maps the
+   public address 203.0.113.4 on the WAN interface to the web server
+   192.0.2.130.
+2. In Central SNAT mode, create an address object *Web Server* for
+   192.0.2.130 and 2001:db8:0:20::130.
 3. Create the policy:
 
 | Setting | Value |
@@ -270,12 +288,15 @@ SNAT rule with the outgoing interface *SD-WAN*.
 | Incoming interface | SD-WAN |
 | Outgoing interface | port4 (DMZ) |
 | Source | all |
-| Destination | Web Server |
+| Destination | Policy-based NAT: Web-Server-VIP. Central SNAT mode: Web Server |
 | Service | HTTP, HTTPS |
 | Action | ACCEPT |
 
-The destination is the server's internal address: destination NAT happens
-before the policy is checked.
+In policy-based NAT mode the virtual IP is applied by the policy that uses
+it as destination. Switch NAT off on this policy unless the server should
+see the firewall's address as the source. In Central SNAT mode the
+virtual IP applies on its own before the policy is checked, so the
+destination is the server's internal address.
 
 ### Keeping guests away from internal networks
 

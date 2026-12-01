@@ -82,7 +82,7 @@ nav:
       - Install: getting-started/install.md
   - Configuration guides:
       - Firewall Policy: guides/firewall-policy.md
-      - Central SNAT: guides/central-snat.md
+      - NAT: guides/central-snat.md
       - Local-In Policy: guides/local-in-policy.md
       - Interfaces & Zones: guides/interfaces-zones.md
       - SD-WAN: guides/sd-wan.md
