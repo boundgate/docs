@@ -142,6 +142,8 @@ configured as [Local-In Policy](local-in-policy.md).
 | Default gateway | **Same as Interface IP** or a specified address. |
 | DNS server | **Same as System DNS**, **Same as Interface IP** or specified addresses. |
 | Lease time (s) | Validity of a lease in seconds. |
+| IPv6-only preferred | Sends DHCP option 108 (RFC 8925) to clients that ask for it; see [IPv6-only preferred](#ipv6-only-preferred-dhcp-option-108). |
+| IPv6-only wait time (s) | How long such a client stays without IPv4 before it asks again, 300 to 86400 seconds (default 1800). |
 | Client Address Rules | Fixed addresses for known clients. **Add from Current Leases** creates a rule from a current lease. The implicit last rule assigns addresses from the range to unknown clients. |
 
 The leases are shown under **Dashboard > DHCP Monitor**.
@@ -174,6 +176,70 @@ list and the router advertisement priority, interval, lifetime and MTU.
 | Outbound / Inbound shaping profile | Traffic shaping profiles for the interface (existing interfaces only). |
 | Status | Enables or disables the interface. The interface that carries the current management session cannot be disabled. |
 | MTU | Advanced option; empty uses the device default (usually 1500). |
+
+## IP versions
+
+**Menu:** System > Settings, section **System Operation Settings**
+
+![IP versions in System > Settings](../assets/screenshots/interfaces-zones/ip-versions.png)
+
+The firewall runs IPv4 and IPv6 side by side. **IP versions** turns one of
+them off for the whole firewall; interfaces listed under **Keep for the
+firewall itself** keep the turned off version for the firewall's own traffic.
+The fields are described in [Settings](system/settings.md#ip-versions).
+
+The turned off version:
+
+- is dropped before any policy, in both directions. On a kept interface,
+  traffic to and from the firewall itself passes; traffic of that version is
+  never forwarded, also not between two kept interfaces;
+- gets no addresses on the interfaces, except on the kept ones. The address
+  settings stay and are configured again when the version is turned back on;
+- is not served by DHCP, DHCPv6 or router advertisements. The DHCP settings
+  of the interfaces stay;
+- is not negotiated by IPsec tunnels (client address pools and traffic
+  selectors of that version are left out). In WireGuard and OpenVPN tunnels
+  its traffic is dropped;
+- is hidden on the configuration pages: sections of that version show a note
+  instead of their settings, and the policy editor offers only what applies;
+- can not be used in new address objects, virtual IPs and IP pools. An IPv4
+  pool for NAT64 is still accepted with IPv6 only.
+
+Existing policies and objects of that version are kept unchanged and apply
+again when the version is turned back on.
+
+A change is refused when it would end the current web session (turning off
+the IP version the session uses, unless the interface it arrives on is kept)
+or leave an interface with administrative access without any access. Every
+change is applied with a 60 second rollback, see
+[Settings](system/settings.md#ip-versions).
+
+### IPv6 only with IPv4 destinations
+
+Clients on IPv6-only networks reach servers that only have IPv4 through NAT64
+and DNS64:
+
+1. In [Firewall Policy](firewall-policy.md), create an ACCEPT policy from the
+   internal interfaces to the internet uplink with **NAT64** (NAT46 / NAT64 in
+   Central SNAT mode, NAT type with policy-based NAT). The settings page shows
+   how many NAT64 policies exist.
+2. In **System > Settings**, select **IPv6 only**, add the internet uplink to
+   **Keep for the firewall itself** (NAT64 leaves through its IPv4 address) and
+   switch **DNS64** on. Add the management interface as well while
+   administrators still connect over IPv4.
+3. The clients use the firewall as DNS server (the default of the DHCPv6 and
+   router advertisement settings).
+
+### IPv6-only preferred (DHCP option 108)
+
+**IPv6-only preferred** in the DHCP Server section of an interface is a
+middle ground for networks that still have IPv4 clients. The firewall sends
+DHCP option 108 to clients that ask for it. Devices that can work with IPv6
+alone, translating their remaining IPv4 traffic themselves (464XLAT), then
+give up their IPv4 address and use IPv6 with NAT64; all other devices still
+get an IPv4 address from the same DHCP server. The network needs IPv6, a
+NAT64 policy and DNS64. The option is independent of the IP versions setting
+and is available while IPv4 is on.
 
 ## Create a VLAN
 
