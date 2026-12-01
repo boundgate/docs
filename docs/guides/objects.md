@@ -143,7 +143,9 @@ An internet service is the set of addresses, protocols and ports of a
 well-known online service, for example *Microsoft-Office365.Teams* or
 *GitHub-Git*. The firewall downloads the address lists that the providers
 publish and keeps them current, so a policy for a cloud service does not
-need address objects that age.
+need address objects that age. The catalogue, its updates and its use by
+the security profiles are described in
+[Internet Service Database](security-profiles/internet-service-database.md).
 
 The page has four tabs:
 

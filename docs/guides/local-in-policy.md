@@ -211,7 +211,8 @@ Scan protection blocks sources that probe the firewall or the networks
 behind it. A source whose blocked connection attempts reach many different
 ports within the detection window is put on a block list for the block
 duration, on the selected interfaces, for traffic to the firewall and
-through it (for example to a published server).
+through it (for example to a published server). See also
+[Scan Protection](security-profiles/scan-protection.md).
 
 | Field | Description |
 |---|---|

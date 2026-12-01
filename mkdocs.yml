@@ -95,7 +95,7 @@ nav:
           - Interfaces & Zones: guides/interfaces-zones.md
           - DHCP: guides/dhcp.md
           - DNS: guides/dns.md
-          - Routing: guides/routing.md
+          - Static & Policy Routes: guides/routing.md
           - SD-WAN: guides/sd-wan.md
           - Traffic Shaping: guides/traffic-shaping.md
           - Load Balancing: guides/load-balancing.md

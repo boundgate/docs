@@ -10,10 +10,10 @@ Every entry of the web interface's menu, with the guide that describes it.
 | Dashboard > Security | [Dashboards](../monitoring/dashboards.md#security-dashboard) |
 | Dashboard > Firewall User Monitor | [Firewall User Monitor](../monitoring/firewall-user-monitor.md) |
 | Dashboard > Detected Devices | [Detected Devices](../monitoring/detected-devices.md) |
-| Dashboard > DHCP Monitor | [Monitors](../monitoring/monitors.md#dhcp-monitor) |
-| Dashboard > Routing Monitor | [Monitors](../monitoring/monitors.md#routing-monitor) |
-| Dashboard > Traffic Shaping Monitor | [Monitors](../monitoring/monitors.md#traffic-shaping-monitor) |
-| Dashboard > Load Balance Monitor | [Monitors](../monitoring/monitors.md#load-balance-monitor) |
+| Dashboard > DHCP Monitor | [DHCP](../guides/dhcp.md#monitor-leases) |
+| Dashboard > Routing Monitor | [Static Routes and Policy Routes](../guides/routing.md#routing-monitor) |
+| Dashboard > Traffic Shaping Monitor | [Traffic Shaping](../guides/traffic-shaping.md#traffic-shaping-monitor) |
+| Dashboard > Load Balance Monitor | [Load Balancing](../guides/load-balancing.md#load-balance-monitor) |
 | Dashboard > WiFi Clients | [WiFi Controller](../guides/wifi-controller.md#verification-wifi-clients) |
 | Dashboard > IPsec Monitor | [VPN monitors and VPN Map](../guides/vpn/monitors.md#ipsec-monitor) |
 | Dashboard > OpenVPN Monitor | [VPN monitors and VPN Map](../guides/vpn/monitors.md#openvpn-monitor) |
@@ -25,12 +25,12 @@ Every entry of the web interface's menu, with the guide that describes it.
 | Menu entry | Guide |
 |---|---|
 | Network > Interfaces | [Interfaces & Zones](../guides/interfaces-zones.md) |
-| Network > DNS |  |
-| Network > DNS Servers |  |
+| Network > DNS | [DNS](../guides/dns.md) |
+| Network > DNS Servers | [DNS](../guides/dns.md#dns-service-on-interface) |
 | Network > SD-WAN | [SD-WAN](../guides/sd-wan.md) |
-| Network > Static Routes |  |
-| Network > Policy Routes |  |
-| Network > Diagnostics |  |
+| Network > Static Routes | [Static Routes and Policy Routes](../guides/routing.md#static-routes) |
+| Network > Policy Routes | [Static Routes and Policy Routes](../guides/routing.md#policy-routes) |
+| Network > Diagnostics | [Network Diagnostics](../guides/diagnostics.md) |
 
 ## Policy & Objects
 
@@ -39,15 +39,15 @@ Every entry of the web interface's menu, with the guide that describes it.
 | Policy & Objects > Firewall Policy | [Firewall Policy](../guides/firewall-policy.md) |
 | Policy & Objects > Central SNAT | [NAT](../guides/central-snat.md#central-snat-rules) |
 | Policy & Objects > Local-In Policy | [Local-In Policy](../guides/local-in-policy.md) |
-| Policy & Objects > Addresses |  |
+| Policy & Objects > Addresses | [Objects](../guides/objects.md#addresses) |
 | Policy & Objects > Internet Service Database | [Internet Service Database](../guides/security-profiles/internet-service-database.md) |
 | Policy & Objects > Threat Feeds | [Threat Feeds](../guides/security-profiles/threat-feeds.md) |
-| Policy & Objects > Services |  |
-| Policy & Objects > DNAT & Virtual IPs |  |
-| Policy & Objects > IP Pools | [NAT](../guides/central-snat.md#ip-pools) |
-| Policy & Objects > Traffic Shaping |  |
-| Policy & Objects > Virtual Servers |  |
-| Policy & Objects > Health Check |  |
+| Policy & Objects > Services | [Objects](../guides/objects.md#services) |
+| Policy & Objects > DNAT & Virtual IPs | [Objects](../guides/objects.md#virtual-ips) |
+| Policy & Objects > IP Pools | [Objects](../guides/objects.md#ip-pools) |
+| Policy & Objects > Traffic Shaping | [Traffic Shaping](../guides/traffic-shaping.md) |
+| Policy & Objects > Virtual Servers | [Load Balancing](../guides/load-balancing.md#create-a-virtual-server) |
+| Policy & Objects > Health Check | [Load Balancing](../guides/load-balancing.md#create-a-health-check) |
 
 ## Security Profiles
 
