@@ -903,6 +903,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#how-a-new-connection-is-evaluated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a new connection is evaluated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#interfaces-in-a-policy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2973,6 +2984,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#how-a-new-connection-is-evaluated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a new connection is evaluated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#interfaces-in-a-policy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3283,6 +3305,39 @@ office above it are found first.</p>
 <p>A connection that matches no policy is dropped by the <strong>Implicit Deny</strong> entry
 at the end of the list. Replies belonging to an accepted connection are
 passed automatically and need no policy of their own.</p>
+<h3 id="how-a-new-connection-is-evaluated">How a new connection is evaluated<a class="headerlink" href="#how-a-new-connection-is-evaluated" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>---
+config:
+  flowchart:
+    curve: linear
+---
+flowchart TD
+    A([New connection arrives on an interface]) --&gt; D[Destination NAT: a virtual IP maps the destination to the internal server]
+    D --&gt; B{Addressed to the firewall itself?}
+    B -- yes --&gt; L[Local-In policy]
+    B -- no --&gt; R[Routing selects the outgoing interface: policy routes, SD-WAN rules, routing table]
+    R --&gt; P[Firewall policies, top to bottom: interfaces, source, destination, service, schedule]
+    P --&gt; M{First matching policy}
+    M -- ACCEPT --&gt; S[Security profiles inspect the session, flow-based or proxy-based]
+    M -- DENY --&gt; X([Dropped, logged with Log Violation Traffic])
+    M -- no match --&gt; I([Implicit Deny: dropped and logged])
+    S -- allowed --&gt; N[Source NAT: NAT setting of the policy or Central SNAT rule]
+    S -- blocked --&gt; Y([Blocked by the profile, security event logged])
+    N --&gt; F([Forwarded; the session is tracked and its replies pass])
+    classDef decision stroke:#C03E14,stroke-width:2px
+    class B,M decision</code></pre>
+<p>Only the first packet of a connection takes this path. Once a policy accepts
+it, the connection is entered in the state table with its translations, and
+every later packet of it, in both directions, is matched against that entry
+instead of the policy list. This is why replies need no policy of their own,
+and why the Bytes / Hits counters of a policy keep growing while the
+connections it accepted are open.</p>
+<p>Destination NAT comes first, so the policy for a published server sees the
+server as the destination: in Central SNAT mode its internal address, in
+policy-based NAT mode the virtual IP that the policy names. Routing comes
+before the policy check because the outgoing interface is one of the match
+criteria. Source NAT is applied last, to traffic that is already accepted, so
+source addresses in policies are always the original, internal ones.</p>
 <h3 id="interfaces-in-a-policy">Interfaces in a policy<a class="headerlink" href="#interfaces-in-a-policy" title="Permanent link">&para;</a></h3>
 <p>The <strong>Incoming interface</strong> and <strong>Outgoing interface</strong> of a policy can each
 hold one or more of the following:</p>
@@ -3987,8 +4042,11 @@ office</em> (Branch-Office → Internal and port4 (DMZ)). See
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
+  <script src="../../assets/javascripts/mermaid-11.17.2.min.js"></script>
+  
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
+
   </body>
 </html>

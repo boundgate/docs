@@ -3239,6 +3239,12 @@ references are removed.</p>
 <p>The steps use the demo configuration: the head office firewall
 (WAN address 203.0.113.2, networks 192.0.2.0/24) and a branch office gateway
 at 203.0.113.50 with the network 198.51.100.128/25.</p>
+<p><a href="../../../assets/diagrams/ipsec/site-to-site.svg"><img alt="Site-to-site topology: head office and branch office connected by the route-based IPsec tunnel Branch-Office" src="../../../assets/diagrams/ipsec/site-to-site.svg" /></a></p>
+<p>The tunnel runs between the WAN addresses 203.0.113.2 and 203.0.113.50
+across the internet. On the head office firewall it is the interface
+<em>Branch-Office</em>: a static route sends traffic for 198.51.100.128/25 into
+it, and policies allow the traffic between <em>Internal</em> and <em>Branch-Office</em>.
+The second WAN (198.51.100.2) is not used by this tunnel.</p>
 <h3 id="1-network">1. Network<a class="headerlink" href="#1-network" title="Permanent link">&para;</a></h3>
 <p>Go to <strong>VPN &gt; IPsec Tunnels</strong>, click <strong>Create New</strong> and fill in the general
 settings and the <strong>Network</strong> section.</p>
@@ -3821,8 +3827,10 @@ route and the policies.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
+  
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
+
   </body>
 </html>
