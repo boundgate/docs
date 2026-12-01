@@ -37,6 +37,8 @@ query port.
 
 Go to **System > SNMP**.
 
+![System > SNMP](../../assets/screenshots/system/snmp.png)
+
 
 ### System Information and SNMP Agent
 
@@ -71,6 +73,8 @@ SNMP v2c and receive its traps.
 
 1. Under **SNMP v1/v2c**, click **Create New**.
 2. Fill in the fields and click **Save**.
+
+![SNMP community monitoring](../../assets/screenshots/system/snmp-community.png)
 
 
 | Field | Description |
