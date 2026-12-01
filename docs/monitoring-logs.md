@@ -1,42 +1,36 @@
 # Monitoring & Logs
 
-**Menus:** Log & Report; Dashboard
+**Menus:** Dashboard; Log & Report
 
-## Traffic logs
+The firewall shows its state on dashboards and monitors, and keeps its
+traffic, events and security verdicts in a local log database.
 
-**Log & Report > Forward Traffic** (traffic through the firewall) and
-**Local Traffic** (traffic to the firewall) show one entry per session, with
-bytes and packets.
+| Page | Menu | Guide |
+|---|---|---|
+| Status dashboard | Dashboard > Status | [Dashboards](monitoring/dashboards.md#status-dashboard) |
+| Security dashboard | Dashboard > Security | [Dashboards](monitoring/dashboards.md#security-dashboard) |
+| Firewall User Monitor | Dashboard > Firewall User Monitor | [Firewall User Monitor](monitoring/firewall-user-monitor.md) |
+| Detected Devices | Dashboard > Detected Devices | [Detected Devices](monitoring/detected-devices.md) |
+| DHCP, Routing, Traffic Shaping and Load Balance monitors | Dashboard > ... Monitor | [Monitors](monitoring/monitors.md) |
+| WiFi Clients | Dashboard > WiFi Clients | WiFi Controller |
+| IPsec, OpenVPN and WireGuard monitors, VPN map | Dashboard > ... Monitor, VPN Map | VPN monitors and map |
+| Forward and local traffic | Log & Report > Forward Traffic, Local Traffic | [Logs and reports](monitoring/logs.md#traffic-logs) |
+| Events | Log & Report > Events | [Logs and reports](monitoring/logs.md#events) |
+| Security events | Log & Report > Security | [Logs and reports](monitoring/logs.md#security) |
+| Rankings | Log & Report > Top Views | [Logs and reports](monitoring/logs.md#top-views) |
+| Log settings | Log & Report > Settings | [Logs and reports](monitoring/logs.md#settings) |
 
-- Filters (including exclusions), saved filters and time ranges from
-  5 minutes to 30 days.
-- Live refresh, selectable columns and CSV export.
-- Entry details explain which policy matched, or why traffic was denied.
-- **Create policy for this traffic** pre-fills a
-  [firewall policy](guides/firewall-policy.md) from a session.
-- Optional host names (from DNS) and countries.
+## Where to start
 
-## Events
-
-**Log & Report > Events** groups system messages by type: System, Router,
-VPN, SD-WAN, User, HA and Debug (off by default). Each entry has a severity
-level; repeated messages are collapsed into one entry with a count.
-
-## Security
-
-**Log & Report > Security** shows the events of the
-[security profiles](guides/security-profiles/index.md).
-
-## Settings
-
-**Log & Report > Settings** controls session logging, retention in days,
-maximum database size, logging of local traffic, event collection, and the
-enrichment of entries with DNS, intrusion detection and GeoIP data.
-
-## Dashboards
-
-- **Dashboard > Status:** widgets for system, resources, sessions, bandwidth,
-  top sources, destinations and applications, security, SD-WAN, VPN and
-  updates.
-- **Dashboard > Security:** charts of security events, with report export.
-- Monitors for DHCP, routing, VPN and users.
+- **Is the firewall healthy?** The Status dashboard: resources, interfaces,
+  SD-WAN members and pending updates.
+- **Why is a connection blocked?** Forward Traffic, filtered by the client
+  address and the action *deny*; **Why denied** in the log details names the
+  reason.
+- **What did the security profiles stop?** The Security dashboard, then the
+  security log for the details.
+- **Who is on the network?** The Firewall User Monitor for signed-in users,
+  Detected Devices for all devices.
+- **What changed?** Events (System Events) lists configuration changes with
+  the administrator; the configuration revisions show the exact difference
+  ([Backup and restore](guides/system/backup-restore.md#compare-and-undo-changes-revisions)).

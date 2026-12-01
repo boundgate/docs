@@ -105,7 +105,22 @@ nav:
       - Security Profiles:
           - guides/security-profiles/index.md
           - Geo Blocking: guides/security-profiles/geo-blocking.md
-  - Monitoring & Logs: monitoring-logs.md
+      - System:
+          - Administrators & Admin Profiles: guides/system/administrators.md
+          - REST API: guides/system/api.md
+          - Settings: guides/system/settings.md
+          - Certificates: guides/system/certificates.md
+          - Firmware & Updates: guides/system/firmware-updates.md
+          - Backup & Restore: guides/system/backup-restore.md
+          - High Availability: guides/system/high-availability.md
+          - SNMP & LLDP: guides/system/snmp-lldp.md
+  - Monitoring & Logs:
+      - monitoring-logs.md
+      - Dashboards: monitoring/dashboards.md
+      - Monitors: monitoring/monitors.md
+      - Firewall User Monitor: monitoring/firewall-user-monitor.md
+      - Detected Devices: monitoring/detected-devices.md
+      - Logs & Reports: monitoring/logs.md
   - Release notes: release-notes/index.md
   - About: about.md
   - Website: https://boundgate.org
