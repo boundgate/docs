@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/captive-portal/">
       
       
-        <link rel="prev" href="../users-authentication/">
+        <link rel="prev" href="../users-authentication/settings/">
       
       
         <link rel="next" href="../security-profiles/">
@@ -782,9 +782,34 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../users-authentication/" class="md-nav__link">
+    
+    
+      
         
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -798,7 +823,163 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users & Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users &amp; Authentication
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/users-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/ldap-radius/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDAP and RADIUS servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/user-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -871,10 +1052,71 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#settings" class="md-nav__link">
+  <a href="#concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is captured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operating-system-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operating system detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-can-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can sign in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
       
     </span>
   </a>
@@ -882,10 +1124,60 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#behaviour" class="md-nav__link">
+  <a href="#enable-the-captive-portal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Behaviour
+        Enable the captive portal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enable the captive portal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-exemptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Exemptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#https-and-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS and certificates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-login-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External login page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-login-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The login page
       
     </span>
   </a>
@@ -893,10 +1185,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limits" class="md-nav__link">
+  <a href="#example-guest-network-with-accounts-from-reception" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limits
+        Example: guest network with accounts from reception
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
       
     </span>
   </a>
@@ -1669,10 +1994,71 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#settings" class="md-nav__link">
+  <a href="#concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Settings
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-captured" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is captured
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operating-system-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operating system detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-can-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who can sign in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
       
     </span>
   </a>
@@ -1680,10 +2066,60 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#behaviour" class="md-nav__link">
+  <a href="#enable-the-captive-portal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Behaviour
+        Enable the captive portal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enable the captive portal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#network-exemptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Exemptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#https-and-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS and certificates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-login-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External login page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-login-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The login page
       
     </span>
   </a>
@@ -1691,10 +2127,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limits" class="md-nav__link">
+  <a href="#example-guest-network-with-accounts-from-reception" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limits
+        Example: guest network with accounts from reception
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
       
     </span>
   </a>
@@ -1728,32 +2197,383 @@
 
 <h1 id="captive-portal">Captive Portal<a class="headerlink" href="#captive-portal" title="Permanent link">&para;</a></h1>
 <p><strong>Menu:</strong> Network &gt; Interfaces &gt; (interface) &gt; Security mode: Captive Portal</p>
-<p>The captive portal requires users on an interface to sign in before they can
-use the network. It is enabled per interface.</p>
-<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<p>A captive portal asks the people on a network to sign in on a web page
+before the firewall forwards their traffic. It is typically used on guest
+and visitor networks, in shared offices and on networks for personal
+devices. The portal is switched on per interface, in the interface editor.</p>
+<p>The portal only authenticates. What a signed-in user may reach is still
+decided by the <a href="../firewall-policy/">firewall policies</a> of the interface,
+which can also refer to the user and the user's groups.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<h3 id="what-is-captured">What is captured<a class="headerlink" href="#what-is-captured" title="Permanent link">&para;</a></h3>
+<p>While a device on a portal interface has not signed in:</p>
+<table>
+<thead>
+<tr>
+<th>Traffic</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web requests (HTTP) to other networks</td>
+<td>Answered with a redirect to the login page.</td>
+</tr>
+<tr>
+<td>HTTPS to other networks</td>
+<td>With the HTTPS login page: answered with the login page's certificate and a redirect to the login page (the browser shows a certificate warning first). Without it: rejected.</td>
+</tr>
+<tr>
+<td>Other traffic to other networks</td>
+<td>Rejected at once (TCP reset or ICMP unreachable), so applications fail quickly instead of waiting.</td>
+</tr>
+<tr>
+<td>DNS and DHCP of the firewall, the login page</td>
+<td>Allowed.</td>
+</tr>
+<tr>
+<td>Management of the firewall (Administrative Access, Local-In policies)</td>
+<td>Never captured.</td>
+</tr>
+<tr>
+<td>Traffic matching a <strong>Network Exemption</strong></td>
+<td>Passes without sign-in, subject to the policies.</td>
+</tr>
+</tbody>
+</table>
+<p>After the sign-in, all addresses of the device (its IPv4 address and its
+IPv6 addresses, identified by the device's MAC address) are admitted
+together, and the device's traffic continues to the firewall policies.</p>
+<h3 id="operating-system-detection">Operating system detection<a class="headerlink" href="#operating-system-detection" title="Permanent link">&para;</a></h3>
+<p>Phones, tablets and computers check for a portal when they join a network,
+by requesting a known test page. Before the sign-in, these requests receive
+the redirect to the login page, so the device opens the login page by
+itself. After the sign-in they receive the normal answer, and the device
+reports the network as connected.</p>
+<p>With the HTTPS login page, the firewall also announces the portal through
+DHCP: option 114 (DHCPv4) and option 103 (DHCPv6) carry the address of the
+captive portal API (RFC 8908). Devices that support it learn about the portal
+before they send any request, and ask the API whether they are still
+captive.</p>
+<h3 id="who-can-sign-in">Who can sign in<a class="headerlink" href="#who-can-sign-in" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>User access</th>
+<th>Who is admitted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allow all</td>
+<td>Every firewall user who signs in with a valid password: local users, remote users, and users of the LDAP and RADIUS servers named in user groups.</td>
+</tr>
+<tr>
+<td>Restricted to Groups</td>
+<td>Only members of the selected <a href="../users-authentication/users-groups/">user groups</a>, including the users admitted through remote groups of LDAP and RADIUS servers.</td>
+</tr>
+</tbody>
+</table>
+<p>Two-factor users enter the code in front of the password. Guest accounts
+created in <strong>Guest Management</strong> sign in like other users while they have not
+expired.</p>
+<h3 id="sessions">Sessions<a class="headerlink" href="#sessions" title="Permanent link">&para;</a></h3>
+<p>A session ends when the user clicks <strong>Sign out</strong>, when the idle or hard
+timeout expires, when an administrator deauthenticates the user in the
+Firewall User Monitor, or, with <strong>One device per user</strong>, when the same user
+signs in on another device. The device is then captured again.</p>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
+<p>The <strong>Security mode</strong> is available on LAN, DMZ and VLAN interfaces with a
+manual (static) IPv4 address. It is not available on:</p>
 <ul>
-<li><strong>Portal type:</strong> local (built-in login page) or external.</li>
-<li><strong>User access:</strong> allow all users, or restrict to selected
-  <a href="../users-authentication/">user groups</a> (local, LDAP or RADIUS).</li>
-<li><strong>After sign-in:</strong> redirect to the originally requested page or to a fixed
-  URL.</li>
-<li><strong>Page text:</strong> title, message and disclaimer of the built-in page.</li>
-<li><strong>Timeouts:</strong> idle and hard timeout, concurrent logins.</li>
-<li><strong>HTTPS</strong> login page with a selectable certificate.</li>
-<li><strong>Exemptions:</strong> sources, destinations and services that bypass the portal.</li>
+<li>WAN interfaces (interfaces with a gateway or a dynamic address);</li>
+<li>tunnel interfaces (IPsec, WireGuard, OpenVPN and similar);</li>
+<li>interfaces without a manual IPv4 address.</li>
 </ul>
-<h2 id="behaviour">Behaviour<a class="headerlink" href="#behaviour" title="Permanent link">&para;</a></h2>
+<p>The editor shows the reason instead of the switch. Redirecting IPv6 web
+requests also needs a static IPv6 address on the interface; without one,
+IPv6 traffic of devices that have not signed in is rejected.</p>
+<h2 id="enable-the-captive-portal">Enable the captive portal<a class="headerlink" href="#enable-the-captive-portal" title="Permanent link">&para;</a></h2>
+<p>The steps use the demo guest network: VLAN 30 <em>Guest</em> (192.0.2.160/27) with
+the guest group <em>Guests</em>.</p>
+<ol>
+<li>Go to <strong>Network &gt; Interfaces</strong> and edit the interface, for example
+   <em>Guest</em>.</li>
+<li>In the section <strong>Network</strong>, switch <strong>Security mode</strong> to <strong>Captive
+   Portal</strong>.</li>
+<li>Choose the authentication portal, the user access and the page opened
+   after the login, and
+   open <strong>Advanced options</strong> for the login page and the timeouts.</li>
+<li>Add <strong>Network Exemptions</strong> for traffic that must pass before the sign-in.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Interface Guest with the captive portal" src="../../assets/screenshots/captive-portal/interface-portal.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security mode</td>
+<td><strong>Captive Portal</strong> or <strong>Disabled</strong>.</td>
+</tr>
+<tr>
+<td>Authentication portal</td>
+<td><strong>Local</strong>: the login page of the firewall. <strong>External</strong>: devices are sent to a login page on your own web server.</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>With <strong>External</strong>: address of the external login page, for example <code>https://portal.example.com/login</code>.</td>
+</tr>
+<tr>
+<td>User access</td>
+<td><strong>Allow all</strong> or <strong>Restricted to Groups</strong>.</td>
+</tr>
+<tr>
+<td>User Groups</td>
+<td>With <strong>Restricted to Groups</strong>: the user groups whose members may sign in. Groups with remote entries are marked <em>remote</em>.</td>
+</tr>
+<tr>
+<td>After login, open</td>
+<td><strong>Requested page</strong>: the page the user wanted to open. <strong>This URL</strong>: always the same page.</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>With <strong>This URL</strong>: the page opened after the sign-in.</td>
+</tr>
+</tbody>
+</table>
+<p>Advanced options:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTPS login page</td>
+<td>On (default): the login page and the captive portal API are served over HTTPS; plain HTTP requests are redirected to it, and DHCP option 114 / DHCPv6 option 103 announce the API. Off: the login page is plain HTTP and the API is not announced.</td>
+</tr>
+<tr>
+<td>Certificate</td>
+<td>With HTTPS: the certificate of the login page. Default: the certificate of the web interface.</td>
+</tr>
+<tr>
+<td>Host name</td>
+<td>Name used in the links to the login page instead of the interface address. It must be in the certificate and resolve to the interface address on the guest network, for example through a DNS host override.</td>
+</tr>
+<tr>
+<td>Page title</td>
+<td>Title of the login page. Default: <em>Network access</em>.</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Plain text above the login form, for example the terms of use.</td>
+</tr>
+<tr>
+<td>Disclaimer</td>
+<td>Users must tick <strong>I accept the terms above</strong> before they can sign in.</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td><strong>Authentication settings</strong>: the timeout of <a href="../users-authentication/settings/">Authentication Settings</a>. <strong>Specify</strong>: own values below.</td>
+</tr>
+<tr>
+<td>Idle timeout (min)</td>
+<td>With <strong>Specify</strong>: the session ends after this many minutes without traffic. 0: no idle timeout. Up to 10080 (7 days).</td>
+</tr>
+<tr>
+<td>Hard timeout (min)</td>
+<td>With <strong>Specify</strong>: the session ends this many minutes after the sign-in. 0: no hard timeout. Up to 10080.</td>
+</tr>
+<tr>
+<td>Concurrent logins</td>
+<td><strong>Allowed</strong> (default): a user may be signed in on several devices. <strong>One device per user</strong>: a new sign-in of the same user ends the older session.</td>
+</tr>
+</tbody>
+</table>
+<p>If you are connected to the firewall from the interface you are editing, a
+note reminds you that management of the firewall stays reachable, but your
+own traffic through the firewall needs a sign-in or a Network Exemption
+after saving.</p>
+<h3 id="network-exemptions">Network Exemptions<a class="headerlink" href="#network-exemptions" title="Permanent link">&para;</a></h3>
+<p>Network Exemptions let traffic pass without a sign-in: printers and other
+devices that cannot sign in, a terms-of-use page on your own web server, the
+external login server, or update services. Exempted traffic is still subject
+to the firewall policies.</p>
+<p><img alt="Network Exemptions of the Guest interface" src="../../assets/screenshots/captive-portal/exemptions.png" /></p>
+<p>Click <strong>Create New</strong> in the section <strong>Network Exemptions</strong>, fill in at least
+one field and click <strong>OK</strong>. Empty fields mean <em>all</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source address</td>
+<td>Address objects, networks, or MAC address objects of devices that never need to sign in.</td>
+</tr>
+<tr>
+<td>Destination address</td>
+<td>Address objects or networks that may be reached before the sign-in.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Services or service groups, alone or together with addresses.</td>
+</tr>
+</tbody>
+</table>
+<p>An exemption needs a source, a destination or a service: an entry that
+matches everything would switch the portal off.</p>
+<h3 id="https-and-certificates">HTTPS and certificates<a class="headerlink" href="#https-and-certificates" title="Permanent link">&para;</a></h3>
+<p>Browsers check the certificate of the login page. For a login page without
+warnings:</p>
+<ol>
+<li>Choose a host name for the portal, for example <code>portal.example.com</code>.</li>
+<li>Get a certificate for that name from a public certificate authority and
+   import it in <strong>System &gt; Certificates</strong>, or use a certificate of your own
+   authority that the devices trust.</li>
+<li>Add a DNS host override that resolves the name to the interface address
+   for the guest network.</li>
+<li>Select the certificate and enter the <strong>Host name</strong> in the portal
+   settings.</li>
+</ol>
+<p>Before the sign-in, an HTTPS request to another site is answered with the
+login page's certificate, which does not match that site; the browser shows a
+warning, and sites with HTTP Strict Transport Security cannot be opened at
+all. Devices find the login page through their own portal detection (plain
+HTTP) and through DHCP option 114, so users rarely meet this warning in
+practice.</p>
+<h3 id="external-login-page">External login page<a class="headerlink" href="#external-login-page" title="Permanent link">&para;</a></h3>
+<p>With <strong>External</strong>, the firewall redirects devices to your web server. The
+redirect carries the parameters <code>login</code> (the address the page posts the user
+name and password to), <code>logout</code> and <code>redirurl</code> (the page the user wanted).
+Your page posts the user's credentials to the login address. The external
+server must be reachable before the sign-in: add it as a Network Exemption
+(when the URL contains an address instead of a name, this happens
+automatically).</p>
+<h2 id="the-login-page">The login page<a class="headerlink" href="#the-login-page" title="Permanent link">&para;</a></h2>
+<p><img alt="Login page of the Guest network" src="../../assets/screenshots/captive-portal/login-page.png" /></p>
+<p>The login page shows the title, the message, the fields <strong>Username</strong> and
+<strong>Password</strong>, the disclaimer checkbox when it is required, and <strong>Sign in</strong>.
+After the sign-in it shows <em>You are signed in</em> with <strong>Continue</strong> (to the
+requested page or the configured URL) and <strong>Sign out</strong>. A refused sign-in shows
+<em>Sign-in failed. Check your username and password.</em>; the reason is logged on
+the firewall only.</p>
+<h2 id="example-guest-network-with-accounts-from-reception">Example: guest network with accounts from reception<a class="headerlink" href="#example-guest-network-with-accounts-from-reception" title="Permanent link">&para;</a></h2>
+<p>The demo guest network:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>Guest (VLAN 30, 192.0.2.161/27, DHCP server on)</td>
+</tr>
+<tr>
+<td>Authentication portal</td>
+<td>Local</td>
+</tr>
+<tr>
+<td>User access</td>
+<td>Restricted to Groups: <em>Guests</em></td>
+</tr>
+<tr>
+<td>After login, open</td>
+<td>Requested page</td>
+</tr>
+<tr>
+<td>HTTPS login page</td>
+<td>On, with the certificate of the web interface</td>
+</tr>
+<tr>
+<td>Page title</td>
+<td>Guest network</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Sign in with the guest account you received at reception. By signing in you accept the terms of use.</td>
+</tr>
+<tr>
+<td>Disclaimer</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Specify: idle 30 minutes, hard 480 minutes</td>
+</tr>
+<tr>
+<td>Network Exemption</td>
+<td>Destination <em>Web Server</em>, services HTTP and HTTPS (the visitor information page)</td>
+</tr>
+</tbody>
+</table>
+<p>Reception creates accounts in <strong>User &amp; Authentication &gt; Guest Management</strong>
+for the group <em>Guests</em> (generated names <em>visitor-...</em>, 24 hours lifetime)
+and hands out the printed cards. The policy <em>Guest internet</em> allows the
+guest network to the internet, and <em>Block guests to internal</em> keeps guests
+away from the internal networks; both apply after the sign-in.</p>
+<p>To give employees on the guest network more access, add a policy above
+<em>Guest internet</em> with the source group <em>Staff</em> and allow the group <em>Staff</em> on
+the portal as well: employees then sign in with their own account and are
+matched by the user-based policy.</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Network &gt; Interfaces</strong>: the interface editor shows the portal settings
+   after saving, without an error about applying the portal.</li>
+<li>Connect a device to the network. The device opens the login page by
+   itself, or the next HTTP request is redirected to it.</li>
+<li>Sign in. <a href="../../monitoring/firewall-user-monitor/"><strong>Dashboard &gt; Firewall User Monitor</strong></a> shows the user with the
+   source <em>Captive portal</em>, the method and the device's addresses.</li>
+<li><strong>Log &amp; Report &gt; Events</strong>, type <em>User</em>: sign-ins are logged with the
+   interface, the method and the groups, for example <em>firewall user
+   visitor-k7mp authenticated (captive portal Guest, local), groups: Guests;
+   user access granted by group Guests</em>; refused
+   sign-ins with the reason; sign-outs with the reason (user request, idle
+   timeout, session timeout, administrator reset).</li>
+<li><strong>Log &amp; Report &gt; Forward Traffic</strong>: the sessions of the device show the
+   user. Traffic of devices that have not signed in is not forwarded.</li>
+<li>Select the user in the Firewall User Monitor and click
+   <strong>Deauthenticate</strong>: the device is captured again and its next web request
+   opens the login page.</li>
+</ol>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Works for IPv4 and IPv6. All addresses of a device are authorised together.</li>
-<li>Unauthenticated web requests are redirected to the login page; other traffic
-  is rejected. DNS and management access remain available.</li>
-<li>Operating-system portal detection is supported, as is the captive portal API
-  (RFC 8908) announced via DHCP option 114.</li>
-<li>Signed-in users are known to <a href="../firewall-policy/">user-based policies</a>.</li>
+<li>The portal is available on non-WAN interfaces with a manual IPv4 address,
+  not on tunnel interfaces.</li>
+<li>The built-in login page offers the title, the message and the disclaimer;
+  for a fully custom page use an external login page.</li>
+<li>IPv6 web requests are redirected only when the interface has a static IPv6
+  address. The links to the login page use the interface's IPv4 address
+  unless a <strong>Host name</strong> is set; IPv6-only devices need a host name with an
+  AAAA record.</li>
+<li>Devices that have not signed in cannot open HTTPS sites without a
+  certificate warning; sites with HTTP Strict Transport Security cannot be
+  opened until the user has signed in.</li>
+<li>DHCP option 114 and DHCPv6 option 103 are announced only with the HTTPS
+  login page.</li>
 </ul>
-<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
-<p>The portal is available on non-WAN interfaces with a static IPv4 address.
-Only the text of the built-in page can be changed.</p>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../users-authentication/users-groups/">Users and groups</a> (guest groups and
+  Guest Management)</li>
+<li><a href="../users-authentication/settings/">Authentication settings</a></li>
+<li><a href="../users-authentication/user-identity/">User identity</a></li>
+<li><a href="../interfaces-zones/">Interfaces &amp; Zones</a></li>
+<li><a href="../firewall-policy/">Firewall Policy</a></li>
+</ul>
 
 
 
@@ -1789,7 +2609,7 @@ Only the text of the built-in page can be changed.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../users-authentication/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Users &amp; Authentication">
+          <a href="../users-authentication/settings/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Authentication settings">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1799,7 +2619,7 @@ Only the text of the built-in page can be changed.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Users & Authentication
+                Authentication settings
               </div>
             </div>
           </a>

@@ -85,6 +85,22 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/ldap-radius/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/settings/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/user-identity/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/users-groups/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/2026.12/guides/vpn/ipsec/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
