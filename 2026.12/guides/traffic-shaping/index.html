@@ -1,0 +1,3968 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User documentation for Boundgate, an open-source firewall operating system.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/traffic-shaping/">
+      
+      
+        <link rel="prev" href="../sd-wan/">
+      
+      
+        <link rel="next" href="../load-balancing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Traffic Shaping - Boundgate documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/boundgate.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#traffic-shaping" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Boundgate documentation" class="md-header__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Boundgate documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Traffic Shaping
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Boundgate documentation" class="md-nav__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Boundgate documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interfaces-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces & Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static & Policy Routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sd-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SD-WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic Shaping
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward-and-reverse-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forward and reverse direction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shaper-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaper types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-shaping-a-session-gets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which shaping a session gets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shaping-classes-and-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaping classes and profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dscp-marking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSCP marking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspected-and-proxied-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspected and proxied traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traffic-shaping-policy-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traffic Shaping Policy tab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-shared-shaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a shared shaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-per-ip-shaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a per-IP shaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-traffic-shaping-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a traffic shaping policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create a traffic shaping policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-traffic-matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If Traffic Matches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#then" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Then
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-traffic-shaping-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a traffic shaping profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traffic-shaping-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traffic Shaping Monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#limit-software-downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit software downloads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bandwidth-per-office-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth per office device
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mark-and-prioritise-remote-administration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mark and prioritise remote administration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load Balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy & Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policy & Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-snat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-in-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-In Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VPN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/ipsec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPsec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/wireguard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/openvpn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN Monitors & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users & Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users &amp; Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/users-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/ldap-radius/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDAP and RADIUS servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/user-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../captive-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Captive Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WiFi Controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../security-profiles/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Profiles
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Profiles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/antivirus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AntiVirus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/web-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/dns-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/application-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/geo-blocking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geo Blocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/intrusion-prevention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intrusion Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/file-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/ssl-inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSL/SSH Inspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/threat-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/internet-service-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet Service Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/scan-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan Protection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/security-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/administrators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrators & Admin Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/firmware-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware & Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/snmp-lldp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP & LLDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Logs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring & Logs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring &amp; Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/firewall-user-monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall User Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/detected-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detected Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs & Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/outbound-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outbound connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://boundgate.org" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#forward-and-reverse-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forward and reverse direction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shaper-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaper types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-shaping-a-session-gets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which shaping a session gets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shaping-classes-and-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaping classes and profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dscp-marking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DSCP marking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspected-and-proxied-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspected and proxied traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traffic-shaping-policy-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traffic Shaping Policy tab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-shared-shaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a shared shaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-per-ip-shaper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a per-IP shaper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-traffic-shaping-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a traffic shaping policy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create a traffic shaping policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#general-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-traffic-matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If Traffic Matches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#then" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Then
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-traffic-shaping-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a traffic shaping profile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traffic-shaping-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traffic Shaping Monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#limit-software-downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limit software downloads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bandwidth-per-office-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandwidth per office device
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mark-and-prioritise-remote-administration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mark and prioritise remote administration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/traffic-shaping.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="traffic-shaping">Traffic Shaping<a class="headerlink" href="#traffic-shaping" title="Permanent link">&para;</a></h1>
+<p><strong>Menu:</strong> Policy &amp; Objects &gt; Traffic Shaping (tabs <strong>Traffic Shaping Policy</strong>,
+<strong>Traffic Shaper</strong>, <strong>Traffic Shaping Profile</strong>) and Dashboard &gt; Traffic
+Shaping Monitor</p>
+<p>Traffic shaping limits and prioritises the bandwidth that sessions through
+the firewall may use. A shaper describes a bandwidth; a traffic shaping
+policy decides which sessions use it. Typical uses are a cap for guest
+devices, a limit for large software downloads so that they do not fill the
+internet link, and the marking of business traffic with a DSCP value so that
+the provider's network can prioritise it.</p>
+<p>Shaping works alongside the <a href="../firewall-policy/">firewall policies</a>: a firewall
+policy decides whether a session is allowed, the traffic shaping policies
+decide how much bandwidth the allowed session gets. Shaping applies to traffic
+through the firewall, including traffic sent through <a href="../sd-wan/">SD-WAN</a>
+members, traffic inspected by the IPS and the connections the web proxy makes
+for proxy-based policies.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<h3 id="forward-and-reverse-direction">Forward and reverse direction<a class="headerlink" href="#forward-and-reverse-direction" title="Permanent link">&para;</a></h3>
+<p>Every session has two directions:</p>
+<ul>
+<li><strong>Forward</strong> is the direction of the session's originator: for a client
+  that opens a connection to a web server on the internet, forward is the
+  upload of the client.</li>
+<li><strong>Reverse</strong> is the direction of the replies: for the same client, the
+  download.</li>
+</ul>
+<p>A traffic shaping policy selects a shaper for each direction separately. A
+download limit therefore goes into the <strong>Reverse Shaper</strong> field, an upload
+limit into the <strong>Shared Shaper</strong> field. A limit for both directions selects
+the shaper in both fields; the shaper then applies its bandwidth to each
+direction on its own (a 50 Mbps shaper allows 50 Mbps down and 50 Mbps up).</p>
+<h3 id="shaper-types">Shaper types<a class="headerlink" href="#shaper-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Tab</th>
+<th>What it limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared shaper</td>
+<td>Traffic Shaper &gt; Shared</td>
+<td>One bandwidth for all sessions that use it together, in each direction a policy uses it, summed over every outgoing interface (both SD-WAN members included). With <strong>Per policy</strong>, each traffic shaping policy that uses it gets a bandwidth of its own.</td>
+</tr>
+<tr>
+<td>Per-IP shaper</td>
+<td>Traffic Shaper &gt; Per-IP</td>
+<td>The bandwidth of each address on its own: the destination address of the download, the source address of the upload. Ten guest devices behind a 5 Mbps per-IP shaper can use 5 Mbps each.</td>
+</tr>
+<tr>
+<td>Traffic shaping profile</td>
+<td>Traffic Shaping Profile</td>
+<td>Shares the bandwidth of one interface between shaping classes, with a guaranteed share for each class. Applied to an interface in the interface editor.</td>
+</tr>
+</tbody>
+</table>
+<p>Sessions that share one shaper share its bandwidth fairly: each session gets
+an equal part of what is free, so one large download can not starve the
+interactive sessions using the same shaper.</p>
+<h3 id="which-shaping-a-session-gets">Which shaping a session gets<a class="headerlink" href="#which-shaping-a-session-gets" title="Permanent link">&para;</a></h3>
+<p>Traffic shaping policies are checked from the top of the list to the bottom
+when a session starts; the first policy that matches decides. For each
+direction the session then uses one of the following, in this order:</p>
+<ol>
+<li>the shared shaper selected for that direction,</li>
+<li>otherwise the per-IP shaper of the policy,</li>
+<li>otherwise the class of the traffic shaping profile on the outgoing
+   interface (the class the policy assigns, or the default class of the
+   profile).</li>
+</ol>
+<p>A session that matches no traffic shaping policy is not limited by a shaper;
+it uses the default class of the profile of its outgoing interface if the
+interface has one.</p>
+<h3 id="shaping-classes-and-profiles">Shaping classes and profiles<a class="headerlink" href="#shaping-classes-and-profiles" title="Permanent link">&para;</a></h3>
+<p>A shaping class is a number from 2 to 31 with a name. A traffic shaping
+policy assigns a class to its sessions; a traffic shaping profile lists
+classes with a priority and a guaranteed share of the interface bandwidth.
+When the interface is busy, each class receives at least its guaranteed
+share; bandwidth one class does not use is available to the others. A higher
+priority raises the weight of a class when classes compete for the free
+bandwidth.</p>
+<p>The profile uses the <strong>Estimated bandwidth</strong> of the interface (Network &gt;
+Interfaces) as the total: the upstream value for the outbound profile, the
+downstream value for the inbound profile.</p>
+<p>The factory configuration contains five classes and a profile named
+<em>default</em> that uses them. The profile is not applied to any interface.</p>
+<table>
+<thead>
+<tr>
+<th>Class ID</th>
+<th>Name</th>
+<th>Priority in <em>default</em></th>
+<th>Guaranteed in <em>default</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Voice / real-time (EF)</td>
+<td>Top</td>
+<td>20 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Video / interactive (AF41)</td>
+<td>Critical</td>
+<td>30 %</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Business critical (AF31)</td>
+<td>High</td>
+<td>30 %</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Default / best effort</td>
+<td>Medium</td>
+<td>15 % (default class)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Bulk / background (CS1)</td>
+<td>Low</td>
+<td>5 %</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dscp-marking">DSCP marking<a class="headerlink" href="#dscp-marking" title="Permanent link">&para;</a></h3>
+<p>A traffic shaping policy, a shared shaper or a per-IP shaper can set the
+DSCP value of the packets, so that devices beyond the firewall can prioritise
+them. The value is entered as six binary digits, for example <code>101110</code> for
+Expedited Forwarding (EF) or <code>011010</code> for AF31. The forward value is set on
+the packets of the originator, the reverse value on the replies. A DSCP value
+set in the traffic shaping policy takes precedence over the value of the
+shaper it uses.</p>
+<h3 id="inspected-and-proxied-traffic">Inspected and proxied traffic<a class="headerlink" href="#inspected-and-proxied-traffic" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Sessions inspected by the IPS are shaped after the inspection.</li>
+<li>For proxy-based firewall policies, the connections the web proxy opens to
+  the servers are shaped; the connection between the client and the proxy is
+  not. The proxy's connections are matched by destination, outgoing
+  interface and service only, and one policy applies to both directions. A
+  traffic shaping policy with a source address or a source interface does
+  not apply to them: to shape proxied web traffic, use a policy with
+  <strong>Source</strong> <em>any</em> and no source interface.</li>
+</ul>
+<h2 id="traffic-shaping-policy-tab">Traffic Shaping Policy tab<a class="headerlink" href="#traffic-shaping-policy-tab" title="Permanent link">&para;</a></h2>
+<p>The tab lists the traffic shaping policies in the order they are checked,
+with their interfaces, source, destination, service, the shapers and class
+they use, the schedule and the status. Drag a row to change the order.</p>
+<p><img alt="Traffic shaping policies of the demo configuration" src="../../assets/screenshots/traffic-shaping/policy-list.png" /></p>
+<p>The tools above the list:</p>
+<ul>
+<li><strong>Test traffic shaping policies</strong> (flask icon) shows which policy, shaper
+  and class a session would get; see <a href="#verification">Verification</a>.</li>
+<li><strong>Traffic Shaping Monitor</strong> (gauge icon) opens the monitor.</li>
+</ul>
+<h2 id="create-a-shared-shaper">Create a shared shaper<a class="headerlink" href="#create-a-shared-shaper" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Traffic Shaping</strong>, open the <strong>Traffic Shaper</strong>
+   tab and set <strong>Type</strong> to <strong>Shared</strong>.</li>
+<li>Click <strong>Create New</strong>.</li>
+<li>Enter a <strong>Name</strong> and set the <strong>Maximum Bandwidth</strong> with its unit.</li>
+<li>Optionally set a DSCP value and, under <strong>Advanced Options</strong>, <strong>Per
+   policy</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Shared shaper Updates" src="../../assets/screenshots/traffic-shaping/shaper-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 characters, unique among the shared shapers.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description, shown in the list.</td>
+</tr>
+<tr>
+<td>Traffic priority</td>
+<td><strong>High</strong>, <strong>Medium</strong> or <strong>Low</strong>. Kept with the shaper; the bandwidth of a shared shaper is set by its maximum.</td>
+</tr>
+<tr>
+<td>Maximum Bandwidth</td>
+<td>The bandwidth all sessions using the shaper share, per direction, in kbps, Mbps or Gbps (required, at least 1).</td>
+</tr>
+<tr>
+<td>Guaranteed Bandwidth</td>
+<td>Off by default. Kept with the shaper; it can not be higher than the maximum. Guarantees for groups of traffic are configured with a traffic shaping profile.</td>
+</tr>
+<tr>
+<td>DSCP</td>
+<td>When on, the packets of the sessions using the shaper are marked with this value (six binary digits).</td>
+</tr>
+<tr>
+<td>Per policy</td>
+<td>Advanced option. <strong>All policies</strong> (default): one bandwidth for every policy that uses the shaper. <strong>Per policy</strong>: each traffic shaping policy using it gets its own bandwidth.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Shared shapers with their utilisation" src="../../assets/screenshots/traffic-shaping/shapers-list.png" /></p>
+<p>The list of shared shapers shows the current <strong>Bandwidth Utilization</strong>
+against the maximum and the <strong>Dropped Packets</strong> of each shaper, and in
+<strong>Ref.</strong> the number of policies that use it.</p>
+<h2 id="create-a-per-ip-shaper">Create a per-IP shaper<a class="headerlink" href="#create-a-per-ip-shaper" title="Permanent link">&para;</a></h2>
+<ol>
+<li>On the <strong>Traffic Shaper</strong> tab set <strong>Type</strong> to <strong>Per-IP</strong> and click <strong>Create New</strong>.</li>
+<li>Enter a <strong>Name</strong> and the <strong>Maximum Bandwidth</strong> each address may use.</li>
+<li>Optionally set forward and reverse DSCP values.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 characters, unique among the per-IP shapers.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+<tr>
+<td>Maximum Bandwidth</td>
+<td>Bandwidth of each address, per direction. The download is counted per destination address (the client), the upload per source address.</td>
+</tr>
+<tr>
+<td>Max Concurrent Sessions</td>
+<td>0 means unlimited. The number is kept with the shaper; it does not limit the number of sessions.</td>
+</tr>
+<tr>
+<td>Forward DSCP</td>
+<td>When on, the packets of the originator are marked with this value.</td>
+</tr>
+<tr>
+<td>Reverse DSCP</td>
+<td>When on, the replies are marked with this value.</td>
+</tr>
+</tbody>
+</table>
+<p>Behind source NAT the upload of all clients leaves with the translated
+address; the per-IP upload limit then applies to that address as a whole.</p>
+<h2 id="create-a-traffic-shaping-policy">Create a traffic shaping policy<a class="headerlink" href="#create-a-traffic-shaping-policy" title="Permanent link">&para;</a></h2>
+<ol>
+<li>On the <strong>Traffic Shaping Policy</strong> tab click <strong>Create New</strong>.</li>
+<li>Enter a <strong>Name</strong>.</li>
+<li>Under <strong>If Traffic Matches</strong>, select the <strong>Outgoing interface</strong> and,
+   optionally, the <strong>Source interface</strong>, then the source, destination and
+   service.</li>
+<li>Under <strong>Then</strong>, turn on <strong>Apply shaper</strong> and select the shapers, or turn
+   on <strong>Assign shaping class ID</strong> and select a class. Under <strong>Advanced
+   Options</strong> set the DSCP values if needed.</li>
+<li>Click <strong>Save</strong>. The policy is applied immediately.</li>
+</ol>
+<p><img alt="Traffic shaping policy for software downloads" src="../../assets/screenshots/traffic-shaping/policy-edit.png" /></p>
+<h3 id="general-settings">General settings<a class="headerlink" href="#general-settings" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 characters, unique among the traffic shaping policies.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> (default) or <strong>Disabled</strong>. A disabled policy is skipped.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="if-traffic-matches">If Traffic Matches<a class="headerlink" href="#if-traffic-matches" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source interface</td>
+<td>Optional. Interfaces, zones or SD-WAN zones the sessions arrive on. Empty matches every incoming interface.</td>
+</tr>
+<tr>
+<td>Outgoing interface</td>
+<td>Interfaces, zones or SD-WAN zones the sessions leave by (required). Select the SD-WAN zone, for example <em>SD-WAN</em>, to shape internet traffic over every member.</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Address objects and groups. <em>any</em> matches every source.</td>
+</tr>
+<tr>
+<td>Negate source</td>
+<td>Advanced option: the policy matches every source except the selected ones.</td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>Address objects and groups. Hidden when an internet service is selected.</td>
+</tr>
+<tr>
+<td>Internet Service</td>
+<td>Entries of the <a href="../objects/">Internet Service Database</a>: their addresses and ports replace the destination and service. Use this, for example, to shape the downloads of an update service by name.</td>
+</tr>
+<tr>
+<td>Negate destination</td>
+<td>Advanced option: the policy matches every destination except the selected ones.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Services and service groups. Empty matches all services. Hidden when an internet service is selected.</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>Off: the policy always applies. On: select a schedule; outside it the policy does not match.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="then">Then<a class="headerlink" href="#then" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apply shaper</td>
+<td>Shows the shaper fields.</td>
+</tr>
+<tr>
+<td>Shared Shaper</td>
+<td>Shared shaper for the forward direction (the upload of the client).</td>
+</tr>
+<tr>
+<td>Reverse Shaper</td>
+<td>Shared shaper for the reverse direction (the replies, the download of the client).</td>
+</tr>
+<tr>
+<td>Per-IP Shaper</td>
+<td>Per-IP shaper for each direction that has no shared shaper.</td>
+</tr>
+<tr>
+<td>Assign shaping class ID</td>
+<td>Shows the class field.</td>
+</tr>
+<tr>
+<td>Class ID</td>
+<td>Class of the traffic shaping profile on the outgoing interface. <em>Default class of the profile</em> leaves the class to the profile.</td>
+</tr>
+<tr>
+<td>Forward DSCP</td>
+<td>Advanced option: marks the packets of the originator with this value.</td>
+</tr>
+<tr>
+<td>Reverse DSCP</td>
+<td>Advanced option: marks the replies with this value.</td>
+</tr>
+</tbody>
+</table>
+<p>A policy needs at least a shaper, a per-IP shaper, a class or a DSCP
+marking. Destination addresses and internet services can not be combined in
+one policy.</p>
+<h2 id="create-a-traffic-shaping-profile">Create a traffic shaping profile<a class="headerlink" href="#create-a-traffic-shaping-profile" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open the <strong>Traffic Shaping Profile</strong> tab. The lower list shows the
+   <strong>Shaping Class IDs</strong>; create the classes you need first with <strong>Create
+   New</strong> in that list (<strong>Class ID</strong> from 2 to 31 and a <strong>Class Name</strong>).</li>
+<li>Click <strong>Create New</strong> in the profile list and enter a <strong>Name</strong>.</li>
+<li>Under <strong>Traffic Shaping Classes</strong>, click <strong>Add class</strong> for each class and
+   set its priority, guaranteed and maximum percentage. Select the default
+   class in the <strong>Default</strong> column.</li>
+<li>Click <strong>Save</strong>.</li>
+<li>Apply the profile to an interface: go to <strong>Network &gt; Interfaces</strong>, edit
+   the interface, set the <strong>Estimated bandwidth</strong> (upstream and downstream)
+   and select the profile in the <strong>Traffic Shaping</strong> section as <strong>Outbound
+   shaping profile</strong> and / or <strong>Inbound shaping profile</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 characters, unique among the profiles.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+<tr>
+<td>Class ID</td>
+<td>A shaping class; each class can be listed once per profile.</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>The class of the sessions that no traffic shaping policy assigns a class to. It has to be one of the classes of the profile.</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td><strong>Top</strong>, <strong>Critical</strong>, <strong>High</strong>, <strong>Medium</strong> or <strong>Low</strong>. A higher priority raises the weight of the class when classes compete for free bandwidth.</td>
+</tr>
+<tr>
+<td>Guaranteed %</td>
+<td>Share of the interface bandwidth the class receives at least when the link is full. The guarantees of a profile add up to 100 % at most; the bar below the list shows the sum.</td>
+</tr>
+<tr>
+<td>Maximum %</td>
+<td>Kept with the class (1 to 100, not below the guarantee); the classes share the whole interface bandwidth beyond their guarantee.</td>
+</tr>
+</tbody>
+</table>
+<p>The interface settings for profiles:</p>
+<table>
+<thead>
+<tr>
+<th>Field (Network &gt; Interfaces)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estimated bandwidth</td>
+<td>Upstream and downstream capacity of the link. The outbound profile shares the upstream value, the inbound profile the downstream value. The same values set the automatic weights of SD-WAN members and the utilisation shown on the dashboard.</td>
+</tr>
+<tr>
+<td>Outbound shaping profile</td>
+<td>Profile for the traffic leaving by this interface (upload on a WAN).</td>
+</tr>
+<tr>
+<td>Inbound shaping profile</td>
+<td>Profile for the replies arriving on this interface (download on a WAN).</td>
+</tr>
+</tbody>
+</table>
+<p>The profile list shows the default class, the other classes with their
+guarantees and the interfaces each profile is applied to.</p>
+<h2 id="traffic-shaping-monitor">Traffic Shaping Monitor<a class="headerlink" href="#traffic-shaping-monitor" title="Permanent link">&para;</a></h2>
+<p><strong>Dashboard &gt; Traffic Shaping Monitor</strong> shows one entry per shaper in use: each
+shared shaper, each per-IP shaper and each profile on an interface. For each
+it shows the download (reverse) and upload (forward) rate against the
+maximum, the number of sessions, the bytes and the dropped packets. Use
+<strong>Cards</strong> for gauges or <strong>Table</strong> for a list.</p>
+<p><img alt="Traffic Shaping Monitor with the demo shapers" src="../../assets/screenshots/traffic-shaping/monitor.png" /></p>
+<ul>
+<li>A per-IP shaper shows the busiest address, the total and the number of
+  addresses with traffic.</li>
+<li>A shaper with <strong>Per policy</strong> shows the total over its policies.</li>
+<li>Double-click an entry, or click it in the card view, to see its live
+  sessions: source, destination with the host name where known, service,
+  interfaces and the rate of each direction.</li>
+</ul>
+<p>When a shaper is changed while sessions use it, those sessions keep the
+previous settings until they end; the monitor counts them with the shaper
+and notes the objects of previous settings that are still in use.</p>
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<p>The demo configuration contains a shared shaper, a per-IP shaper and three
+traffic shaping policies. All three policies send traffic to the <em>SD-WAN</em>
+zone, so the limits apply to both internet links together.</p>
+<h3 id="limit-software-downloads">Limit software downloads<a class="headerlink" href="#limit-software-downloads" title="Permanent link">&para;</a></h3>
+<p>Large update downloads should not fill the internet link during office
+hours.</p>
+<ol>
+<li>Create the shared shaper <em>Updates</em> with a <strong>Maximum Bandwidth</strong> of
+   50 Mbps.</li>
+<li>Create the traffic shaping policy <em>Software updates</em>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source interface</td>
+<td>Internal</td>
+</tr>
+<tr>
+<td>Outgoing interface</td>
+<td>SD-WAN</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Office LAN</td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>Update Server</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>HTTP, HTTPS</td>
+</tr>
+<tr>
+<td>Reverse Shaper</td>
+<td>Updates</td>
+</tr>
+</tbody>
+</table>
+<p>All office clients together download from the update service at no more
+than 50 Mbps. Uploads to the service are not limited, because the policy has
+no forward shaper. To shape an online service whose addresses change, select
+it under <strong>Internet Service</strong> instead of a destination address.</p>
+<h3 id="bandwidth-per-office-device">Bandwidth per office device<a class="headerlink" href="#bandwidth-per-office-device" title="Permanent link">&para;</a></h3>
+<p>No single office device should take more than 20 Mbps of the internet link.</p>
+<ol>
+<li>Create the per-IP shaper <em>Per-Device</em> with a <strong>Maximum Bandwidth</strong> of
+   20 Mbps.</li>
+<li>Create the traffic shaping policy <em>Office devices</em> with <strong>Source
+   interface</strong> <em>Internal</em>, <strong>Outgoing interface</strong> <em>SD-WAN</em>, <strong>Source</strong> <em>Office
+   LAN</em>, <strong>Service</strong> <em>ALL</em> and <strong>Per-IP Shaper</strong> <em>Per-Device</em>, below the
+   other policies.</li>
+</ol>
+<p>Every office address is limited to 20 Mbps download and 20 Mbps upload on
+its own. Downloads from the update service still match <em>Software updates</em>
+first, because the first matching policy decides.</p>
+<h3 id="mark-and-prioritise-remote-administration">Mark and prioritise remote administration<a class="headerlink" href="#mark-and-prioritise-remote-administration" title="Permanent link">&para;</a></h3>
+<p>SSH and remote desktop sessions should be marked as business critical and
+keep their share of the upload when the link is busy.</p>
+<ol>
+<li>Create the traffic shaping policy <em>Remote administration</em> with <strong>Source
+   interface</strong> <em>Internal</em>, <strong>Outgoing interface</strong> <em>SD-WAN</em>, <strong>Source</strong> <em>Office
+   LAN</em>, <strong>Service</strong> <em>SSH</em> and <em>RDP</em>, <strong>Class ID</strong> <em>4 Business critical
+   (AF31)</em> and <strong>Forward DSCP</strong> <code>011010</code>.</li>
+<li>Apply a profile that contains class 4, for example <em>default</em>, as
+   <strong>Outbound shaping profile</strong> on each WAN interface, with the upstream
+   bandwidth of the link as <strong>Estimated bandwidth</strong>.</li>
+</ol>
+<p>The provider sees the sessions marked AF31; on the firewall, class 4 keeps
+at least 30 % of the upstream bandwidth when the link is full. Without a
+profile on the outgoing interface only the DSCP marking takes effect.</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Test tool:</strong> on the <strong>Traffic Shaping Policy</strong> tab click <strong>Test traffic
+  shaping policies</strong>. Enter the client address, the destination address or
+  host name, the protocol and destination port and, if needed, the incoming
+  and outgoing interface and the inspection path (as the firewall policy
+  decides, flow-based or web traffic via the proxy). The result shows the
+  firewall policy and the SD-WAN member, and for the download and the upload
+  the matching traffic shaping policy, why each earlier policy did not
+  match, the shaper or class with its current rate, and the DSCP value.</li>
+<li><strong>Debug flow:</strong> <strong>Network &gt; Diagnostics &gt; Debug Flow</strong> includes a traffic
+  shaping step with the same result for a traced session.</li>
+<li><strong>Monitor:</strong> <strong>Dashboard &gt; Traffic Shaping Monitor</strong> shows the rates and
+  drops of each shaper and its live sessions. A rate close to the maximum
+  together with dropped packets shows that the limit is reached.</li>
+<li><strong>Lists:</strong> the <strong>Traffic Shaper</strong> tab shows the utilisation and drops of
+  each shaper, and <strong>Ref.</strong> shows which shapers and classes are in use.</li>
+</ul>
+<p><img alt="Test tool: the download of an office client from the update service" src="../../assets/screenshots/traffic-shaping/policy-test.png" /></p>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A limit applies to each direction on its own; a shaper does not enforce a
+  combined limit for download and upload.</li>
+<li>A session uses one shaping object per direction: a shared shaper, a per-IP
+  shaper or a profile class. A class does not combine with a shaper in the
+  same direction.</li>
+<li>The priority and guaranteed bandwidth of a shared shaper and the maximum
+  percentage of a profile class are stored but not applied; guarantees are
+  provided by the classes of a traffic shaping profile.</li>
+<li>The maximum number of concurrent sessions of a per-IP shaper is stored
+  but not applied.</li>
+<li>Behind source NAT, a per-IP upload limit applies to the translated
+  address.</li>
+<li>For the connections of the web proxy, source and incoming interface
+  conditions are not checked and no DSCP value is set.</li>
+<li>Users, user groups, applications and URL categories can not be used as
+  conditions of a traffic shaping policy.</li>
+</ul>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../firewall-policy/">Firewall Policy</a>: which sessions are allowed.</li>
+<li><a href="../interfaces-zones/">Interfaces &amp; Zones</a>: estimated bandwidth and the
+  shaping profiles of an interface.</li>
+<li><a href="../sd-wan/">SD-WAN</a>: the zone used as outgoing interface for internet
+  traffic.</li>
+<li><a href="../objects/">Objects</a>: addresses, services, schedules and internet
+  services used in the policies.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../sd-wan/" class="md-footer__link md-footer__link--prev" aria-label="Previous: SD-WAN">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                SD-WAN
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../load-balancing/" class="md-footer__link md-footer__link--next" aria-label="Next: Load Balancing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Load Balancing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Documentation text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://boundgate.org" target="_blank" rel="noopener" title="Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pkg.boundgate.org" target="_blank" rel="noopener" title="Package repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/boundgate/core" target="_blank" rel="noopener" title="Source" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

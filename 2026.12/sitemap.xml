@@ -25,6 +25,18 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/dhcp/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/diagnostics/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/dns/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/2026.12/guides/firewall-policy/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -33,11 +45,27 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/load-balancing/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/2026.12/guides/local-in-policy/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/objects/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/routing/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/2026.12/guides/sd-wan/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/2026.12/guides/traffic-shaping/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>

@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/sd-wan/">
       
       
-        <link rel="prev" href="../interfaces-zones/">
+        <link rel="prev" href="../routing/">
       
       
-        <link rel="next" href="../vpn/ipsec/">
+        <link rel="next" href="../traffic-shaping/">
       
       
         
@@ -408,12 +408,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
     
     
     
@@ -463,45 +457,50 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../firewall-policy/" class="md-nav__link">
+  
+    
+    
+      
         
-  
-  
-  <span class="md-ellipsis">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
-  
-    Firewall Policy
-  
-
     
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../central-snat/" class="md-nav__link">
-        
   
   
   <span class="md-ellipsis">
     
   
-    NAT
+    Network
   
 
     
@@ -509,39 +508,19 @@
   
   
 
-      </a>
-    </li>
-  
-
-              
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
             
-              
-                
   
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../local-in-policy/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Local-In Policy
+    Network
   
 
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
                 
@@ -558,6 +537,90 @@
     
   
     Interfaces & Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static & Policy Routes
   
 
     
@@ -638,17 +701,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#sd-wan-zones-and-members" class="md-nav__link">
+  <a href="#concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SD-WAN zones and members
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zones-and-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zones and members
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#performance-slas" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -658,12 +733,272 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#sd-wan-rules" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#sd-wan-rules-and-the-implicit-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SD-WAN rules
+        SD-WAN rules and the implicit rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-the-path-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the path decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sd-wan-zones-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The SD-WAN Zones tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The SD-WAN Zones tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-sd-wan-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an SD-WAN zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-a-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a member
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-performance-slas-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Performance SLAs tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Performance SLAs tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-performance-sla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a performance SLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sd-wan-rules-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The SD-WAN Rules tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The SD-WAN Rules tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-sd-wan-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an SD-WAN rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interface-selection-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface selection strategies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-balancing-methods-of-a-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load balancing methods of a rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-the-implicit-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure the implicit rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#measuring-both-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measuring both links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-traffic-on-the-links-meeting-the-sla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web traffic on the links meeting the SLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guests-on-the-second-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guests on the second link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telephony-on-the-link-with-the-lowest-jitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telephony on the link with the lowest jitter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-route-to-the-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default route to the zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
       
     </span>
   </a>
@@ -673,6 +1008,98 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic-shaping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load Balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -706,10 +1133,189 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy & Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policy & Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-snat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-in-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-In Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
             
   
   
@@ -727,8 +1333,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -887,10 +1493,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
         
           
-          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
             
   
   
@@ -908,8 +1514,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1172,7 +1778,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1194,14 +1800,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1620,10 +2226,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
         
           
-          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
             
   
   
@@ -1641,8 +2247,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_11">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2361,17 +2967,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#sd-wan-zones-and-members" class="md-nav__link">
+  <a href="#concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SD-WAN zones and members
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zones-and-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zones and members
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#performance-slas" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2381,12 +2999,272 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#sd-wan-rules" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#sd-wan-rules-and-the-implicit-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SD-WAN rules
+        SD-WAN rules and the implicit rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-the-path-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the path decisions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sd-wan-zones-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The SD-WAN Zones tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The SD-WAN Zones tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-sd-wan-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an SD-WAN zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-a-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add a member
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-performance-slas-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Performance SLAs tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Performance SLAs tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-performance-sla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a performance SLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sd-wan-rules-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The SD-WAN Rules tab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The SD-WAN Rules tab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-sd-wan-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an SD-WAN rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interface-selection-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface selection strategies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-balancing-methods-of-a-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load balancing methods of a rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-the-implicit-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure the implicit rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#measuring-both-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measuring both links
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-traffic-on-the-links-meeting-the-sla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web traffic on the links meeting the SLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guests-on-the-second-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guests on the second link
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telephony-on-the-link-with-the-lowest-jitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telephony on the link with the lowest jitter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-route-to-the-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default route to the zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
       
     </span>
   </a>
@@ -2419,39 +3297,741 @@
 
 
 <h1 id="sd-wan">SD-WAN<a class="headerlink" href="#sd-wan" title="Permanent link">&para;</a></h1>
-<p><strong>Menu:</strong> Network &gt; SD-WAN (SD-WAN Zones, SD-WAN Rules, Performance SLAs)</p>
-<p>SD-WAN combines several WAN links into one zone, measures the health of each
-link and selects a link for each new session according to rules. Sessions are
-moved away from a link that fails.</p>
-<h2 id="sd-wan-zones-and-members">SD-WAN zones and members<a class="headerlink" href="#sd-wan-zones-and-members" title="Permanent link">&para;</a></h2>
-<p>A member is an interface with its gateway (IPv4 and/or IPv6), with cost,
-priority, weight, volume ratio and spillover settings. The default zone
-<em>SD-WAN</em> always exists; it can not be renamed or deleted.</p>
+<p><strong>Menu:</strong> Network &gt; SD-WAN (tabs SD-WAN Zones, SD-WAN Rules, Performance SLAs)</p>
+<p>SD-WAN combines several internet links into one logical interface, the
+SD-WAN zone. Firewall policies use the zone as their outgoing (or incoming)
+interface; the firewall measures the health and quality of each link and
+picks a link for every new session according to SD-WAN rules. When a link
+fails, new sessions use the remaining links, and the firewall's own traffic
+moves with them.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<h3 id="zones-and-members">Zones and members<a class="headerlink" href="#zones-and-members" title="Permanent link">&para;</a></h3>
+<p>A <strong>member</strong> is a WAN interface together with its gateway. Each member
+belongs to exactly one <strong>SD-WAN zone</strong>. The factory zone <em>SD-WAN</em> always
+exists; it can not be renamed or deleted. Further zones can be created, for
+example to keep internet links and links to a private network apart.</p>
+<p>Once an interface is a member, firewall policies and Central SNAT rules use
+it only through its zone: the member interface is no longer offered in
+their interface pickers. Static routes, policy routes and virtual IPs can
+still use the member interface directly.</p>
+<h3 id="performance-slas">Performance SLAs<a class="headerlink" href="#performance-slas" title="Permanent link">&para;</a></h3>
+<p>A <strong>performance SLA</strong> (health check) sends probes through each member to
+one or two servers and measures latency, jitter and packet loss. A member
+that stops answering is declared <strong>dead</strong> and leaves every selection until
+it recovers. <strong>SLA targets</strong> define the quality a member has to deliver, for
+example at most 50 ms latency and 2 % packet loss; rules can require them.</p>
+<h3 id="sd-wan-rules-and-the-implicit-rule">SD-WAN rules and the implicit rule<a class="headerlink" href="#sd-wan-rules-and-the-implicit-rule" title="Permanent link">&para;</a></h3>
+<p>When a firewall policy accepts a new session to an SD-WAN zone, the
+<strong>SD-WAN rules</strong> are checked from the top down. The first rule that matches
+the session selects the member it leaves on. Sessions that match no rule
+follow the <strong>implicit rule</strong>, which distributes them over the alive members
+of the zone with the chosen load balancing algorithm.</p>
+<p>The decision is made once per session: an established session stays on its
+member while that member is alive. When a member is declared dead, its
+sessions are ended so that the clients reconnect through another member.</p>
+<h3 id="order-of-the-path-decisions">Order of the path decisions<a class="headerlink" href="#order-of-the-path-decisions" title="Permanent link">&para;</a></h3>
+<p><a href="../routing/#policy-routes">Policy routes</a> are evaluated before the SD-WAN
+rules; a session that matches a policy route with the action <strong>Forward
+Traffic</strong> is not steered by SD-WAN. Traffic that the firewall sends itself
+(DNS lookups, updates, VPN connections) and traffic of policies whose
+outgoing interface is not a zone follow the routing table. A
+<a href="../routing/#the-default-route">default route to the zone</a> makes that
+traffic use the best alive member as well.</p>
+<h2 id="the-sd-wan-zones-tab">The SD-WAN Zones tab<a class="headerlink" href="#the-sd-wan-zones-tab" title="Permanent link">&para;</a></h2>
+<p><img alt="SD-WAN Zones tab with the factory zone and its two members" src="../../assets/screenshots/sd-wan/zones.png" /></p>
+<p>The list shows each zone with its members below it:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>The zone, or the member interface.</td>
+</tr>
+<tr>
+<td>Gateway, IPv6 Gateway</td>
+<td>Gateway of the member for each IP version; <em>dynamic</em> for a gateway learned by DHCP, PPPoE or router advertisements. A warning marks an address for which no gateway entry could be created.</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Cost of the member, used by the lowest cost strategy.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Health of the member per IP version: <strong>alive</strong>, <strong>dead</strong> or <strong>not measured</strong> (no performance SLA covers the member).</td>
+</tr>
+<tr>
+<td>Download, Upload</td>
+<td>Current throughput of the member. When the interface has an estimated bandwidth (see <a href="../interfaces-zones/">Interfaces &amp; Zones</a>), the utilisation is shown as a percentage, amber from 80 % and red from 95 %.</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>The member's share of new sessions as currently in effect: a manual value, <em>auto</em> (from the estimated bandwidths) or equal shares.</td>
+</tr>
+<tr>
+<td>Priority, Comments</td>
+<td>Hidden by default; can be shown from the column menu.</td>
+</tr>
+<tr>
+<td>Ref.</td>
+<td>Number of objects that use the zone or member.</td>
+</tr>
+</tbody>
+</table>
+<p>Above the list, charts show the download and upload bandwidth of the
+members, with time ranges of 1 hour, 6 hours, 24 hours and 7 days.</p>
+<p>If a firewall policy or Central SNAT rule still refers to a member interface
+directly, a banner above the list names it and offers to replace the
+reference with the zone, to open the object, or to remove the interface from
+the zone.</p>
+<h3 id="create-an-sd-wan-zone">Create an SD-WAN zone<a class="headerlink" href="#create-an-sd-wan-zone" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <strong>Network &gt; SD-WAN</strong>, tab <strong>SD-WAN Zones</strong>.</li>
+<li>Click <strong>Create New</strong> and choose <strong>SD-WAN Zone</strong>.</li>
+<li>Enter the <strong>Name</strong> and click <strong>Save</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 letters, digits and the characters <code>_ . -</code>, starting with a letter or digit. The name is how policies and routes refer to the zone.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text.</td>
+</tr>
+</tbody>
+</table>
+<p>A zone that is used by firewall policies, Central SNAT rules or static
+routes can not be deleted.</p>
+<h3 id="add-a-member">Add a member<a class="headerlink" href="#add-a-member" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On the <strong>SD-WAN Zones</strong> tab, click <strong>Create New</strong> and choose <strong>SD-WAN
+   Member</strong>.</li>
+<li>Select the <strong>Interface</strong> and the <strong>SD-WAN Zone</strong>.</li>
+<li>Check the gateway addresses. For an interface with a static address the
+   gateway of the interface is filled in; an interface that learns its
+   address (DHCP, PPPoE, SLAAC, DHCPv6) uses the gateway it learns.</li>
+<li>Set the <strong>Cost</strong> and the <strong>Fallback priority</strong>, and the load balancing
+   values if the implicit rule needs them.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>An interface can not become a member while a firewall policy or Central
+SNAT rule uses it on its own; change those to the zone first. An interface
+that belongs to an interface zone can not be an SD-WAN member.</p>
+<p><img alt="SD-WAN member editor for ISP-B" src="../../assets/screenshots/sd-wan/member-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>The WAN interface (required). Each interface can be a member only once.</td>
+</tr>
+<tr>
+<td>SD-WAN Zone</td>
+<td>The zone of the member (required).</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>IPv4 next hop of the member. Empty or greyed out for an interface that learns its gateway. An address without a gateway entry gets one, which does not become a default route.</td>
+</tr>
+<tr>
+<td>IPv6 Gateway</td>
+<td>IPv6 next hop, as for the IPv4 gateway.</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>0 to 4294967295, default 0. Rules with the lowest cost strategy prefer members with a lower cost among those meeting the SLA.</td>
+</tr>
+<tr>
+<td>Fallback priority</td>
+<td>1 to 65535, default 1 (lower first). Order of the members of a zone for the implicit rule, for rules that select a whole zone, and for the default route to the zone. Members with the same priority are ordered by cost, then by port order.</td>
+</tr>
+<tr>
+<td>IPv6 fallback priority</td>
+<td>The same for IPv6.</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>1 to 255. Share of new sessions for the implicit rule algorithm <strong>Sessions</strong>. Empty: automatic, in the ratio of the estimated upstream bandwidth of the interfaces when every member has one (this also applies to the round robin, source IP and source-destination IP methods); otherwise equal shares. A manual weight on any member of the zone turns the automatic shares off.</td>
+</tr>
+<tr>
+<td>Spillover threshold, egress (kbit/s)</td>
+<td>For the implicit rule algorithm <strong>Spillover</strong>: while the member sends more than this, new sessions use the next member. 0: no limit.</td>
+</tr>
+<tr>
+<td>Spillover threshold, ingress (kbit/s)</td>
+<td>The same for traffic the member receives.</td>
+</tr>
+<tr>
+<td>Spillover threshold, egress (% of estimate)</td>
+<td>Alternative to the kbit/s threshold of the same direction, used while that one is 0: a percentage (1 to 100) of the interface's estimated upstream bandwidth.</td>
+</tr>
+<tr>
+<td>Spillover threshold, ingress (% of estimate)</td>
+<td>The same for the estimated downstream bandwidth.</td>
+</tr>
+<tr>
+<td>Volume ratio</td>
+<td>1 to 255. For the implicit rule algorithm <strong>Volume</strong>: the share of the traffic volume this member should carry. Empty: automatic, in the ratio of the estimated bandwidth in both directions when every member has one, otherwise equal.</td>
+</tr>
+<tr>
+<td>Effective shares</td>
+<td>Read-only: the weights and volume ratios currently in effect for the zone.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> or <strong>Disabled</strong>. A disabled member carries no SD-WAN traffic.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text, shown in the list and used in this guide as the link name (<em>ISP-A</em>, <em>ISP-B</em>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-performance-slas-tab">The Performance SLAs tab<a class="headerlink" href="#the-performance-slas-tab" title="Permanent link">&para;</a></h2>
+<p><img alt="Performance SLAs with the measurements of two members" src="../../assets/screenshots/sd-wan/performance-slas.png" /></p>
+<p>The list shows every performance SLA with its servers, protocol and the
+current latency, packet loss and jitter of each member it measures; a red
+value misses an SLA target. The <strong>Window</strong> column shows over how many probes
+and seconds the values are averaged. Selecting a performance SLA shows
+latency, jitter and packet loss charts per member, with time ranges of
+1 hour, 6 hours, 24 hours and 7 days.</p>
+<p>Members are monitored only while at least one performance SLA covers them.
+A member without a performance SLA shows <strong>not measured</strong> and is treated as
+alive, so it is not removed from the selections when its link fails. Cover
+every member with at least one performance SLA.</p>
+<h3 id="create-a-performance-sla">Create a performance SLA<a class="headerlink" href="#create-a-performance-sla" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On the <strong>Performance SLAs</strong> tab, click <strong>Create New</strong>.</li>
+<li>Enter a <strong>Name</strong>, choose the <strong>IP Version</strong> and the <strong>Protocol</strong>.</li>
+<li>Enter one or two <strong>Servers</strong>, one per row.</li>
+<li>Under <strong>SLA Target</strong>, click <strong>Add target</strong> for each quality level that
+   rules should be able to require.</li>
+<li>Check the <strong>Link Status</strong> timings and click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Performance SLA Internet with two SLA targets" src="../../assets/screenshots/sd-wan/sla-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 35 letters, digits, spaces and <code>_ . -</code> (required, unique).</td>
+</tr>
+<tr>
+<td>IP Version</td>
+<td><strong>IPv4</strong> or <strong>IPv6</strong>: the members are probed over this IP version.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td><strong>Ping</strong>: ICMP echo. <strong>HTTP</strong> / <strong>HTTPS</strong>: a GET request, measured to the first byte of the response. <strong>DNS</strong>: a query for the domain. <strong>TCP connect</strong>: the time of the TCP handshake.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>One or two servers, as address or host name. The second server is used when the first does not answer. Choose servers that are reachable through every member and answer reliably.</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>HTTP, HTTPS, DNS and TCP connect. Empty: 80 (HTTP), 443 (HTTPS), 53 (DNS). Required for TCP connect.</td>
+</tr>
+<tr>
+<td>HTTP path</td>
+<td>HTTP and HTTPS: the path requested, default <code>/</code>.</td>
+</tr>
+<tr>
+<td>Expected content</td>
+<td>HTTP and HTTPS, optional: text the response must contain, otherwise the probe counts as failed.</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>DNS: the name queried, default <code>www.example.com</code>.</td>
+</tr>
+<tr>
+<td>Expected address</td>
+<td>DNS, optional: an address the answer must contain.</td>
+</tr>
+<tr>
+<td>Participants</td>
+<td>The members measured by this SLA. Empty: all SD-WAN members.</td>
+</tr>
+<tr>
+<td>SLA Targets</td>
+<td>Numbered targets, each with a <strong>Latency</strong> (ms), <strong>Jitter</strong> (ms) and <strong>Packet Loss</strong> (%) threshold; an empty threshold is not checked. A member meets a target while it is alive and within every threshold set. Rules refer to a target by its number.</td>
+</tr>
+<tr>
+<td>Check interval (ms)</td>
+<td>Time between two probes of a member, 20 to 3600000, default 500.</td>
+</tr>
+<tr>
+<td>Failed probes before down</td>
+<td>Consecutive failed probes before the member is declared dead, default 5. A missed SLA target counts only after this many consecutive evaluations (one per second).</td>
+</tr>
+<tr>
+<td>Successful probes before up</td>
+<td>Consecutive successful probes before a dead member is alive again, default 5. A met SLA target counts again after this many consecutive evaluations.</td>
+</tr>
+<tr>
+<td>Probe count</td>
+<td>Latency, jitter and packet loss are averaged over the last 5 to 30 probes (default 30), and the SLA targets are checked against these averages. The measurement window is the check interval times the probe count: 500 ms × 30 = 15 s by default.</td>
+</tr>
+<tr>
+<td>Probe timeout (ms)</td>
+<td>Under <strong>Advanced Options</strong>. A probe without an answer within this time (20 to 5000 ms, default 500) counts as lost.</td>
+</tr>
+<tr>
+<td>Update static route</td>
+<td>Under <strong>When a Member Is Down</strong>. <strong>On</strong> (default): a dead member leaves the SD-WAN selections of this IP version (rules, implicit rule, default route to the zone). <strong>Off</strong>: the SLA only measures.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> or <strong>Disabled</strong>.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text.</td>
+</tr>
+</tbody>
+</table>
+<p>Probes leave through the member they measure, even when the routing table
+would send the traffic elsewhere, so each member is measured on its own
+link.</p>
+<h2 id="the-sd-wan-rules-tab">The SD-WAN Rules tab<a class="headerlink" href="#the-sd-wan-rules-tab" title="Permanent link">&para;</a></h2>
+<p><img alt="SD-WAN rules with the implicit rule at the end" src="../../assets/screenshots/sd-wan/rules.png" /></p>
+<p>The list shows the rules in evaluation order with their source,
+destination, protocol, the members in order of preference, the selection
+<strong>Criteria</strong> and the performance SLA they use. Drag a rule to change its
+position. The row of the implicit rule at the end shows the algorithm of the
+implicit rule and the members it currently uses.</p>
+<p>The <strong>SD-WAN routes</strong> button (list icon) above the list opens a panel that
+shows, for every rule and IP version, the member that new sessions are currently steered to and the
+reason, for example <em>preferred member alive</em>, <em>lowest cost meeting the SLA</em>
+or <em>preferred member dead</em>.</p>
+<h3 id="create-an-sd-wan-rule">Create an SD-WAN rule<a class="headerlink" href="#create-an-sd-wan-rule" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On the <strong>SD-WAN Rules</strong> tab, click <strong>Create New</strong>.</li>
+<li>Enter a <strong>Name</strong> and choose the <strong>IP Version</strong>.</li>
+<li>Under <strong>Source</strong> and <strong>Destination</strong>, describe the traffic.</li>
+<li>Under <strong>Outgoing Interfaces</strong>, choose the <strong>Interface selection
+   strategy</strong> and the members or zones in order of preference.</li>
+<li>Complete the settings of the strategy and click <strong>Save</strong>. The rule is
+   added at the end of the list; drag it to its position.</li>
+</ol>
+<p><img alt="SD-WAN rule Office web with the lowest cost strategy and load balancing" src="../../assets/screenshots/sd-wan/rule-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 64 characters (required).</td>
+</tr>
+<tr>
+<td>IP Version</td>
+<td><strong>IPv4</strong> or <strong>IPv6</strong>. A rule applies to sessions of one IP version.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> or <strong>Disabled</strong>.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Free text.</td>
+</tr>
+<tr>
+<td>Incoming interface</td>
+<td>Interfaces the session arrives on. Empty: any incoming interface.</td>
+</tr>
+<tr>
+<td>Address (Source)</td>
+<td>Address objects, networks or countries; <em>all</em> when empty.</td>
+</tr>
+<tr>
+<td>Negate source</td>
+<td>Under <strong>Advanced Options</strong>. Matches every source except the selected entry.</td>
+</tr>
+<tr>
+<td>Address (Destination)</td>
+<td>Address objects, networks or countries; <em>all</em> when empty.</td>
+</tr>
+<tr>
+<td>Internet service</td>
+<td>Internet services from the <a href="../objects/">Internet Service Database</a>; they replace the destination address and protocol.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Services and service groups; any protocol when empty.</td>
+</tr>
+<tr>
+<td>Negate destination</td>
+<td>Under <strong>Advanced Options</strong>. Matches every destination except the selected entry.</td>
+</tr>
+<tr>
+<td>Interface selection strategy</td>
+<td><strong>Manual</strong>, <strong>Best quality</strong> or <strong>Lowest cost (SLA)</strong>, described below.</td>
+</tr>
+<tr>
+<td>Interface preference</td>
+<td>Members in order of preference. Drag them or use the arrows to change the order.</td>
+</tr>
+<tr>
+<td>Zone preference</td>
+<td>Zones whose members follow the listed members, ordered by their fallback priority. A rule needs at least one member or zone.</td>
+</tr>
+<tr>
+<td>Measured SLA</td>
+<td>Best quality: the performance SLA whose measurements decide. It must measure the rule's IP version.</td>
+</tr>
+<tr>
+<td>Quality criteria</td>
+<td>Best quality: <strong>Latency</strong>, <strong>Jitter</strong> or <strong>Packet Loss</strong>.</td>
+</tr>
+<tr>
+<td>Link cost threshold (%)</td>
+<td>Best quality, under <strong>Advanced Options</strong>: switch only when another member is better by this percentage, default 10. Prevents sessions flapping between members with similar values.</td>
+</tr>
+<tr>
+<td>Required SLA target</td>
+<td>Lowest cost: one or more SLA targets (performance SLA and target number). A member qualifies when it meets all of them.</td>
+</tr>
+<tr>
+<td>Load balancing</td>
+<td>Lowest cost: spread the sessions over all members meeting the SLA instead of using only the cheapest one.</td>
+</tr>
+<tr>
+<td>Load balancing method</td>
+<td>Lowest cost with load balancing, described below.</td>
+</tr>
+<tr>
+<td>Effective shares</td>
+<td>Read-only: the shares of the rule's members, or whether the bandwidth methods compare utilisation or absolute rates.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="interface-selection-strategies">Interface selection strategies<a class="headerlink" href="#interface-selection-strategies" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Selected member</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual</td>
+<td>The first alive member in the order of the interface preference.</td>
+</tr>
+<tr>
+<td>Best quality</td>
+<td>The alive member with the best value of the quality criteria in the measured SLA. The current member is kept until another one is better by the link cost threshold.</td>
+</tr>
+<tr>
+<td>Lowest cost (SLA)</td>
+<td>Among the alive members that meet every required SLA target, the one with the lowest cost; the preference order breaks ties. If no member meets the targets, the first alive member in preference order is used.</td>
+</tr>
+</tbody>
+</table>
+<p>If every member of a rule is dead, its sessions are distributed over the
+alive members of the same zones, as by the implicit rule. To use several
+links at the same time for one rule, choose <strong>Lowest cost (SLA)</strong> and turn
+on <strong>Load balancing</strong>.</p>
+<h3 id="load-balancing-methods-of-a-rule">Load balancing methods of a rule<a class="headerlink" href="#load-balancing-methods-of-a-rule" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round robin</td>
+<td>New sessions take the members in turn (default).</td>
+</tr>
+<tr>
+<td>Source IP</td>
+<td>All sessions of a client use the same member.</td>
+</tr>
+<tr>
+<td>Source-Destination IP</td>
+<td>The destination addresses are split into ranges, one member each, so a destination always uses the same member.</td>
+</tr>
+<tr>
+<td>Inbound bandwidth</td>
+<td>New sessions go to the member with the lowest received throughput.</td>
+</tr>
+<tr>
+<td>Outbound bandwidth</td>
+<td>New sessions go to the member with the lowest sent throughput.</td>
+</tr>
+<tr>
+<td>Bidirectional bandwidth</td>
+<td>New sessions go to the member with the lowest total throughput.</td>
+</tr>
+</tbody>
+</table>
+<p>Round robin, Source IP and Source-Destination IP follow the automatic
+member weights when every member has an estimated bandwidth. The bandwidth
+methods compare the utilisation (throughput as a share of the estimated
+bandwidth) when every member has an estimate, and the absolute rate
+otherwise; they are re-evaluated every 5 seconds and switch only when
+another member is clearly less loaded. Existing sessions stay where they are.</p>
+<h3 id="configure-the-implicit-rule">Configure the implicit rule<a class="headerlink" href="#configure-the-implicit-rule" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On the <strong>SD-WAN Rules</strong> tab, edit the row of the implicit rule at the end
+   of the list.</li>
+<li>Choose the <strong>Load balancing algorithm</strong> and click <strong>Save</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source IP</td>
+<td>A client stays on one member (default).</td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td>New sessions are distributed by the member weights.</td>
+</tr>
+<tr>
+<td>Spillover</td>
+<td>New sessions use the first member in fallback priority order until its spillover threshold is exceeded, then the next one. When every member is over its threshold, the sessions are distributed over all of them.</td>
+</tr>
+<tr>
+<td>Source-Destination IP</td>
+<td>The destination addresses are split into ranges, one member each.</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>New sessions go to the member that is furthest below its volume ratio of the measured traffic.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<p>The demo configuration has the zone <em>SD-WAN</em> with the members <em>ISP-A</em>
+(port2 WAN, gateway 203.0.113.1, cost 0) and <em>ISP-B</em> (port3 WAN2, gateway
+198.51.100.1, cost 10). The firewall policy <em>LAN to Internet</em> has the
+outgoing interface <em>SD-WAN</em>.</p>
+<h3 id="measuring-both-links">Measuring both links<a class="headerlink" href="#measuring-both-links" title="Permanent link">&para;</a></h3>
+<p>The performance SLA <em>Internet</em> pings 203.0.113.80 and, as second server,
+203.0.113.53 through both members every second:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Latency</th>
+<th>Jitter</th>
+<th>Packet loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>50 ms</td>
+<td>10 ms</td>
+<td>2 %</td>
+</tr>
+<tr>
+<td>2</td>
+<td>150 ms</td>
+<td>30 ms</td>
+<td>5 %</td>
+</tr>
+</tbody>
+</table>
+<p>ISP-B has a higher latency and some loss in the demo network, so it meets
+target 2 but not target 1. A second SLA, <em>Web</em>, requests the public web
+site over HTTP.</p>
+<h3 id="web-traffic-on-the-links-meeting-the-sla">Web traffic on the links meeting the SLA<a class="headerlink" href="#web-traffic-on-the-links-meeting-the-sla" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Office web</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Office LAN</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>HTTP, HTTPS</td>
+</tr>
+<tr>
+<td>Interface selection strategy</td>
+<td>Lowest cost (SLA)</td>
+</tr>
+<tr>
+<td>Interface preference</td>
+<td>ISP-A, ISP-B</td>
+</tr>
+<tr>
+<td>Required SLA target</td>
+<td>Internet, target 1</td>
+</tr>
+<tr>
+<td>Load balancing</td>
+<td>On, Source IP</td>
+</tr>
+</tbody>
+</table>
+<p>While only ISP-A meets target 1, all office web sessions use it. If ISP-B
+also met the target, each client would be assigned to one of the two links.</p>
+<h3 id="guests-on-the-second-link">Guests on the second link<a class="headerlink" href="#guests-on-the-second-link" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Guest traffic on ISP-B</td>
+</tr>
+<tr>
+<td>Incoming interface</td>
+<td>Guest</td>
+</tr>
+<tr>
+<td>Interface selection strategy</td>
+<td>Manual</td>
+</tr>
+<tr>
+<td>Interface preference</td>
+<td>ISP-B, ISP-A</td>
+</tr>
+</tbody>
+</table>
+<p>Guest sessions use ISP-B and move to ISP-A only while ISP-B is dead.</p>
+<h3 id="telephony-on-the-link-with-the-lowest-jitter">Telephony on the link with the lowest jitter<a class="headerlink" href="#telephony-on-the-link-with-the-lowest-jitter" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Voice on best link</td>
+</tr>
+<tr>
+<td>Incoming interface</td>
+<td>Voice</td>
+</tr>
+<tr>
+<td>Interface selection strategy</td>
+<td>Best quality</td>
+</tr>
+<tr>
+<td>Measured SLA</td>
+<td>Internet</td>
+</tr>
+<tr>
+<td>Quality criteria</td>
+<td>Jitter</td>
+</tr>
+<tr>
+<td>Link cost threshold</td>
+<td>10 %</td>
+</tr>
+</tbody>
+</table>
+<h3 id="default-route-to-the-zone">Default route to the zone<a class="headerlink" href="#default-route-to-the-zone" title="Permanent link">&para;</a></h3>
+<p>To let the firewall's own traffic fail over as well, edit the default route
+in <strong>Network &gt; Static Routes</strong> and select the zone <em>SD-WAN</em> as its interface
+(see <a href="../routing/">Static Routes and Policy Routes</a>). The best alive member
+by fallback priority and cost then carries the firewall's own traffic; when
+it fails, the default route moves to the next member at once, and back
+after the member has been alive again for a minute.</p>
+<h2 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../firewall-policy/">Firewall policies</a> and <a href="../central-snat/#central-snat-rules">Central SNAT rules</a>
-  use the zone as an interface. A member interface cannot be used directly in
-  policies.</li>
-<li>Static routes, including the default route, can point to a zone.</li>
+<li><strong>Network &gt; SD-WAN:</strong> member state, throughput and utilisation on the
+  <strong>SD-WAN Zones</strong> tab; latency, jitter and packet loss on the
+  <strong>Performance SLAs</strong> tab; the current selection of every rule under
+  <strong>SD-WAN routes</strong> on the <strong>SD-WAN Rules</strong> tab.</li>
+<li><strong>Dashboard &gt; Status:</strong> the <strong>SD-WAN</strong> widget lists each member with its
+  state (alive, partly alive when only one IP version is alive, dead or
+  disabled) and the worst latency, jitter and packet loss measured by its
+  performance SLAs. It links to the Performance SLAs tab.</li>
+<li><strong>Dashboard &gt; Routing Monitor:</strong> the route of the zone and the member it
+  currently uses.</li>
+<li><strong>Log &amp; Report &gt; Forward Traffic:</strong> the outgoing interface of each logged
+  session shows the member it used.</li>
 </ul>
-<h2 id="performance-slas">Performance SLAs<a class="headerlink" href="#performance-slas" title="Permanent link">&para;</a></h2>
-<p>Health checks per member using ping, HTTP(S), DNS or TCP connect, with
-interval, timeout, number of probes, failure and recovery times. SLA targets
-can be set for latency, jitter and packet loss. Measurements are shown as
-charts per member.</p>
-<h2 id="sd-wan-rules">SD-WAN rules<a class="headerlink" href="#sd-wan-rules" title="Permanent link">&para;</a></h2>
-<p>Rules are evaluated in order when a session starts; the first match decides.
-A rule matches source, destination, service, internet service and ToS, and
-selects a member with one of these strategies:</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Check that every member is <strong>alive</strong> on the <strong>SD-WAN Zones</strong> tab and in
+   the dashboard widget.</li>
+<li>Open <strong>SD-WAN routes</strong> on the <strong>SD-WAN Rules</strong> tab and check that each
+   rule selects the expected member for the expected reason.</li>
+<li>Generate traffic that matches a rule and look at the outgoing interface
+   of the session in <strong>Log &amp; Report &gt; Forward Traffic</strong>.</li>
+<li>Test failover by disconnecting one link: after the configured number of
+   failures the member turns <strong>dead</strong>, its sessions end and new sessions
+   use the other member. After the link returns and the restore count is
+   reached, the member is <strong>alive</strong> again and new sessions use it as before.</li>
+</ol>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Manual:</strong> a fixed member order.</li>
-<li><strong>Best quality:</strong> the member with the best measured quality.</li>
-<li><strong>Lowest cost:</strong> the cheapest member that meets the SLA, optionally with
-  load balancing.</li>
+<li>SD-WAN steers sessions accepted by firewall policies whose outgoing
+  interface is an SD-WAN zone. Traffic of the firewall itself follows the
+  routing table (or the default route to the zone).</li>
+<li>A session keeps its member for its lifetime; changed measurements affect
+  new sessions only.</li>
+<li>With proxy-based firewall policies, the proxy opens the connection to the
+  server itself. Rules with a source address or incoming interface condition
+  do not apply to these connections; conditions on destination, internet
+  service and protocol do.</li>
+<li>Source-Destination IP assigns members by destination address only.</li>
+<li>A member interface can not be used on its own in firewall policies and
+  Central SNAT rules; use the zone.</li>
 </ul>
-<p>Sessions that match no rule are load-balanced by the implicit rule (source IP,
-sessions, spillover, volume or source-destination).</p>
-<p>A recovered member is used again after a hold-down time. An <strong>SD-WAN</strong> widget
-is available on <strong>Dashboard &gt; Status</strong>.</p>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../routing/">Static Routes and Policy Routes</a></li>
+<li><a href="../interfaces-zones/">Interfaces &amp; Zones</a></li>
+<li><a href="../firewall-policy/">Firewall Policy</a></li>
+<li><a href="../central-snat/">NAT</a></li>
+<li><a href="../objects/">Objects</a></li>
+</ul>
 
 
 
@@ -2487,7 +4067,7 @@ is available on <strong>Dashboard &gt; Status</strong>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../interfaces-zones/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Interfaces &amp; Zones">
+          <a href="../routing/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Static &amp; Policy Routes">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2497,20 +4077,20 @@ is available on <strong>Dashboard &gt; Status</strong>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Interfaces & Zones
+                Static & Policy Routes
               </div>
             </div>
           </a>
         
         
           
-          <a href="../vpn/ipsec/" class="md-footer__link md-footer__link--next" aria-label="Next: IPsec">
+          <a href="../traffic-shaping/" class="md-footer__link md-footer__link--next" aria-label="Next: Traffic Shaping">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                IPsec
+                Traffic Shaping
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -1,0 +1,4083 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User documentation for Boundgate, an open-source firewall operating system.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/dhcp/">
+      
+      
+        <link rel="prev" href="../interfaces-zones/">
+      
+      
+        <link rel="next" href="../dns/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>DHCP - Boundgate documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/boundgate.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dhcp" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Boundgate documentation" class="md-header__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Boundgate documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DHCP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Boundgate documentation" class="md-nav__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Boundgate documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interfaces-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces & Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-dhcp-server-per-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One DHCP server per interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-client-receives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a client receives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-client-addressing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 client addressing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reservations-and-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reservations and devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dhcp-relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DHCP relay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-a-dhcpv4-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure a DHCPv4 server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reserve-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reserve addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reserve addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-address-assignment-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 address assignment rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-dhcp-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add DHCP options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add DHCP options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captive-portal-uri-option-114" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Captive portal URI (option 114)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-ipv6-router-advertisements-and-dhcpv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure IPv6 router advertisements and DHCPv6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-a-dhcp-relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure a DHCP relay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitor-leases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitor leases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#office-lan-with-reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Office LAN with reservations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#voice-vlan-for-ip-phones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voice VLAN for IP phones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guest-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest network
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static & Policy Routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sd-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SD-WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic-shaping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load Balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy & Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policy & Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-snat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-in-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-In Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VPN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/ipsec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPsec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/wireguard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/openvpn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN Monitors & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users & Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users &amp; Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/users-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/ldap-radius/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDAP and RADIUS servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/user-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../captive-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Captive Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WiFi Controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../security-profiles/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Profiles
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Profiles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/antivirus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AntiVirus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/web-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/dns-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/application-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/geo-blocking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geo Blocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/intrusion-prevention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intrusion Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/file-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/ssl-inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSL/SSH Inspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/threat-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/internet-service-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet Service Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/scan-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan Protection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/security-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/administrators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrators & Admin Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/firmware-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware & Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/snmp-lldp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP & LLDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Logs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring & Logs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring &amp; Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/firewall-user-monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall User Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/detected-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detected Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs & Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/outbound-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outbound connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://boundgate.org" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-dhcp-server-per-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One DHCP server per interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-client-receives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a client receives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-client-addressing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 client addressing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reservations-and-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reservations and devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dhcp-relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DHCP relay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-a-dhcpv4-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure a DHCPv4 server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reserve-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reserve addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reserve addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-address-assignment-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 address assignment rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device list
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-dhcp-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add DHCP options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Add DHCP options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captive-portal-uri-option-114" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Captive portal URI (option 114)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-ipv6-router-advertisements-and-dhcpv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure IPv6 router advertisements and DHCPv6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configure-a-dhcp-relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure a DHCP relay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitor-leases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitor leases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#office-lan-with-reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Office LAN with reservations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#voice-vlan-for-ip-phones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voice VLAN for IP phones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guest-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest network
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/dhcp.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="dhcp">DHCP<a class="headerlink" href="#dhcp" title="Permanent link">&para;</a></h1>
+<p><strong>Menu:</strong> Network &gt; Interfaces (edit an interface: <strong>DHCP Server</strong> and
+<strong>DHCPv6 Server and Router Advertisements</strong> sections); Dashboard &gt; DHCP Monitor</p>
+<p>The firewall hands out addresses and network settings to the clients of its
+internal networks. DHCP is not a separate configuration tree: each interface
+carries its own DHCP server, IPv6 router advertisements and address
+reservations, in the same editor as its addresses and administrative access.
+The <strong>DHCP Monitor</strong> lists the leases of all interfaces and the usage of each
+address pool.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<h3 id="one-dhcp-server-per-interface">One DHCP server per interface<a class="headerlink" href="#one-dhcp-server-per-interface" title="Permanent link">&para;</a></h3>
+<p>Every interface with the role <strong>LAN</strong> or <strong>Undefined</strong> and a manual IPv4
+address can run a DHCPv4 server. The server answers only on that interface
+and hands out addresses from its own range. VLAN interfaces have their own
+server, so a voice VLAN and a guest VLAN can have different ranges, lease
+times and options.</p>
+<p>Interfaces with the role <strong>WAN</strong> or <strong>DMZ</strong> do not offer a DHCP server or
+router advertisements. When the role of an interface changes to WAN or DMZ,
+saving turns them off on that interface; the settings and the address
+client address rules are kept and come back when the role is set to LAN or
+Undefined again.</p>
+<h3 id="what-a-client-receives">What a client receives<a class="headerlink" href="#what-a-client-receives" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>DHCPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address</td>
+<td>From the <strong>Address range</strong>, or the reserved address</td>
+<td>By SLAAC from the advertised prefix, and/or from the DHCPv6 range</td>
+</tr>
+<tr>
+<td>Netmask / prefix</td>
+<td>The netmask of the interface</td>
+<td>The prefix of the interface</td>
+</tr>
+<tr>
+<td>Default gateway</td>
+<td>The interface address, or a specified gateway</td>
+<td>The firewall, through router advertisements</td>
+</tr>
+<tr>
+<td>DNS servers</td>
+<td>The interface address, the system DNS servers or a list</td>
+<td>RDNSS in router advertisements and DHCPv6 option 23</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>The DHCP domain</td>
+<td>DNSSL in router advertisements and DHCPv6 option 24</td>
+</tr>
+<tr>
+<td>NTP servers</td>
+<td>Optional (option 42)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Further options</td>
+<td><strong>Additional DHCP Options</strong></td>
+<td><strong>Additional DHCPv6 Options</strong></td>
+</tr>
+</tbody>
+</table>
+<p>When the DNS server is <strong>Same as Interface IP</strong>, the clients use the DNS
+service of the firewall on that interface. The interface then needs a DNS
+service on <strong>Network &gt; DNS Servers</strong>; see <a href="../dns/#dns-service-on-interface">DNS</a>.</p>
+<h3 id="ipv6-client-addressing">IPv6 client addressing<a class="headerlink" href="#ipv6-client-addressing" title="Permanent link">&para;</a></h3>
+<p>The <strong>Client addressing</strong> setting decides how IPv6 clients get their
+addresses. It sets the flags of the router advertisements the firewall sends:</p>
+<table>
+<thead>
+<tr>
+<th>Client addressing</th>
+<th>M flag</th>
+<th>O flag</th>
+<th>A flag</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>No router advertisements from this interface</td>
+</tr>
+<tr>
+<td>SLAAC</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>Clients form their own address from the prefix; DNS servers and the search domain are announced in the advertisement</td>
+</tr>
+<tr>
+<td>SLAAC + DNS</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>As SLAAC, and clients also ask the stateless DHCPv6 server for DNS servers and the search domain</td>
+</tr>
+<tr>
+<td>DHCPv6</td>
+<td>1</td>
+<td>1</td>
+<td>1 or 0</td>
+<td>Clients take an address from the DHCPv6 range; with <strong>Also allow SLAAC</strong> they may additionally form their own address</td>
+</tr>
+</tbody>
+</table>
+<p>The advertised prefix is always the current prefix of the interface. When
+the interface gets its prefix by delegation from an upstream router, the
+advertisements and the DHCPv6 range follow the prefix when it changes: the
+range is entered as <em>host parts</em>: a double colon followed by the host bits,
+which the firewall combines with the current prefix. With the prefix
+2001:db8:0:10::/64, the host parts 1000 and 2000 give the range
+2001:db8:0:10::1000 to 2001:db8:0:10::2000, and the same entries follow a new
+prefix automatically.</p>
+<h3 id="reservations-and-devices">Reservations and devices<a class="headerlink" href="#reservations-and-devices" title="Permanent link">&para;</a></h3>
+<p>A <strong>client address rule</strong> ties a client, identified by its MAC
+address (IPv4) or by its DUID or MAC address (IPv6), to a fixed address, or
+blocks it. Each rule is stored as a <em>device</em>. A device with a reserved IPv4
+address:</p>
+<ul>
+<li>always receives the same address;</li>
+<li>can get a DNS name, which resolves to its reserved addresses in the local
+  domain (see <a href="../dns/">DNS</a>);</li>
+<li>gets an address object named <code>dev_&lt;name&gt;</code> (for example <code>dev_printer_1</code>)
+  that covers every IPv4 and IPv6 address seen for its MAC address, including
+  SLAAC and temporary addresses, for use in
+  <a href="../firewall-policy/">firewall policies</a>.</li>
+</ul>
+<p>The implicit last rule of every interface, <strong>Unknown MAC Addresses</strong>, assigns
+addresses from the range to every client without a rule.</p>
+<p>Reserved addresses may lie inside or outside the address range. A reserved
+address outside the range is never handed out to another client, which makes
+the range easier to plan.</p>
+<h3 id="dhcp-relay">DHCP relay<a class="headerlink" href="#dhcp-relay" title="Permanent link">&para;</a></h3>
+<p>Instead of serving addresses itself, the firewall can relay the requests of
+an interface to one or more DHCP servers elsewhere in the network, for
+example a central DHCP server in a data centre. In relay mode the DHCP server
+of the firewall does not answer on that interface. DHCPv4 and DHCPv6 relay
+are set separately.</p>
+<h2 id="configure-a-dhcpv4-server">Configure a DHCPv4 server<a class="headerlink" href="#configure-a-dhcpv4-server" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>Network &gt; Interfaces</strong> and edit the interface, for example
+   <em>port1 (LAN)</em>.</li>
+<li>Check that <strong>Role</strong> is <strong>LAN</strong> or <strong>Undefined</strong> and that the IPv4
+   <strong>Addressing mode</strong> is <strong>Manual</strong> with an address. Without a manual IPv4
+   address the section shows <em>A DHCPv4 server needs a manual IPv4 address on
+   this interface</em>.</li>
+<li>In the <strong>DHCP Server</strong> section, set <strong>DHCP status</strong> to <strong>Enabled</strong> and
+   <strong>Mode</strong> to <strong>Server</strong>.</li>
+<li>Enter the <strong>Address range</strong> and check the other settings in the table
+   below.</li>
+<li>Click <strong>Show advanced options</strong> in the section for the NTP server, the
+   domain and additional options.</li>
+<li>Click <strong>Save</strong>. The interface and its DHCP settings are saved and applied
+   at once.</li>
+</ol>
+<p><img alt="DHCP Server section of the LAN interface with the client address rules" src="../../assets/screenshots/dhcp/dhcp-server.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHCP status</td>
+<td><strong>Enabled</strong> runs a DHCP server (or relay) on this interface. <strong>Disabled</strong> turns it off; the settings are kept.</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td><strong>Server</strong>: the firewall hands out addresses. <strong>Relay</strong>: requests are forwarded to other DHCP servers (see <a href="#configure-a-dhcp-relay">Configure a DHCP relay</a>).</td>
+</tr>
+<tr>
+<td>Address range</td>
+<td>First and last address handed out, written as <code>first-last</code>, for example <code>192.0.2.100-192.0.2.119</code>. Both must be inside the interface network and must not be the interface address.</td>
+</tr>
+<tr>
+<td>Netmask</td>
+<td>The netmask of the interface address, shown for information.</td>
+</tr>
+<tr>
+<td>Default gateway</td>
+<td><strong>Same as Interface IP</strong> hands out the interface address as default router. <strong>Specify</strong> hands out the <strong>Gateway</strong> address entered below it, for example another router on the same network.</td>
+</tr>
+<tr>
+<td>DNS server</td>
+<td><strong>Same as System DNS</strong>: the DNS servers of <strong>System &gt; Settings</strong> (shown in the help). <strong>Same as Interface IP</strong>: the DNS service of this firewall on this interface (the default). <strong>Specify</strong>: the <strong>DNS servers</strong> list, one address per row. When no system DNS servers are configured, <strong>Same as System DNS</strong> also hands out the interface address.</td>
+</tr>
+<tr>
+<td>Lease time (s)</td>
+<td>How long a lease is valid, 120 seconds to one year; default 86400 (one day). It is also the valid lifetime of the advertised IPv6 prefix.</td>
+</tr>
+<tr>
+<td>IPv6-only preferred</td>
+<td>Sends DHCP option 108 (RFC 8925) to clients that ask for it. Devices that can work with IPv6 alone (through NAT64 / 464XLAT) give up their IPv4 address and use IPv6; other devices still get an IPv4 address. Use it only on networks with IPv6, NAT64 and DNS64. Off by default.</td>
+</tr>
+<tr>
+<td>IPv6-only wait time (s)</td>
+<td>Shown when <strong>IPv6-only preferred</strong> is on. How long a client stays IPv6-only before it asks for IPv4 again, 300-86400 seconds; default 1800.</td>
+</tr>
+<tr>
+<td>NTP server</td>
+<td>Advanced. <strong>None</strong> sends no time server. <strong>Local</strong> sends the interface address: the time service of the firewall. <strong>Specify</strong> sends the <strong>NTP servers</strong> list, one address per row.</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>Advanced. Domain name handed out by DHCPv4 and announced as IPv6 search domain. The DHCP clients of this interface register their names in this domain; empty means the local domain of <a href="../dns/#configure-the-dns-settings">DNS</a>.</td>
+</tr>
+<tr>
+<td>Additional DHCP Options</td>
+<td>Advanced. Further DHCP options, see <a href="#add-dhcp-options">Add DHCP options</a>.</td>
+</tr>
+<tr>
+<td>Client Address Rules</td>
+<td>Reservations and blocked clients of this interface, see <a href="#reserve-addresses">Reserve addresses</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reserve-addresses">Reserve addresses<a class="headerlink" href="#reserve-addresses" title="Permanent link">&para;</a></h2>
+<p>The <strong>Client Address Rules</strong> list is part of the DHCP Server section
+of an interface that already exists. It shows the reservations and blocked
+clients of the interface and, as its last line, the implicit rule for
+unknown MAC addresses.</p>
+<p>To add a reservation for a client that already has a lease:</p>
+<ol>
+<li>In the rules list, click <strong>Add from Current Leases</strong>.</li>
+<li>Select one or more clients without a rule and click <strong>Reserve IP(s)</strong>.
+   Each client keeps the address it currently has.</li>
+<li>Click <strong>Save</strong> on the interface.</li>
+</ol>
+<p>To add a rule by hand:</p>
+<ol>
+<li>In the rules list, click <strong>Create New</strong>.</li>
+<li>Fill in the fields below and click <strong>OK</strong>.</li>
+<li>Click <strong>Save</strong> on the interface. Changes to the rules are staged in the
+   page and written together with the interface; <strong>Cancel</strong> discards them.</li>
+</ol>
+<p><img alt="Editing the reservation of a printer" src="../../assets/screenshots/dhcp/assignment-rule.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td><strong>MAC Address</strong>: the client is identified by its hardware address.</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Free text for your reference, up to 255 characters.</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td>Hardware address of the client, for example <code>00:00:5e:00:53:10</code>. A MAC address can only have one rule.</td>
+</tr>
+<tr>
+<td>Action type</td>
+<td><strong>Reserve IP</strong> always gives this client the address in <strong>IP</strong>. <strong>Block</strong> never answers this client: it gets no address from this interface.</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>The reserved address. It must be inside the interface network and must not be the interface, network or broadcast address. An address can only be reserved once.</td>
+</tr>
+<tr>
+<td>Device name</td>
+<td>Name of the device entry that keeps the reservation, up to 27 letters, digits, <code>_</code> and <code>-</code>, starting with a letter. Empty: a name is generated. The name cannot be changed later.</td>
+</tr>
+</tbody>
+</table>
+<p>The reservation also sets the DNS name and the address object of the device.
+A device with the DNS name <code>printer1</code> resolves as <code>printer1.&lt;domain&gt;</code>, where
+the domain is the DHCP domain of the interface or the local domain.</p>
+<h3 id="ipv6-address-assignment-rules">IPv6 address assignment rules<a class="headerlink" href="#ipv6-address-assignment-rules" title="Permanent link">&para;</a></h3>
+<p>When the IPv6 <strong>Client addressing</strong> is <strong>DHCPv6</strong> and the DHCPv6 server
+runs on the firewall, the <strong>DHCPv6 Server and Router Advertisements</strong> section
+has a second list, <strong>IPv6 Address Assignment Rules</strong>, with the same actions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td><strong>DUID</strong>: the DHCPv6 client identifier; works for every DHCPv6 client, also behind a relay. <strong>MAC Address</strong>: only for clients on this link whose MAC address the server can learn (directly connected, or behind a relay that sends it). Use the DUID where possible.</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Free text for your reference.</td>
+</tr>
+<tr>
+<td>DUID</td>
+<td>The client DUID as colon-separated hexadecimal bytes, for example <code>00:01:00:01:2a:...</code>. Shown when <strong>Type</strong> is DUID.</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td>Hardware address of the client. Shown when <strong>Type</strong> is MAC Address.</td>
+</tr>
+<tr>
+<td>Action type</td>
+<td><strong>Reserve IP</strong> or <strong>Block</strong>, as for IPv4.</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>A host part (a double colon followed by the host bits), combined with the current prefix of the interface and following prefix changes, or a full address inside the prefix.</td>
+</tr>
+<tr>
+<td>Device name</td>
+<td>As for IPv4. A client can have only one rule: to reserve an IPv6 address for a client that already has a rule by its MAC address, edit that rule and match it by DUID.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Add from Current Leases</strong> offers the DHCPv6 clients of the interface that
+have no rule yet.</p>
+<h3 id="device-list">Device list<a class="headerlink" href="#device-list" title="Permanent link">&para;</a></h3>
+<p>All reservations and blocked clients of all interfaces are kept in one device
+list, which also holds devices that only need a DNS name. It opens from
+<strong>Devices</strong> under <strong>Related pages</strong> of a DNS zone on <strong>Network &gt; DNS
+Servers</strong>. Each device is edited in a dialog; changes are applied when the
+dialog is saved.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Unique name, up to 27 letters, digits, <code>_</code> and <code>-</code>, starting with a letter. The address object of the device is named after it (<code>dev_</code> followed by the name, with <code>-</code> written as <code>_</code>).</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>The network the device lives on, or <strong>Any</strong>. Needed when the IPv6 reservation is a host part.</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td>Hardware address, used for the DHCP reservations and to find all addresses of the device.</td>
+</tr>
+<tr>
+<td>IPv4 reservation</td>
+<td>Fixed IPv4 address handed out by DHCP. Empty: the device gets a dynamic address.</td>
+</tr>
+<tr>
+<td>IPv6 reservation</td>
+<td>A full IPv6 address, or a host part combined with the current prefix of the interface. Handed out by DHCPv6 (client addressing <strong>DHCPv6</strong>) and used for the AAAA record.</td>
+</tr>
+<tr>
+<td>DUID</td>
+<td>Advanced. DHCPv6 client identifier, needed when the IPv6 reservation does not work by MAC address, for example behind a relay.</td>
+</tr>
+<tr>
+<td>DNS name</td>
+<td>Host name in the local domain (a single label of letters, digits and hyphens). It resolves to the reserved addresses (A and AAAA). Empty: no DNS records.</td>
+</tr>
+<tr>
+<td>Address object</td>
+<td>Shown in the list: the address object for policies. Only devices with a MAC address and a reserved IPv4 address get one.</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Free text for your reference.</td>
+</tr>
+</tbody>
+</table>
+<p>The device list has no <strong>Action type</strong> field: a device created there reserves
+its addresses. Blocking a client is set in the client address rules of the
+interface.</p>
+<h2 id="add-dhcp-options">Add DHCP options<a class="headerlink" href="#add-dhcp-options" title="Permanent link">&para;</a></h2>
+<p>Options that are not covered by a dedicated field are added in <strong>Additional
+DHCP Options</strong> (IPv4) and <strong>Additional DHCPv6 Options</strong> (IPv6), under
+<strong>Show advanced options</strong> of the respective section.</p>
+<ol>
+<li>In the options list, click <strong>Create New</strong>.</li>
+<li>Select the <strong>Code</strong>. Well-known options are listed by name with their
+   fixed value format; <strong>Other (option code)</strong> accepts any code.</li>
+<li>Enter the value(s) and click <strong>OK</strong>.</li>
+<li>Click <strong>Save</strong> on the interface.</li>
+</ol>
+<p><img alt="Additional DHCP options of the voice VLAN" src="../../assets/screenshots/dhcp/dhcp-options.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>The option. Well-known DHCPv4 options: 4 Time server, 43 Vendor specific information, 44 NetBIOS name server (WINS), 46 NetBIOS node type, 60 Vendor class identifier, 66 TFTP server name, 67 Boot file name, 119 Domain search list, 150 TFTP server address, 252 WPAD URL. Well-known DHCPv6 options: 22 SIP server addresses, 31 SNTP servers, 56 NTP server.</td>
+</tr>
+<tr>
+<td>Option code</td>
+<td>The number of an option chosen with <strong>Other (option code)</strong>: 1-254 for DHCPv4, 1-150 for DHCPv6.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Value format of a custom option: <strong>Hexadecimal</strong> (bytes such as <code>01:02:0a</code> or <code>01020a</code>), <strong>String</strong> (printable text without quotes or backslashes, up to 255 characters), <strong>IP</strong> (one or more addresses) or <strong>FQDN</strong> (one or more domain names). Well-known options have a fixed format; option 46 takes the node type (B, P, M or H node).</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>One value per row. Hexadecimal and string options take a single value.</td>
+</tr>
+<tr>
+<td>Always send</td>
+<td>Send the option even when the client does not ask for it. Phones and boot clients often need this for options 43, 66, 67 and 150, which have it on by default.</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Free text for your reference.</td>
+</tr>
+</tbody>
+</table>
+<p>Options that the DHCP server sets from its own fields or that belong to the
+protocol cannot be added: for DHCPv4 these include 1 (subnet mask),
+3 (default gateway), 6 (DNS server), 12 (host name), 15 (domain),
+42 (NTP server), 51 (lease time) and 82 (relay agent information); for
+DHCPv6 these include 23 (DNS servers) and 24 (domain search list). Each code
+can be listed once per interface.</p>
+<h3 id="captive-portal-uri-option-114">Captive portal URI (option 114)<a class="headerlink" href="#captive-portal-uri-option-114" title="Permanent link">&para;</a></h3>
+<p>When an interface runs a <a href="../captive-portal/">captive portal</a> with HTTPS, the
+firewall announces the captive portal API to the clients of that interface
+automatically: DHCP option 114 for IPv4 and DHCPv6 option 103 for IPv6.
+Clients that support the API (RFC 8908 / RFC 8910) then show the sign-in
+page without waiting for a blocked web request. The option is not entered in
+<strong>Additional DHCP Options</strong>.</p>
+<h2 id="configure-ipv6-router-advertisements-and-dhcpv6">Configure IPv6 router advertisements and DHCPv6<a class="headerlink" href="#configure-ipv6-router-advertisements-and-dhcpv6" title="Permanent link">&para;</a></h2>
+<p>The <strong>DHCPv6 Server and Router Advertisements</strong> section is shown when the
+interface role is LAN or Undefined and the interface has an IPv6 addressing
+mode other than <strong>None</strong>.</p>
+<ol>
+<li>Edit the interface in <strong>Network &gt; Interfaces</strong>.</li>
+<li>In <strong>DHCPv6 Server and Router Advertisements</strong>, select the <strong>Client
+   addressing</strong>.</li>
+<li>For <strong>DHCPv6</strong>, enter the <strong>Range start</strong> and <strong>Range end</strong>.</li>
+<li>Click <strong>Show advanced options</strong> for the search domain and the
+   advertisement timers.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="IPv6 router advertisements and DHCPv6 of the LAN interface" src="../../assets/screenshots/dhcp/ipv6-ra.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Client addressing</td>
+<td><strong>Off</strong>, <strong>SLAAC</strong>, <strong>SLAAC + DNS</strong> or <strong>DHCPv6</strong>, see <a href="#ipv6-client-addressing">IPv6 client addressing</a>.</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>For SLAAC + DNS and DHCPv6: <strong>Server</strong> answers DHCPv6 on the firewall; <strong>Relay</strong> forwards DHCPv6 to other servers (see <a href="#configure-a-dhcp-relay">Configure a DHCP relay</a>).</td>
+</tr>
+<tr>
+<td>Also allow SLAAC</td>
+<td>For DHCPv6: <strong>Clients may also pick their own address (A flag)</strong> or <strong>Addresses only from the DHCPv6 range</strong>.</td>
+</tr>
+<tr>
+<td>Range start / Range end</td>
+<td>For DHCPv6: host parts of the first and last address, combined with the current prefix (see <a href="#ipv6-client-addressing">IPv6 client addressing</a>).</td>
+</tr>
+<tr>
+<td>DNS server</td>
+<td><strong>Same as System DNS</strong> (the IPv6 DNS servers of <strong>System &gt; Settings</strong>), <strong>Same as Interface IP</strong> (this firewall) or <strong>Specify</strong> (the <strong>DNS servers</strong> list). Announced as RDNSS and DHCPv6 option 23.</td>
+</tr>
+<tr>
+<td>Advertised flags</td>
+<td>The M, O and A flags that result from the settings above, for information.</td>
+</tr>
+<tr>
+<td>Lease time (s)</td>
+<td>In the DHCP Server section; also the valid lifetime of the advertised prefix.</td>
+</tr>
+<tr>
+<td>Domain search list</td>
+<td>Advanced. <strong>Same as DHCPv4 domain</strong> or <strong>Specify</strong> a list of <strong>Domains</strong>, one per row. Announced as DNSSL and DHCPv6 option 24.</td>
+</tr>
+<tr>
+<td>Router preference</td>
+<td>Advanced. <strong>Low</strong>, <strong>Medium</strong> (default) or <strong>High</strong>: which router clients prefer when several routers advertise on the same network.</td>
+</tr>
+<tr>
+<td>RA interval (s)</td>
+<td>Advanced. Maximum time between unsolicited advertisements, 4-1800 seconds; empty uses 600.</td>
+</tr>
+<tr>
+<td>Router lifetime (s)</td>
+<td>Advanced. How long clients use the firewall as default router, 0-9000 seconds; 0 announces the prefix without being a default router. Empty uses 1800.</td>
+</tr>
+<tr>
+<td>Advertised MTU</td>
+<td>Advanced. MTU announced to clients, 1280-65535; empty announces the interface MTU.</td>
+</tr>
+<tr>
+<td>Additional DHCPv6 Options</td>
+<td>Advanced. Further DHCPv6 options, see <a href="#add-dhcp-options">Add DHCP options</a>.</td>
+</tr>
+<tr>
+<td>IPv6 Address Assignment Rules</td>
+<td>For DHCPv6 served by the firewall, see <a href="#ipv6-address-assignment-rules">IPv6 address assignment rules</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="configure-a-dhcp-relay">Configure a DHCP relay<a class="headerlink" href="#configure-a-dhcp-relay" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Edit the interface in <strong>Network &gt; Interfaces</strong>.</li>
+<li>For IPv4: set <strong>DHCP status</strong> to <strong>Enabled</strong> and <strong>Mode</strong> to <strong>Relay</strong>.
+   For IPv6: set <strong>Client addressing</strong> to <strong>SLAAC + DNS</strong> or <strong>DHCPv6</strong> and
+   <strong>Mode</strong> to <strong>Relay</strong>.</li>
+<li>Enter the <strong>DHCP server IP</strong> addresses, one per row.</li>
+<li>Under <strong>Show advanced options</strong>, decide on <strong>Relay agent information</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHCP server IP</td>
+<td>The DHCP (or DHCPv6) servers the requests of this interface are relayed to. The firewall's own server does not answer on this interface.</td>
+</tr>
+<tr>
+<td>Relay agent information</td>
+<td>Advanced. <strong>Enabled</strong> (default) adds DHCP option 82 (IPv4) or the DHCPv6 interface ID, so the server can tell the client networks apart.</td>
+</tr>
+</tbody>
+</table>
+<p>In IPv6 relay mode the firewall still sends the router advertisements for the
+interface, with the flags for DHCPv6. The firewall policies must allow the
+relayed traffic from the firewall to the DHCP servers if those are behind
+another interface; replies return as part of the same exchange.</p>
+<h2 id="monitor-leases">Monitor leases<a class="headerlink" href="#monitor-leases" title="Permanent link">&para;</a></h2>
+<p><strong>Dashboard &gt; DHCP Monitor</strong> lists the DHCPv4 and DHCPv6 leases of all
+interfaces, refreshed every 30 seconds. Above the list, one ring per
+interface shows the usage of its address pool: leased and reserved addresses
+against the pool size, or the mode when the interface has no pool (SLAAC,
+SLAAC + DNS, relay or off). Clicking a ring shows only the leases of that
+interface.</p>
+<p><img alt="DHCP Monitor with the leases of the LAN and Guest interfaces" src="../../assets/screenshots/dhcp/dhcp-monitor.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device</td>
+<td>Host name the client sent, and the device name of its reservation.</td>
+</tr>
+<tr>
+<td>IP</td>
+<td>Leased address.</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Interface the lease belongs to.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Leased</strong>, <strong>Reserved</strong> or <strong>Expired</strong>.</td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>Hardware address of the client.</td>
+</tr>
+<tr>
+<td>DUID</td>
+<td>DHCPv6 client identifier (hidden by default; shown with the column chooser).</td>
+</tr>
+<tr>
+<td>Reserved</td>
+<td>The reservation of the client, linked to the interface editor.</td>
+</tr>
+<tr>
+<td>Expires</td>
+<td>End of the lease.</td>
+</tr>
+</tbody>
+</table>
+<p>The filter bar accepts field filters such as <code>interface:LAN</code>,
+<code>status:leased</code>, <code>ip:192.0.2.0/25</code>, <code>mac:00:00:5e:*</code> or <code>expires&lt;1h</code>, and
+the list can be grouped by interface or IP version.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reserve</td>
+<td>Creates a client address rule for the selected lease, which keeps its current address. Select one lease that is not reserved yet.</td>
+</tr>
+<tr>
+<td>Revoke</td>
+<td>Releases the selected leases. The DHCP server restarts for a moment; the client gets a refusal at its next renewal and asks for a new lease at once. A reserved client gets its reserved address again.</td>
+</tr>
+<tr>
+<td>DHCP settings (gear)</td>
+<td><strong>Authoritative DHCP server</strong>: the firewall is the only DHCP server on its networks, so requests for unknown or released leases are refused at once and clients get a valid lease immediately, for example after a revoke or when they move between networks. Turn it off when another DHCP server serves the same network segment.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>DHCP and Devices</strong> widget on <strong>Dashboard &gt; Status</strong> shows the number of
+leases and devices and links to the monitor.</p>
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<p>The demo configuration used for the screenshots has three DHCP servers.</p>
+<h3 id="office-lan-with-reservations">Office LAN with reservations<a class="headerlink" href="#office-lan-with-reservations" title="Permanent link">&para;</a></h3>
+<p><em>port1 (LAN)</em>, 192.0.2.1/25, hands out 192.0.2.100-192.0.2.119 with the
+default lease time of one day and the firewall as DNS server. IPv6 uses
+<strong>DHCPv6</strong> with the range 2001:db8:0:10::1000 to 2001:db8:0:10::2000 (host
+parts 1000 and 2000), and clients may also use SLAAC.</p>
+<p>Two client address rules reserve addresses:</p>
+<table>
+<thead>
+<tr>
+<th>Device name</th>
+<th>MAC address</th>
+<th>IP</th>
+<th>IPv6</th>
+<th>DNS name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>printer-1</td>
+<td>00:00:5e:00:53:10</td>
+<td>192.0.2.40</td>
+<td>2001:db8:0:10::40 (host part 40)</td>
+<td>printer1</td>
+</tr>
+<tr>
+<td>sales-laptop</td>
+<td>02:00:00:00:02:00</td>
+<td>192.0.2.100</td>
+<td>–</td>
+<td>sales-laptop</td>
+</tr>
+</tbody>
+</table>
+<p>The printer's address lies outside the range, so no other client can get it.
+Policies can use the address object <code>dev_printer_1</code> to match all addresses
+of the printer, IPv4 and IPv6. A third rule, <em>old-tablet</em>, blocks the
+MAC address 00:00:5e:00:53:66: that device gets no address on the LAN.</p>
+<h3 id="voice-vlan-for-ip-phones">Voice VLAN for IP phones<a class="headerlink" href="#voice-vlan-for-ip-phones" title="Permanent link">&para;</a></h3>
+<p><em>voice (Voice)</em>, VLAN 20 with 192.0.2.193/27, hands out
+192.0.2.200-192.0.2.220 with a lease time of 28800 seconds (eight hours).
+Under the advanced options:</p>
+<ul>
+<li><strong>NTP server</strong> is <strong>Local</strong>, so the phones take their time from the
+  firewall.</li>
+<li><strong>Domain</strong> is <code>voice.example.com</code>; the phones register their names there.</li>
+<li>Two additional options, both with <strong>Always send</strong>: 66 (TFTP server name)
+  <code>tftp.example.com</code> and 150 (TFTP server address) <code>192.0.2.135</code>, which the
+  phones use to load their configuration.</li>
+</ul>
+<p>IPv6 uses <strong>SLAAC</strong> on 2001:db8:0:40::/64.</p>
+<h3 id="guest-network">Guest network<a class="headerlink" href="#guest-network" title="Permanent link">&para;</a></h3>
+<p><em>guest (Guest)</em>, VLAN 30, hands out 192.0.2.175-192.0.2.189 with a two-hour
+lease and no IPv6 service. Short leases free the addresses of visitors
+quickly.</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dashboard &gt; DHCP Monitor</strong>: new clients appear with the status
+  <strong>Leased</strong>; reserved clients show <strong>Reserved</strong> and their device name. The
+  pool rings show how full each range is.</li>
+<li><strong>Network &gt; DNS Servers</strong>: with <strong>Register devices and DHCP leases</strong> on,
+  the DHCP clients and devices appear as dynamic entries of the local domain
+  in the <strong>DNS Database</strong> (see <a href="../dns/#verification">DNS</a>).</li>
+</ul>
+<p>If a client gets no address:</p>
+<ol>
+<li>Check that the interface role is LAN or Undefined and <strong>DHCP status</strong> is
+   <strong>Enabled</strong>.</li>
+<li>Check that the client's MAC address has no <strong>Block</strong> rule.</li>
+<li>Check the pool ring in the DHCP Monitor: a full range hands out no new
+   leases until old ones expire or are revoked.</li>
+<li>On a network with another DHCP server, turn off <strong>Authoritative DHCP
+   server</strong>.</li>
+</ol>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A DHCPv4 server needs a manual IPv4 address on the interface. Interfaces
+  that get their own address by DHCP or have no IPv4 address cannot serve
+  DHCPv4.</li>
+<li>Each interface has one address range for DHCPv4 and one for DHCPv6.</li>
+<li>WAN and DMZ interfaces never run a DHCP server or send router
+  advertisements.</li>
+<li>DHCPv6 reservations by MAC address only work for clients whose MAC address
+  is visible to the server; DUID reservations work in every case.</li>
+<li>The address object of a device is created only for reservations with an
+  IPv4 address.</li>
+</ul>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../interfaces-zones/">Interfaces &amp; Zones</a>: interface roles, addresses and
+  VLANs.</li>
+<li><a href="../dns/">DNS</a>: the DNS service the DHCP clients use and the names of
+  devices and leases.</li>
+<li><a href="../captive-portal/">Captive Portal</a>: announced to clients with DHCP
+  option 114.</li>
+<li><a href="../firewall-policy/">Firewall Policy</a>: using device address objects.</li>
+<li><a href="../local-in-policy/">Local-In Policy</a>: DHCP is allowed to the firewall
+  automatically on interfaces that run a DHCP server.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../interfaces-zones/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Interfaces &amp; Zones">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Interfaces & Zones
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../dns/" class="md-footer__link md-footer__link--next" aria-label="Next: DNS">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                DNS
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Documentation text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://boundgate.org" target="_blank" rel="noopener" title="Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pkg.boundgate.org" target="_blank" rel="noopener" title="Package repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/boundgate/core" target="_blank" rel="noopener" title="Source" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

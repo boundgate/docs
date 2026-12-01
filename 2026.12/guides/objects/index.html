@@ -1,0 +1,4335 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User documentation for Boundgate, an open-source firewall operating system.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/objects/">
+      
+      
+        <link rel="prev" href="../firewall-policy/">
+      
+      
+        <link rel="next" href="../central-snat/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Objects - Boundgate documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/boundgate.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#objects" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Boundgate documentation" class="md-header__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Boundgate documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Objects
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Boundgate documentation" class="md-nav__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Boundgate documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interfaces-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces & Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static & Policy Routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sd-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SD-WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../traffic-shaping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load Balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy & Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policy & Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firewall-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-objects-from-a-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating objects from a policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#address-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Address types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-an-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#address-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Address groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internet-service-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internet Service Database
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Internet Service Database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-internet-services-in-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using internet services in policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-address-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP Address Lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-custom-internet-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a custom internet service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-an-internet-service-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an internet service group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predefined-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predefined services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ip-pools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP pools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IP pools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-ip-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an IP pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#virtual-ips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Virtual IPs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Virtual IPs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-virtual-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a virtual IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threat-feeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threat feeds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-snat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-in-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-In Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VPN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/ipsec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPsec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/wireguard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/openvpn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vpn/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN Monitors & Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users & Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users & Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users &amp; Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/users-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/ldap-radius/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDAP and RADIUS servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/user-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../users-authentication/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../captive-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Captive Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WiFi Controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../security-profiles/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Profiles
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Profiles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/antivirus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AntiVirus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/web-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/dns-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/application-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/geo-blocking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geo Blocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/intrusion-prevention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intrusion Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/file-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/ssl-inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSL/SSH Inspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/threat-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/internet-service-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet Service Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/scan-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan Protection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-profiles/security-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/administrators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrators & Admin Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/firmware-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware & Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system/snmp-lldp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP & LLDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Logs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring & Logs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring &amp; Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/firewall-user-monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall User Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/detected-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detected Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs & Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/outbound-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outbound connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://boundgate.org" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-objects-from-a-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating objects from a policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Names
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#address-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Address types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-an-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#address-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Address groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internet-service-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internet Service Database
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Internet Service Database">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-internet-services-in-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using internet services in policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ip-address-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP Address Lookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-custom-internet-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a custom internet service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-an-internet-service-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an internet service group
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predefined-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predefined services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schedules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ip-pools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP pools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IP pools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-ip-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an IP pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#virtual-ips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Virtual IPs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Virtual IPs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-virtual-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a virtual IP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threat-feeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threat feeds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/objects.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h1>
+<p><strong>Menu:</strong> Policy &amp; Objects &gt; Addresses, Internet Service Database, Services,
+IP Pools, Virtual IPs (<strong>DNAT &amp; Virtual IPs</strong> in Central SNAT mode)</p>
+<p>Policies refer to named objects instead of raw addresses and ports. An object
+is defined once and used by any number of
+<a href="../firewall-policy/">firewall policies</a>, <a href="../local-in-policy/">Local-In policies</a>
+and <a href="../central-snat/">Central SNAT rules</a>; changing the object changes every
+policy that uses it. This guide describes each object type, its settings and
+where it is used.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Menu</th>
+<th>Used as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#addresses">Address</a> and <a href="#address-groups">address group</a></td>
+<td>Policy &amp; Objects &gt; Addresses</td>
+<td>Source and destination of policies and Central SNAT rules</td>
+</tr>
+<tr>
+<td><a href="#internet-service-database">Internet service</a></td>
+<td>Policy &amp; Objects &gt; Internet Service Database</td>
+<td>Destination (or source) of firewall policies, with its own ports</td>
+</tr>
+<tr>
+<td><a href="#services">Service</a> and <a href="#service-groups">service group</a></td>
+<td>Policy &amp; Objects &gt; Services</td>
+<td>Protocols and ports of policies</td>
+</tr>
+<tr>
+<td><a href="#schedules">Schedule</a></td>
+<td>Firewall: Schedules</td>
+<td>Times at which a policy applies</td>
+</tr>
+<tr>
+<td><a href="#ip-pools">IP pool</a></td>
+<td>Policy &amp; Objects &gt; IP Pools</td>
+<td>Translated source addresses (source NAT)</td>
+</tr>
+<tr>
+<td><a href="#virtual-ips">Virtual IP</a></td>
+<td>Policy &amp; Objects &gt; Virtual IPs</td>
+<td>Published servers (destination NAT)</td>
+</tr>
+<tr>
+<td><a href="#threat-feeds">Threat feed</a></td>
+<td>Policy &amp; Objects &gt; Threat Feeds</td>
+<td>Source or destination of policies</td>
+</tr>
+</tbody>
+</table>
+<h3 id="creating-objects-from-a-policy">Creating objects from a policy<a class="headerlink" href="#creating-objects-from-a-policy" title="Permanent link">&para;</a></h3>
+<p>The pickers of the policy editors offer a <strong>Create</strong> entry for the object
+type being selected. The new object is created in its own editor and selected
+in the policy when it is saved, so a policy can be written without leaving
+the editor.</p>
+<h3 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h3>
+<p>Each object list has a <strong>Ref.</strong> column with the number of policies, rules and
+groups that use the object. Click the number to see the references and open
+them. An object that is still referenced cannot be deleted; remove it from
+the policies and groups first.</p>
+<h3 id="names">Names<a class="headerlink" href="#names" title="Permanent link">&para;</a></h3>
+<p>Address objects have a display name of up to 79 letters, digits, spaces and
+<code>- _ .</code> characters, and an internal name that is generated when the address is
+created and never changes. Policies refer to the internal name, so renaming
+an address is always safe. The internal name appears in logs and is shown in
+the address editor under <strong>Advanced options</strong>.</p>
+<h2 id="addresses">Addresses<a class="headerlink" href="#addresses" title="Permanent link">&para;</a></h2>
+<p><strong>Policy &amp; Objects &gt; Addresses</strong> has the tabs <strong>Address</strong> and <strong>Address
+Group</strong>. The list can be grouped <strong>By Type</strong> or shown <strong>By Name</strong>.</p>
+<p><img alt="Address list grouped by type" src="../../assets/screenshots/objects/address-list.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Display name with colour dot; tags <em>predefined</em> or <em>managed</em></td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Address type, see below</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Interface the address is bound to, or empty</td>
+</tr>
+<tr>
+<td>Details</td>
+<td>The addresses, ranges, names or countries</td>
+</tr>
+<tr>
+<td>IP version</td>
+<td>IPv4, IPv6 or both</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>Ref.</td>
+<td>Number of references</td>
+</tr>
+</tbody>
+</table>
+<h3 id="address-types">Address types<a class="headerlink" href="#address-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subnet</td>
+<td>Addresses or networks, IPv4 and IPv6, one per line: <code>192.0.2.0/25</code>, <code>192.0.2.0 255.255.255.128</code> (stored as <code>192.0.2.0/25</code>) or <code>2001:db8:0:10::/64</code>. A single address is a host.</td>
+</tr>
+<tr>
+<td>IP Range</td>
+<td>First and last address, for example <code>192.0.2.50-192.0.2.59</code>, one range per line.</td>
+</tr>
+<tr>
+<td>FQDN</td>
+<td>Host names, for example <code>update.example.com</code>, one per line. The names are resolved periodically and the object follows their addresses.</td>
+</tr>
+<tr>
+<td>Geography</td>
+<td>Countries and regions. Type to filter by name or ISO code; pick a continent heading to add all of its countries. Requires the GeoIP database (System &gt; Firmware &amp; Updates).</td>
+</tr>
+<tr>
+<td>MAC Address</td>
+<td>Full or partial MAC addresses (<code>00:11:22:33:44:55</code> or <code>00:11:22</code>), one per line. The object matches the addresses the devices use.</td>
+</tr>
+<tr>
+<td>Dynamic IPv6 Host</td>
+<td>The host part (interface identifier) of an IPv6 address, one per row, combined with the delegated prefix of the selected interface. The object follows prefix changes.</td>
+</tr>
+<tr>
+<td>ASN</td>
+<td>Autonomous system numbers, one per line. The object holds the networks the systems announce.</td>
+</tr>
+<tr>
+<td>Feed (URL)</td>
+<td>Lists downloaded from http or https URLs, one address or network per line.</td>
+</tr>
+</tbody>
+</table>
+<p>The following types are maintained by the firewall and cannot be edited on
+this page:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface Subnet</td>
+<td>The network of an interface</td>
+</tr>
+<tr>
+<td>DHCP Reservation</td>
+<td>Created by a DHCP reservation of an interface; it matches every IPv4 and IPv6 address of the device's MAC address, including temporary IPv6 addresses. Edit or delete it with the reservation.</td>
+</tr>
+<tr>
+<td>System Table</td>
+<td>Tables the firewall fills itself, such as locked-out hosts</td>
+</tr>
+<tr>
+<td>Predefined</td>
+<td><em>Private_IPv4_Ranges</em> (the RFC 1918 ranges) and <em>Public_IPv4_Ranges</em> (every IPv4 address except bogons, following the bogon list updates). Predefined addresses are available in every address selection; <em>Private_IPv4_Ranges</em> can be cloned for an editable copy.</td>
+</tr>
+</tbody>
+</table>
+<p>Addresses tagged <em>managed</em> are kept up to date by another page, for example
+the threat feeds or the host names entered directly as policy destination.</p>
+<h3 id="create-an-address">Create an address<a class="headerlink" href="#create-an-address" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Addresses</strong>, tab <strong>Address</strong>.</li>
+<li>Click <strong>Create New</strong>.</li>
+<li>Enter a name, select the type and enter the content.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Editing the address Web Server" src="../../assets/screenshots/objects/address-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Display name, up to 79 characters.</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Optional colour, shown as a dot next to the name in lists and pickers.</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Optional. When set, the address is offered only for policies whose matching side includes this interface: the incoming interface for sources, the outgoing interface for destinations.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>One of the address types above.</td>
+</tr>
+<tr>
+<td>Feed format</td>
+<td>Feed (URL) only: <strong>URL (IPs)</strong> (a list loaded once), <strong>URL table</strong> (a list refreshed periodically) or <strong>URL table (JSON)</strong>.</td>
+</tr>
+<tr>
+<td>IP/Netmask, IP Range, FQDN, Country/Region, MAC Address, Interface ID, AS Number, URL</td>
+<td>The content, depending on the type.</td>
+</tr>
+<tr>
+<td>Prefix interface</td>
+<td>Dynamic IPv6 Host only: the interface whose delegated prefix is used.</td>
+</tr>
+<tr>
+<td>IP version</td>
+<td>Geography and ASN only: <strong>IPv4</strong>, <strong>IPv6</strong> or <strong>Both</strong>.</td>
+</tr>
+<tr>
+<td>JSON path</td>
+<td>URL table (JSON) only: the expression that selects the addresses, for example <code>.[].prefix</code>.</td>
+</tr>
+<tr>
+<td>Refresh (days)</td>
+<td>URL table formats: how often the list is downloaded again.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> or <strong>Disabled</strong>.</td>
+</tr>
+<tr>
+<td>Statistics</td>
+<td>Advanced: <strong>Count matches</strong> keeps counters for the addresses of the object.</td>
+</tr>
+<tr>
+<td>Internal name</td>
+<td>Advanced, read only: the name policies refer to.</td>
+</tr>
+</tbody>
+</table>
+<p>An object can hold IPv4 and IPv6 addresses together. A policy limited to one
+IP version uses only the addresses of that version, and the pickers hide
+objects without an address of the policy's IP version.</p>
+<h3 id="address-groups">Address groups<a class="headerlink" href="#address-groups" title="Permanent link">&para;</a></h3>
+<p>An address group combines addresses and other groups.</p>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Addresses</strong>, tab <strong>Address Group</strong>.</li>
+<li>Click <strong>Create New</strong>.</li>
+<li>Enter a name and select the members.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Display name, up to 79 characters.</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Optional colour dot.</td>
+</tr>
+<tr>
+<td>Members</td>
+<td>Addresses and groups of any IP version. A policy limited to IPv4 or IPv6 ignores the members of the other version. A group cannot contain itself.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> or <strong>Disabled</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>The demo configuration has the groups <em>Internal Networks</em> (Office LAN and
+the voice network) and <em>DMZ Servers</em> (Web Server and Mail Server).</p>
+<h2 id="internet-service-database">Internet Service Database<a class="headerlink" href="#internet-service-database" title="Permanent link">&para;</a></h2>
+<p>An internet service is the set of addresses, protocols and ports of a
+well-known online service, for example <em>Microsoft-Office365.Teams</em> or
+<em>GitHub-Git</em>. The firewall downloads the address lists that the providers
+publish and keeps them current, so a policy for a cloud service does not
+need address objects that age. The catalogue, its updates and its use by
+the security profiles are described in
+<a href="../security-profiles/internet-service-database/">Internet Service Database</a>.</p>
+<p>The page has four tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet Service</td>
+<td>The predefined services, grouped <strong>By Vendor</strong> or listed <strong>By Name</strong></td>
+</tr>
+<tr>
+<td>Internet Service Group</td>
+<td>Groups of internet services of one direction</td>
+</tr>
+<tr>
+<td>Custom Internet Service</td>
+<td>Services defined on this firewall</td>
+</tr>
+<tr>
+<td>Sources</td>
+<td>The download sources with their state, cadence, last change and terms</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Internet Service Database" src="../../assets/screenshots/objects/isdb-list.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Service name; select it for the details panel with its entries and status</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td><strong>Destination</strong> (the service is the server side), <strong>Source</strong> (the service connects to you, for example webhooks or crawlers) or <strong>Both</strong></td>
+</tr>
+<tr>
+<td>Protocols / Ports</td>
+<td>The protocols and ports the service uses</td>
+</tr>
+<tr>
+<td>Total IP Ranges</td>
+<td>Number of address ranges currently loaded</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><strong>Vendor</strong> (published by the provider and downloaded by this firewall), <strong>Curated</strong> (from the provider's documentation) or <strong>Custom</strong></td>
+</tr>
+<tr>
+<td>Last Update</td>
+<td>When the data last changed</td>
+</tr>
+<tr>
+<td>Ref.</td>
+<td>Number of policies and groups that use the service</td>
+</tr>
+</tbody>
+</table>
+<h3 id="using-internet-services-in-policies">Using internet services in policies<a class="headerlink" href="#using-internet-services-in-policies" title="Permanent link">&para;</a></h3>
+<p>The source and destination pickers of a firewall policy have an <strong>Internet
+Service</strong> tab. Addresses and internet services are not combined on one side
+of a policy.</p>
+<ul>
+<li><strong>As destination</strong>, the internet service brings its own protocols and
+  ports. The <strong>Service</strong> field of the policy shows <em>Defined by internet
+  service</em> and is not used. An internet service only allows the ports listed
+  for it, never any port.</li>
+<li><strong>As source</strong>, a source-direction service identifies the peer; the
+  <strong>Service</strong> field of the policy decides protocol and ports.</li>
+</ul>
+<p>A service whose data has not been downloaded yet, or whose source is
+disabled, holds no addresses: a policy using it matches nothing until the
+data is available. The editor shows the status of each selected service.</p>
+<h3 id="ip-address-lookup">IP Address Lookup<a class="headerlink" href="#ip-address-lookup" title="Permanent link">&para;</a></h3>
+<p><strong>IP Address Lookup</strong> shows which internet services an IPv4 or IPv6 address
+belongs to, with the autonomous system that announces it and the matching
+prefix. Use it to check why a connection did or did not match a policy.</p>
+<h3 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">&para;</a></h3>
+<p><strong>Automatic updates</strong> checks the sources every hour, each at its own cadence.
+<strong>Update Now</strong> downloads all sources at once; rate-limited sources keep their
+minimum interval. On the <strong>Sources</strong> tab a source can be disabled; its
+services are then empty. The data comes from the providers' public lists;
+none of it is part of the software.</p>
+<h3 id="create-a-custom-internet-service">Create a custom internet service<a class="headerlink" href="#create-a-custom-internet-service" title="Permanent link">&para;</a></h3>
+<p>A custom internet service combines addresses with the protocols and ports
+they use, for example the servers of a partner.</p>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Internet Service Database</strong>, tab <strong>Custom
+   Internet Service</strong>.</li>
+<li>Click <strong>Create New</strong>.</li>
+<li>Enter a name and select the direction.</li>
+<li>Add one entry per protocol and port combination.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Custom internet services" src="../../assets/screenshots/objects/isdb-custom.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 63 characters; must differ from the predefined services.</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td><strong>Destination</strong>, <strong>Source</strong> or <strong>Both</strong>.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+<tr>
+<td>Entries</td>
+<td>One row per combination of <strong>Protocol</strong> (TCP, UDP, TCP/UDP, ICMP, or <em>Policy service</em> for source services), destination <strong>Ports</strong> (numbers or ranges such as <code>80,443,8000-8080</code>; required for TCP and UDP) and <strong>Addresses</strong> (addresses or networks, up to 1024 per entry).</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <em>Partner-SFTP</em> with direction <strong>Destination</strong> and the entries TCP
+22 and TCP 443 to 203.0.113.96/28. A policy from <em>Internal</em> to the SD-WAN
+zone with <em>Partner-SFTP</em> as destination allows exactly these ports to these
+servers.</p>
+<h3 id="create-an-internet-service-group">Create an internet service group<a class="headerlink" href="#create-an-internet-service-group" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to the tab <strong>Internet Service Group</strong> and click <strong>Create New</strong>.</li>
+<li>Enter a name, select the direction and add the members.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 63 characters.</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td><strong>Destination</strong>, <strong>Source</strong> or <strong>Both</strong>. Members must have a matching direction.</td>
+</tr>
+<tr>
+<td>Members</td>
+<td>Predefined and custom internet services.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <em>Collaboration</em> with <em>Microsoft-Office365.Teams</em>, <em>Zoom-Meeting</em> and
+<em>Webex-Media</em>, used as destination of a policy that gives video conferencing
+traffic its own <a href="../traffic-shaping/">traffic shaping</a> or
+<a href="../sd-wan/">SD-WAN</a> handling.</p>
+<h2 id="services">Services<a class="headerlink" href="#services" title="Permanent link">&para;</a></h2>
+<p>A service names a protocol and its ports. <strong>Policy &amp; Objects &gt; Services</strong> has
+the tabs <strong>Service</strong> and <strong>Service Group</strong>; services are grouped <strong>By
+Category</strong> or listed <strong>By Name</strong>.</p>
+<p><img alt="Service list grouped by category" src="../../assets/screenshots/objects/service-list.png" /></p>
+<h3 id="predefined-services">Predefined services<a class="headerlink" href="#predefined-services" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Services</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General</td>
+<td><em>ALL</em> (any protocol), <em>ALL_TCP</em>, <em>ALL_UDP</em>, <em>ALL_ICMP</em></td>
+</tr>
+<tr>
+<td>Built-in management services</td>
+<td><em>ADMIN-HTTPS</em>, <em>ADMIN-HTTP</em>, <em>ADMIN-SSH</em>, <em>ADMIN-SNMP</em>: their port follows the management port configured in <strong>System &gt; Settings</strong>, so policies using them keep matching after a port change</td>
+</tr>
+<tr>
+<td>Common services</td>
+<td>For example <em>HTTP</em>, <em>HTTPS</em>, <em>QUIC</em>, <em>DNS</em>, <em>NTP</em>, <em>SSH</em>, <em>RDP</em>, <em>SMTP</em>, <em>IMAPS</em>, <em>LDAPS</em>, <em>IKE</em>, <em>WIREGUARD</em>, sorted into categories such as Web Access, Email and Remote Access</td>
+</tr>
+</tbody>
+</table>
+<p>The name, protocol and ports of a predefined service cannot be changed and it
+cannot be deleted; its category and comments can be edited. The built-in
+management services cannot be edited at all: <strong>Clone as static service</strong>
+creates an editable copy with the current port.</p>
+<h3 id="create-a-service">Create a service<a class="headerlink" href="#create-a-service" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Services</strong>.</li>
+<li>Click <strong>Create New</strong>.</li>
+<li>Enter a name, select the protocol and enter the ports.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Editing the service Web-Admin" src="../../assets/screenshots/objects/service-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Unique, up to 32 letters, digits, spaces and <code>_ . -</code> characters.</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Optional category that groups the service in the list, for example <em>Web Access</em>.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td><strong>TCP</strong>, <strong>UDP</strong>, <strong>TCP/UDP</strong>, <strong>ICMP</strong>, <strong>ICMPv6</strong> or <strong>IP</strong>.</td>
+</tr>
+<tr>
+<td>Destination Port</td>
+<td>TCP and UDP: one port or range per row, for example <code>443</code> or <code>8000-8080</code>. Empty matches any port.</td>
+</tr>
+<tr>
+<td>Source Port</td>
+<td>Advanced, TCP and UDP: source ports or ranges, one per row. Usually left empty.</td>
+</tr>
+<tr>
+<td>ICMP type</td>
+<td>ICMP and ICMPv6: one type, such as Echo Request, or <em>any</em>.</td>
+</tr>
+<tr>
+<td>IP protocol number</td>
+<td>IP only: the protocol number, for example 47 for GRE or 50 for ESP. Empty matches any protocol.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+</tbody>
+</table>
+<p>The demo service <em>Web-Admin</em> is TCP port 8443 in the category Web Access, the
+administration interface of the web server.</p>
+<h3 id="service-groups">Service groups<a class="headerlink" href="#service-groups" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Click <strong>Create New</strong> on the <strong>Service Group</strong> tab.</li>
+<li>Enter a name and select the member services.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Unique; a service group cannot have the name of a service.</td>
+</tr>
+<tr>
+<td>Members</td>
+<td>Services contained in the group.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+</tbody>
+</table>
+<p>The predefined group <em>Web Access</em> holds HTTP, HTTPS and QUIC. The demo group
+<em>Mail</em> holds SMTP, SMTPS, SUBMISSION and IMAPS.</p>
+<h2 id="schedules">Schedules<a class="headerlink" href="#schedules" title="Permanent link">&para;</a></h2>
+<p>A schedule limits a policy to certain times, for example working hours.
+Outside its times the policy does not match, and the next policy in the list
+decides. A policy without a schedule shows <em>always</em>.</p>
+<p>Schedules are defined on the <strong>Firewall: Schedules</strong> page with a name and one
+or more time ranges (days of the week or dates, start and end time). They are
+selected in the <strong>Schedule</strong> field of firewall and Local-In policies.</p>
+<h2 id="ip-pools">IP pools<a class="headerlink" href="#ip-pools" title="Permanent link">&para;</a></h2>
+<p>An IP pool is a set of public addresses used to translate the source of
+outgoing traffic, instead of the address of the outgoing interface. In
+policy-based NAT mode a firewall policy selects pools under <strong>IP pool
+configuration</strong>; in Central SNAT mode a Central SNAT rule selects a pool as
+translation (see <a href="../central-snat/">NAT</a>).</p>
+<p>The page has the tabs <strong>IP Pool</strong> (IPv4) and <strong>IPv6 IP Pool</strong>.</p>
+<p><img alt="IP pool list" src="../../assets/screenshots/objects/ip-pools.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overload</td>
+<td>Many sources share the pool addresses; ports are translated. Default.</td>
+</tr>
+<tr>
+<td>One-to-One</td>
+<td>One external address per source, without port translation. The pool is exhausted when every address is in use.</td>
+</tr>
+<tr>
+<td>Fixed Port Range</td>
+<td>Every internal address gets a fixed external address and a fixed block of ports (IPv4).</td>
+</tr>
+<tr>
+<td>One-to-One (1:1)</td>
+<td>IPv6: every internal address gets its own external address, mapped by position (prefix translation).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="create-an-ip-pool">Create an IP pool<a class="headerlink" href="#create-an-ip-pool" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; IP Pools</strong> and select the tab for the IP
+   version.</li>
+<li>Click <strong>Create New</strong>.</li>
+<li>Enter a name, select the type and enter the external range.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Editing the IP pool Outbound-Pool" src="../../assets/screenshots/objects/ip-pool-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 63 characters.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>See the table above. <em>Port Block Allocation</em> is listed but cannot be selected.</td>
+</tr>
+<tr>
+<td>External IP Range: first / last</td>
+<td>The addresses the sources are translated to. Addresses that are not addresses of the firewall must be routed to it by the provider, or answered with ARP Reply.</td>
+</tr>
+<tr>
+<td>Internal IP Range: first / last</td>
+<td>Fixed Port Range only: the internal addresses mapped to the external range (at most 256).</td>
+</tr>
+<tr>
+<td>Port range: first / last</td>
+<td>Fixed Port Range only: the ports divided into the blocks.</td>
+</tr>
+<tr>
+<td>Internal address/range, External address/range</td>
+<td>IPv6 One-to-One (1:1) only: an address, a range or a network on each side, of equal size, mapped by position. The translation is stateful: only sessions started from the inside are translated; inbound sessions need a virtual IP and a policy.</td>
+</tr>
+<tr>
+<td>Associated interface</td>
+<td>Optional. The pool translates only towards this outgoing interface, for example one pool per SD-WAN member with the addresses of that member. Empty: every outgoing interface.</td>
+</tr>
+<tr>
+<td>NAT64</td>
+<td>IPv4 pools, Overload and One-to-One: the pool is the source of NAT64 policies (IPv6 clients translated to these IPv4 addresses).</td>
+</tr>
+<tr>
+<td>NAT46</td>
+<td>IPv6 pools: the pool is the source of NAT46 policies. A /96 range embeds the IPv4 address of the client.</td>
+</tr>
+<tr>
+<td>ARP Reply</td>
+<td>IPv4: answers ARP requests for pool addresses that are not addresses of the firewall, on connected networks. On by default.</td>
+</tr>
+</tbody>
+</table>
+<p>For a Fixed Port Range pool, the editor of a saved pool shows the port
+mapping of each internal address.</p>
+<p>Example: <em>Outbound-Pool</em>, type Overload, 203.0.113.8 to 203.0.113.11,
+associated interface WAN. Office traffic leaving through WAN is translated
+to these four addresses instead of the interface address.</p>
+<h2 id="virtual-ips">Virtual IPs<a class="headerlink" href="#virtual-ips" title="Permanent link">&para;</a></h2>
+<p>A virtual IP publishes an internal server under an external address: traffic
+to the external address (and port) is forwarded to the mapped address.</p>
+<p>The menu entry and the way virtual IPs apply depend on the NAT mode
+(<a href="../central-snat/">NAT</a>):</p>
+<table>
+<thead>
+<tr>
+<th>NAT mode</th>
+<th>Menu entry</th>
+<th>How a virtual IP applies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policy-based NAT (default)</td>
+<td><strong>Virtual IPs</strong></td>
+<td>Only when a firewall policy uses it as destination. The policy matches traffic to the external address and forwards it to the mapped address.</td>
+</tr>
+<tr>
+<td>Central SNAT</td>
+<td><strong>DNAT &amp; Virtual IPs</strong></td>
+<td>Every enabled virtual IP applies on its own. Firewall policies match the mapped (internal) address.</td>
+</tr>
+</tbody>
+</table>
+<p>The page has the tabs <strong>Virtual IP</strong> (IPv4) and <strong>IPv6 Virtual IP</strong>.</p>
+<p><img alt="Virtual IP list" src="../../assets/screenshots/objects/vip-list.png" /></p>
+<h3 id="create-a-virtual-ip">Create a virtual IP<a class="headerlink" href="#create-a-virtual-ip" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Go to <strong>Policy &amp; Objects &gt; Virtual IPs</strong> (<strong>DNAT &amp; Virtual IPs</strong>) and
+   select the tab for the IP version.</li>
+<li>Click <strong>Create New</strong>.</li>
+<li>Enter a name, the external address and the mapped address.</li>
+<li>For a port forward, switch <strong>Port Forwarding</strong> on and enter the ports.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Editing the virtual IP Web-Server-VIP" src="../../assets/screenshots/objects/vip-edit.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Up to 63 characters.</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Optional description.</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Central SNAT mode only: a disabled virtual IP is not applied.</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Interface the traffic arrives on, or <em>any</em>.</td>
+</tr>
+<tr>
+<td>External IP address/range</td>
+<td>The address clients connect to, for example an address of the WAN interface; a range (first-last) or a network. A network maps to a network of the same length, keeping the host bits.</td>
+</tr>
+<tr>
+<td>Map to IPv4 address/range (Map to IPv6 address/range)</td>
+<td>The real address of the server. A range must have the size of the external range, a network the length of the external network.</td>
+</tr>
+<tr>
+<td>Map to IPv6 / IPv4 address/range (other version)</td>
+<td>Optional: the server address of the other IP version, used only by firewall policies with NAT46 or NAT64 that name this virtual IP as destination.</td>
+</tr>
+<tr>
+<td>ARP Reply</td>
+<td>Advanced, IPv4: answers ARP requests for the external address when it is not an address of the firewall. On by default.</td>
+</tr>
+<tr>
+<td>Source addresses</td>
+<td>Advanced, under Optional filters: only these sources are translated; empty for all.</td>
+</tr>
+<tr>
+<td>Port Forwarding</td>
+<td>Off: all traffic to the external address is forwarded. On: only the selected protocol and port.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td><strong>TCP</strong>, <strong>UDP</strong> or <strong>SCTP</strong>.</td>
+</tr>
+<tr>
+<td>External service port</td>
+<td>The port clients connect to, for example <code>8080</code>.</td>
+</tr>
+<tr>
+<td>Map to port</td>
+<td>The port of the server; empty for the same port as the external port.</td>
+</tr>
+</tbody>
+</table>
+<p>The demo configuration has <em>Web-Server-VIP</em> (203.0.113.4 on WAN to the web
+server 192.0.2.130) and <em>Mail-Server-VIP</em> (203.0.113.5 to the mail server
+192.0.2.131). The <a href="../firewall-policy/#publishing-a-web-server-in-the-dmz">Firewall Policy</a>
+guide shows the policy that publishes the web server in both NAT modes.</p>
+<h2 id="threat-feeds">Threat feeds<a class="headerlink" href="#threat-feeds" title="Permanent link">&para;</a></h2>
+<p>Threat feeds are lists of addresses known for attacks, spam or scanning,
+kept up to date by the firewall. Feeds are enabled under <strong>Policy &amp; Objects &gt;
+Threat Feeds</strong> (see <a href="../security-profiles/threat-feeds/">Threat Feeds</a>). An
+enabled feed is offered on the <strong>Threat feeds</strong> tab of the source and
+destination pickers of firewall and Local-In policies, typically as source of
+a DENY policy. Feeds are maintained by their page and are not edited under
+Addresses.</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The <strong>Ref.</strong> column of each list shows where an object is used; an object
+  with no reference has no effect.</li>
+<li>The address list shows the loaded content of FQDN, feed and ASN objects in
+  the details; the editor's info panel lists the loaded entries and the last
+  update.</li>
+<li><strong>IP Address Lookup</strong> on the Internet Service Database page shows which
+  internet services an address belongs to.</li>
+<li>The <strong>Sources</strong> tab shows the state of every internet service download.</li>
+<li><strong>Policy Test</strong> on the Firewall Policy page shows which policy a
+  connection with a given source, destination and port would match.</li>
+</ul>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>FQDN objects follow DNS: a host name that has just started using a new
+  address is matched once the firewall has resolved it again.</li>
+<li>Geography objects require the GeoIP database; addresses without a country
+  match no country.</li>
+<li>Internet services and feeds hold no addresses until their data has been
+  downloaded.</li>
+<li>IP pools of the type Port Block Allocation are not available.</li>
+<li>In Central SNAT mode, policies cannot use virtual IPs or IP pools directly,
+  except virtual IPs with an address of the other IP version for NAT46 and
+  NAT64 policies.</li>
+</ul>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../firewall-policy/">Firewall Policy</a>: using objects in policies</li>
+<li><a href="../local-in-policy/">Local-In Policy</a>: objects in policies for traffic to the firewall</li>
+<li><a href="../central-snat/">NAT</a>: NAT modes, Central SNAT rules</li>
+<li><a href="../interfaces-zones/">Interfaces &amp; Zones</a>: interface networks and DHCP reservations</li>
+<li><a href="../security-profiles/geo-blocking/">Geo Blocking</a>: country profiles</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../firewall-policy/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Firewall Policy">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Firewall Policy
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../central-snat/" class="md-footer__link md-footer__link--next" aria-label="Next: NAT">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                NAT
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Documentation text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://boundgate.org" target="_blank" rel="noopener" title="Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pkg.boundgate.org" target="_blank" rel="noopener" title="Package repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/boundgate/core" target="_blank" rel="noopener" title="Source" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
