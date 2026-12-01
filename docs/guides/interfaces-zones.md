@@ -224,10 +224,10 @@ The demo configuration uses one LAN port with two VLANs and two zones:
 | voice | VLAN 20 on port1 | 192.0.2.193/27, 2001:db8:0:40::1/64 | Internal |
 | guest | VLAN 30 on port1 | 192.0.2.161/27, 2001:db8:0:30::1/64 | Untrusted |
 | port4 (DMZ) | Physical | 192.0.2.129/27, 2001:db8:0:20::1/64 | none |
-| port2 (WAN), port3 (WAN2) | Physical | 203.0.113.2/28, 198.51.100.2/28 | SD-WAN zone *virtual-wan-link* |
+| port2 (WAN), port3 (WAN2) | Physical | 203.0.113.2/28, 198.51.100.2/28 | SD-WAN zone *SD-WAN* |
 
 Policies are written for *Internal*, *Untrusted*, *port4 (DMZ)* and
-*virtual-wan-link*; see the examples in [Firewall Policy](firewall-policy.md#examples).
+*SD-WAN*; see the examples in [Firewall Policy](firewall-policy.md#examples).
 
 ## Verification
 

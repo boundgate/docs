@@ -9,8 +9,8 @@ moved away from a link that fails.
 ## SD-WAN zones and members
 
 A member is an interface with its gateway (IPv4 and/or IPv6), with cost,
-priority, weight, volume ratio and spillover settings. A default zone always
-exists.
+priority, weight, volume ratio and spillover settings. The default zone
+*SD-WAN* (name `sdwan`) always exists; it can not be renamed or deleted.
 
 - [Firewall policies](firewall-policy.md) and [Central SNAT](central-snat.md)
   use the zone as an interface. A member interface cannot be used directly in

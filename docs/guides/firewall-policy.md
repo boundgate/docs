@@ -36,7 +36,7 @@ hold one or more of the following:
 |---|---|
 | Interface | Traffic on that interface, for example *port4 (DMZ)* |
 | [Zone](interfaces-zones.md#zones) | Traffic on any member interface of the zone |
-| [SD-WAN zone](sd-wan.md) | Traffic on any SD-WAN member, for example *virtual-wan-link* |
+| [SD-WAN zone](sd-wan.md) | Traffic on any SD-WAN member, for example the factory zone *SD-WAN* |
 | IPsec tunnel | Traffic through a site-to-site tunnel interface, for example *Branch-Office* |
 | Dial-up tunnel | Traffic of the users connected to a remote-access tunnel, for example *Remote-Access* |
 | any | Every interface |
@@ -236,7 +236,7 @@ IPv6. Both are on by default.
 
 The examples use the objects of the demo configuration: the zone
 *Internal* (LAN and voice VLAN), the zone *Untrusted* (guest VLAN), the DMZ
-port, the SD-WAN zone *virtual-wan-link* with the members *ISP-A* and
+port, the factory SD-WAN zone *SD-WAN* with the members *ISP-A* and
 *ISP-B*, and the IPsec tunnel *Branch-Office*.
 
 ### Internet access for the office
@@ -245,7 +245,7 @@ port, the SD-WAN zone *virtual-wan-link* with the members *ISP-A* and
 |---|---|
 | Name | LAN to Internet |
 | Incoming interface | Internal |
-| Outgoing interface | virtual-wan-link |
+| Outgoing interface | SD-WAN |
 | Source | Office LAN (192.0.2.0/25, 2001:db8:0:10::/64) |
 | Destination | all |
 | Service | ALL |
@@ -253,7 +253,7 @@ port, the SD-WAN zone *virtual-wan-link* with the members *ISP-A* and
 | Log traffic | All sessions |
 
 Source NAT to the address of the outgoing WAN interface comes from a Central
-SNAT rule with the outgoing interface *virtual-wan-link*.
+SNAT rule with the outgoing interface *SD-WAN*.
 
 ### Publishing a web server in the DMZ
 
@@ -267,7 +267,7 @@ SNAT rule with the outgoing interface *virtual-wan-link*.
 | Setting | Value |
 |---|---|
 | Name | Web server access |
-| Incoming interface | virtual-wan-link |
+| Incoming interface | SD-WAN |
 | Outgoing interface | port4 (DMZ) |
 | Source | all |
 | Destination | Web Server |
@@ -280,7 +280,7 @@ before the policy is checked.
 ### Keeping guests away from internal networks
 
 Two policies for the *Untrusted* zone: *Guest internet* accepts the services
-of the group *Web Access* and DNS to *virtual-wan-link*, and *Block guests
+of the group *Web Access* and DNS to *SD-WAN*, and *Block guests
 to internal* denies everything to *Internal* and the DMZ with **Log
 Violation Traffic** on. Without the DENY policy the Implicit Deny drops the
 same traffic; the explicit policy documents the intent and keeps its own
