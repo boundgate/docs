@@ -101,7 +101,12 @@ nav:
           - WireGuard: guides/vpn/wireguard.md
           - OpenVPN: guides/vpn/openvpn.md
           - VPN Monitors & Map: guides/vpn/monitors.md
-      - Users & Authentication: guides/users-authentication.md
+      - Users & Authentication:
+          - guides/users-authentication.md
+          - Users and groups: guides/users-authentication/users-groups.md
+          - LDAP and RADIUS servers: guides/users-authentication/ldap-radius.md
+          - User identity: guides/users-authentication/user-identity.md
+          - Authentication settings: guides/users-authentication/settings.md
       - Captive Portal: guides/captive-portal.md
       - Security Profiles:
           - guides/security-profiles/index.md
