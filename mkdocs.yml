@@ -108,6 +108,7 @@ nav:
           - User identity: guides/users-authentication/user-identity.md
           - Authentication settings: guides/users-authentication/settings.md
       - Captive Portal: guides/captive-portal.md
+      - WiFi Controller: guides/wifi-controller.md
       - Security Profiles:
           - guides/security-profiles/index.md
           - AntiVirus: guides/security-profiles/antivirus.md
@@ -141,6 +142,7 @@ nav:
       - Logs & Reports: monitoring/logs.md
   - Reference:
       - Menu reference: reference/menu.md
+      - Outbound connections: reference/outbound-connections.md
   - Release notes: release-notes/index.md
   - About: about.md
   - Website: https://boundgate.org

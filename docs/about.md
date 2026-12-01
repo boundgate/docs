@@ -6,6 +6,10 @@ Boundgate is an open-source firewall operating system based on OPNsense, which
 in turn is based on FreeBSD. Boundgate follows the stable releases of its
 upstream platform and adds its own policy-centred user interface and features.
 
+Boundgate sends no telemetry or usage statistics. The connections it makes
+for its own functions are listed under
+[Outbound connections](reference/outbound-connections.md).
+
 Source code: [github.com/boundgate](https://github.com/boundgate)
 
 ## Licences
