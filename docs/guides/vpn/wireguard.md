@@ -28,8 +28,3 @@ date. Peer configurations can also be imported.
 ## VPN provider as WAN
 
 A configuration from a VPN provider can be imported and used as a WAN gateway.
-
-## Planned
-
-WireGuard interfaces as [SD-WAN](../sd-wan.md) members and static routes to
-WireGuard interfaces are planned.

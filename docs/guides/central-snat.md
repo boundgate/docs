@@ -40,8 +40,3 @@ Overload, One-to-One and Fixed Port Range for IPv4; Overload and One-to-One
 NAT66, prefix translation, NAT64 (with DNS64) and NAT46 are supported. NAT64
 and NAT46 require shared forwarding to be switched off; the policy editor shows
 a note when this applies.
-
-## Planned
-
-Port block allocation, virtual IP groups, hairpin NAT and NAT64 on a
-non-default WAN are planned.

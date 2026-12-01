@@ -36,8 +36,3 @@ signed in. Users are learned from:
 
 **Dashboard > Firewall User Monitor** shows signed-in users and can sign them
 out. The traffic log shows the user of each session.
-
-## Planned
-
-RADIUS over TLS, SAML, nested LDAP groups and delivery of guest credentials by
-e-mail or SMS are planned.

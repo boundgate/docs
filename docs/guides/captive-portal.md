@@ -29,5 +29,4 @@ use the network. It is enabled per interface.
 ## Limits
 
 The portal is available on non-WAN interfaces with a static IPv4 address.
-Only the text of the built-in page can be changed. The external portal type
-is not yet validated.
+Only the text of the built-in page can be changed.

@@ -36,9 +36,3 @@ filter). Signatures and categories come from public sources, for example ET
 Open rules, ClamAV signatures and the UT1 web category lists. Some optional
 feeds require registration or restrict commercial use; check the terms of a
 feed before enabling it.
-
-## Planned
-
-Scanning of POP3 and IMAP, warning and authentication pages and safe search in
-flow-based web filtering, and additional application control actions are
-planned.

@@ -30,8 +30,3 @@ pools and can push DNS settings and split-tunnel networks.
 
 **Dashboard > IPsec Monitor** shows phase 1 and phase 2 status and traffic
 counters, and can bring tunnels up or down and disconnect remote users.
-
-## Planned
-
-A tunnel wizard and IPsec tunnels as [SD-WAN](../sd-wan.md) members are
-planned.

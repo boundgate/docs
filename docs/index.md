@@ -26,7 +26,6 @@ while keeping the configuration format and packages of its upstream platform.
   **Policy & Objects > Firewall Policy**.
 - Example addresses use the documentation ranges of RFC 5737 (IPv4, for
   example `192.0.2.0/24`) and RFC 3849 (IPv6, `2001:db8::/32`).
-- Features that are not available yet are marked as *planned*.
 
 ## Versions
 

@@ -29,9 +29,3 @@ A VPN provider profile can be imported and used as a WAN gateway.
 
 **Dashboard > OpenVPN Monitor** lists sessions, users and transferred bytes
 and can end sessions.
-
-## Planned
-
-Single sign-on with an OpenID Connect identity provider is implemented but not
-yet validated and is therefore considered planned. Per-user client
-certificates and a tls-crypt key option are planned.

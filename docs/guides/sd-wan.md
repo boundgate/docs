@@ -40,8 +40,3 @@ sessions, spillover, volume or source-destination).
 
 A recovered member is used again after a hold-down time. An **SD-WAN** widget
 is available on **Dashboard > Status**.
-
-## Planned
-
-Application-based steering, VPN tunnels as SD-WAN members, users and groups in
-rules, DSCP marking and HA synchronisation are planned.

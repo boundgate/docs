@@ -40,6 +40,8 @@ VENDOR_PATTERNS = [
 
 # The upstream name may only appear in attribution and switching instructions.
 UPSTREAM_NAME = re.compile(r"opnsense", re.IGNORECASE)
+# product documentation only: no roadmap, test status, known-issue or comparison wording
+STATUS_WORDING = re.compile(r"\b(planned|roadmap|not yet (?:validated|tested|supported|available)|untested|tested|known issues?|workaround|work in progress|todo|fixme|beta|experimental|broken|reference firewall)\b", re.IGNORECASE)
 UPSTREAM_NAME_ALLOWED = {
     "README.md",
     "mkdocs.yml",
@@ -131,6 +133,8 @@ def check_file(path: pathlib.Path, denylist: set[str]) -> list[str]:
         for m in IPV6.finditer(line):
             if not ipv6_ok(m.group(1)):
                 problems.append(f"{where}: IPv6 address outside documentation prefix (RFC 3849): {m.group(1)}")
+        if path.suffix.lower() == ".md" and rel.startswith("docs/") and STATUS_WORDING.search(line):
+            problems.append(f"{where}: status/roadmap/comparison wording in product documentation")
         if PRIVATE_TLD.search(line):
             problems.append(f"{where}: host name in a private-use domain")
         if denylist:

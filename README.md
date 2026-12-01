@@ -60,8 +60,9 @@ Pushes to `main` deploy the current version with `mike`.
   notes, test environments or credentials.
 - Example addresses only from `192.0.2.0/24`, `198.51.100.0/24`,
   `203.0.113.0/24` and `2001:db8::/32`.
-- Describe what is released. Features that are not yet available are marked
-  as *planned*.
+- Describe what is released, as product documentation only: no roadmap,
+  test status, known-issue or comparison text. Unreleased features are left
+  out until they ship.
 
 ## Licence
 

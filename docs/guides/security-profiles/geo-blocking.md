@@ -29,5 +29,5 @@ Blocked connections appear in [Log & Report](../../monitoring-logs.md).
 
 ## Limits
 
-Existing connections are not ended when a profile changes. Destination
-checks for proxied web traffic are planned.
+Existing connections are not ended when a profile changes. For web traffic handled
+by the web proxy, only the source address is checked.
