@@ -55,7 +55,7 @@ are independent of them.
 | Feature | What it uses |
 |---|---|
 | [Firewall Policy](firewall-policy.md) | Users and user groups in the source of a policy: the policy only matches addresses where one of them is signed in. |
-| [IPsec](vpn/ipsec.md) dial-up tunnels | One user group per tunnel; local members sign in with EAP-MSCHAPv2 when the group allows IPsec IKEv2 EAP. |
+| [IPsec](vpn/ipsec/remote-access.md) dial-up tunnels | One user group per tunnel; local members sign in with EAP-MSCHAPv2 when the group allows IPsec IKEv2 EAP. |
 | [OpenVPN](vpn/openvpn.md) | One user group per remote-access instance. |
 | [WireGuard](vpn/wireguard.md) | Device peers linked to a user; allowed user groups per interface. |
 | [Captive Portal](captive-portal.md) | All firewall users, or only the members of selected groups, may sign in. |

@@ -217,5 +217,5 @@ operating system roots plus the CAs added on this page.
 ## Related guides
 
 - [Settings](settings.md): web interface certificate and ACME settings
-- [IPsec](../vpn/ipsec.md), [OpenVPN](../vpn/openvpn.md)
+- [IPsec](../vpn/ipsec/index.md), [OpenVPN](../vpn/openvpn.md)
 - [Security Profiles](../security-profiles/index.md): SSL/SSH inspection

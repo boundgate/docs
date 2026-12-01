@@ -66,7 +66,7 @@ A dial-up tunnel lists its connected users with their groups, sign-in method,
 tunnel address, public address, traffic and uptime. **Disconnect** ends a
 user's session. **Export JSON** saves the raw state of all tunnels.
 
-See [IPsec](ipsec.md) for the configuration.
+See [IPsec](ipsec/index.md) for the configuration.
 
 ## OpenVPN Monitor
 
@@ -197,5 +197,5 @@ unknown**.
 
 ## Related guides
 
-- [IPsec](ipsec.md), [OpenVPN](openvpn.md), [WireGuard](wireguard.md)
+- [IPsec](ipsec/index.md), [OpenVPN](openvpn.md), [WireGuard](wireguard.md)
 - [Monitoring & Logs](../../monitoring-logs.md)

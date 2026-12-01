@@ -69,7 +69,7 @@ Every entry of the web interface's menu, with the guide that describes it.
 
 | Menu entry | Guide |
 |---|---|
-| VPN > IPsec Tunnels | [IPsec](../guides/vpn/ipsec.md) |
+| VPN > IPsec Tunnels | [IPsec overview](../guides/vpn/ipsec/index.md) |
 | VPN > WireGuard | [WireGuard](../guides/vpn/wireguard.md) |
 | VPN > OpenVPN | [OpenVPN](../guides/vpn/openvpn.md) |
 

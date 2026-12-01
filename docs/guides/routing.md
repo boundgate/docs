@@ -225,7 +225,7 @@ point the default route to the zone instead.
 | Comments | Branch office network through Branch-Office |
 
 Route-based IPsec tunnels and WireGuard interfaces carry traffic only for
-the networks routed to them. See [IPsec VPN](vpn/ipsec.md).
+the networks routed to them. See [Site-to-site tunnels](vpn/ipsec/site-to-site.md).
 
 ### Sending one host's traffic through the second link
 
@@ -302,6 +302,6 @@ their hit counts and active sessions.
 - [SD-WAN](sd-wan.md)
 - [Interfaces & Zones](interfaces-zones.md)
 - [Firewall Policy](firewall-policy.md)
-- [IPsec VPN](vpn/ipsec.md)
+- [IPsec VPN](vpn/ipsec/index.md)
 - [Objects](objects.md)
 - [Diagnostics](diagnostics.md#route-lookup): Route Lookup for a destination

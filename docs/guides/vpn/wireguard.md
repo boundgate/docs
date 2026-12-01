@@ -475,7 +475,7 @@ device's allowed IPs (**This Device Gets**).
 ## Related guides
 
 - [VPN monitors and VPN Map](monitors.md)
-- [IPsec](ipsec.md) and [OpenVPN](openvpn.md)
+- [IPsec](ipsec/index.md) and [OpenVPN](openvpn.md)
 - [Firewall Policy](../firewall-policy.md)
 - [Users & Authentication](../users-authentication.md)
 - [SD-WAN](../sd-wan.md)

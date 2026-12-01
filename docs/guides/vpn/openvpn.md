@@ -369,7 +369,7 @@ port (protocol and port must match the client configuration).
 ## Related guides
 
 - [VPN monitors and VPN Map](monitors.md)
-- [IPsec](ipsec.md) and [WireGuard](wireguard.md)
+- [IPsec](ipsec/index.md) and [WireGuard](wireguard.md)
 - [Firewall Policy](../firewall-policy.md)
 - [Users & Authentication](../users-authentication.md)
 - [SD-WAN](../sd-wan.md)

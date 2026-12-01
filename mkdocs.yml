@@ -93,6 +93,8 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
 
 plugins:
   - search
@@ -132,7 +134,11 @@ nav:
           - NAT: guides/central-snat.md
           - Local-In Policy: guides/local-in-policy.md
       - VPN:
-          - IPsec: guides/vpn/ipsec.md
+          - IPsec:
+              - guides/vpn/ipsec/index.md
+              - Site-to-site tunnels: guides/vpn/ipsec/site-to-site.md
+              - Remote access: guides/vpn/ipsec/remote-access.md
+              - Monitoring & troubleshooting: guides/vpn/ipsec/monitoring.md
           - WireGuard: guides/vpn/wireguard.md
           - OpenVPN: guides/vpn/openvpn.md
           - VPN Monitors & Map: guides/vpn/monitors.md

@@ -255,7 +255,7 @@ The demo configuration uses:
 
 | Object | Settings |
 |---|---|
-| Group *Staff* (firewall) | Local users *alice*, *bob* and *carol*; IPsec IKEv2 EAP allowed for the [remote-access tunnel](../vpn/ipsec.md#remote-access) |
+| Group *Staff* (firewall) | Local users *alice*, *bob* and *carol*; IPsec IKEv2 EAP allowed for the [remote-access tunnel](../vpn/ipsec/remote-access.md) |
 | Group *Directory Staff* (firewall) | Remote groups *Example-AD*: `CN=FW-Staff,OU=Groups,DC=example,DC=com` and *Example-RADIUS*: `Staff` |
 | User *dave* | Remote LDAP user of *Example-AD*: named in policies although no group lists him |
 | User *erin* | Local user with two-factor authentication and the expiry date 2027-12-31: a contractor |
@@ -298,5 +298,5 @@ the group *Guests*.
 - [LDAP and RADIUS servers](ldap-radius.md)
 - [User identity and user-based policies](user-identity.md)
 - [Captive Portal](../captive-portal.md)
-- [IPsec](../vpn/ipsec.md), [WireGuard](../vpn/wireguard.md),
+- [IPsec](../vpn/ipsec/index.md), [WireGuard](../vpn/wireguard.md),
   [OpenVPN](../vpn/openvpn.md)

@@ -354,7 +354,7 @@ A route-based IPsec tunnel is an interface in the policy pickers. Traffic in
 each direction needs its own policy, for example *Head office to branch*
 (Internal → Branch-Office, Office LAN → Branch LAN) and *Branch to head
 office* (Branch-Office → Internal and port4 (DMZ)). See
-[IPsec](vpn/ipsec.md#5-allow-the-traffic).
+[IPsec](vpn/ipsec/site-to-site.md#5-allow-the-traffic).
 
 ## Verification
 
