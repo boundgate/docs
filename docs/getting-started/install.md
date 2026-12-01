@@ -1,6 +1,6 @@
 # Install
 
-!!! note "Coming soon"
+!!! note
     Installation instructions will be published with the first Boundgate
     release.
 
