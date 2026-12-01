@@ -1,7 +1,4 @@
-
-<!doctype html>
-<html lang="en" class="no-js">
-  <head>
+<!DOCTYPE html><html lang="en" class="no-js"><head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -55,7 +52,18 @@
 
     
     
-  </head>
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .glightbox-clean .gslide-media { -webkit-box-shadow: none; box-shadow: none; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
   
   
     
@@ -83,7 +91,7 @@
       
     </div>
     
-      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
         
       </div>
     
@@ -101,7 +109,7 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -126,30 +134,30 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to system preference" type="radio" name="__palette" id="__palette_2">
     
-      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
       </label>
     
   
@@ -165,24 +173,24 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
         </label>
         <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
       <label class="md-search__icon md-icon" for="__search">
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
         
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
       </label>
       <nav class="md-search__options" aria-label="Search">
         
         <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
         </button>
       </nav>
       
@@ -190,7 +198,7 @@
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
             Initializing search
@@ -208,7 +216,7 @@
         <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
   </div>
   <div class="md-source__repository">
     boundgate/core
@@ -232,7 +240,7 @@
           
             
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -253,7 +261,7 @@
       <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
   </div>
   <div class="md-source__repository">
     boundgate/core
@@ -261,7 +269,7 @@
 </a>
     </div>
   
-  <ul class="md-nav__list" data-md-scrollfix>
+  <ul class="md-nav__list" data-md-scrollfix="">
     
       
       
@@ -314,7 +322,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
@@ -344,7 +352,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -421,7 +429,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
@@ -451,7 +459,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -490,7 +498,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked="">
         
           
           <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
@@ -520,7 +528,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -536,7 +544,7 @@
   <span class="md-ellipsis">
     
   
-    Interfaces & Zones
+    Interfaces &amp; Zones
   
 
     
@@ -620,7 +628,7 @@
   <span class="md-ellipsis">
     
   
-    Static & Policy Routes
+    Static &amp; Policy Routes
   
 
     
@@ -698,7 +706,7 @@
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
   <a href="#what-sd-wan-is" class="md-nav__link">
@@ -1404,7 +1412,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2">
         
           
           <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
@@ -1414,7 +1422,7 @@
   <span class="md-ellipsis">
     
   
-    Policy & Objects
+    Policy &amp; Objects
   
 
     
@@ -1430,11 +1438,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Policy & Objects
+    Policy &amp; Objects
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -1583,7 +1591,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3">
         
           
           <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
@@ -1613,7 +1621,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -1713,7 +1721,7 @@
   <span class="md-ellipsis">
     
   
-    VPN Monitors & Map
+    VPN Monitors &amp; Map
   
 
     
@@ -1764,7 +1772,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4">
         
           
           <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
@@ -1774,7 +1782,7 @@
   <span class="md-ellipsis">
     
   
-    Users & Authentication
+    Users &amp; Authentication
   
 
     
@@ -1790,11 +1798,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Users & Authentication
+    Users &amp; Authentication
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -2049,7 +2057,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2086,7 +2094,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
             
@@ -2497,7 +2505,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8">
         
           
           <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
@@ -2527,7 +2535,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -2543,7 +2551,7 @@
   <span class="md-ellipsis">
     
   
-    Administrators & Admin Profiles
+    Administrators &amp; Admin Profiles
   
 
     
@@ -2655,7 +2663,7 @@
   <span class="md-ellipsis">
     
   
-    Firmware & Updates
+    Firmware &amp; Updates
   
 
     
@@ -2683,7 +2691,7 @@
   <span class="md-ellipsis">
     
   
-    Backup & Restore
+    Backup &amp; Restore
   
 
     
@@ -2739,7 +2747,7 @@
   <span class="md-ellipsis">
     
   
-    SNMP & LLDP
+    SNMP &amp; LLDP
   
 
     
@@ -2802,7 +2810,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
@@ -2812,7 +2820,7 @@
   <span class="md-ellipsis">
     
   
-    Monitoring & Logs
+    Monitoring &amp; Logs
   
 
     
@@ -2828,11 +2836,11 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Monitoring & Logs
+    Monitoring &amp; Logs
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -2988,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-    Logs & Reports
+    Logs &amp; Reports
   
 
     
@@ -3035,7 +3043,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
         
           
           <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
@@ -3065,7 +3073,7 @@
   
 
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
+          <ul class="md-nav__list" data-md-scrollfix="">
             
               
                 
@@ -3219,7 +3227,7 @@
             
             
               
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -3235,7 +3243,7 @@
       <span class="md-nav__icon md-icon"></span>
       Table of contents
     </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
   <a href="#what-sd-wan-is" class="md-nav__link">
@@ -3832,16 +3840,16 @@
   
     <a href="https://github.com/boundgate/docs/edit/main/docs/guides/sd-wan.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
     </a>
   
   
 
 
-<h1 id="sd-wan">SD-WAN<a class="headerlink" href="#sd-wan" title="Permanent link">&para;</a></h1>
+<h1 id="sd-wan">SD-WAN<a class="headerlink" href="#sd-wan" title="Permanent link">¶</a></h1>
 <p><strong>Menus:</strong> Network &gt; SD-WAN (tabs SD-WAN Zones, SD-WAN Rules, Performance
 SLAs); Dashboard &gt; Status (SD-WAN widget); Log &amp; Report &gt; Events</p>
-<h2 id="what-sd-wan-is">What SD-WAN is<a class="headerlink" href="#what-sd-wan-is" title="Permanent link">&para;</a></h2>
+<h2 id="what-sd-wan-is">What SD-WAN is<a class="headerlink" href="#what-sd-wan-is" title="Permanent link">¶</a></h2>
 <p>SD-WAN combines several internet links into one logical interface, the
 <strong>SD-WAN zone</strong>. Firewall policies use the zone as their outgoing interface
 instead of a single WAN port. For every new session the firewall then picks
@@ -3859,13 +3867,13 @@ one of the links, the <strong>members</strong> of the zone, according to:</p>
 sessions that were using the failed link are ended so that the clients
 reconnect through another link, and the firewall's own traffic can follow
 through a default route to the zone.</p>
-<h2 id="the-example-network">The example network<a class="headerlink" href="#the-example-network" title="Permanent link">&para;</a></h2>
+<h2 id="the-example-network">The example network<a class="headerlink" href="#the-example-network" title="Permanent link">¶</a></h2>
 <p>All examples in this guide use the demo network below: an office LAN behind
 the firewall <em>boundgate</em> with two internet links. ISP-A on port2 is the
 primary, fast link; ISP-B on port3 has a higher latency and some packet
 loss. Both are members of the factory zone <em>SD-WAN</em>, and the firewall policy
 <em>LAN to Internet</em> allows port1 to the zone.</p>
-<p><a href="../../assets/diagrams/sd-wan/topology.svg"><img alt="SD-WAN topology: the office LAN on port1, ISP-A on port2 and ISP-B on port3 as members of the zone SD-WAN, health check targets on the internet" src="../../assets/diagrams/sd-wan/topology.svg" /></a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/diagrams/sd-wan/topology.svg" data-title="SD-WAN topology: the office LAN on port1, ISP-A on port2 and ISP-B on port3 as members of the zone SD-WAN, health check targets on the internet" data-desc-position="bottom"><img alt="SD-WAN topology: the office LAN on port1, ISP-A on port2 and ISP-B on port3 as members of the zone SD-WAN, health check targets on the internet" src="../../assets/diagrams/sd-wan/topology.svg"></a></p>
 <table>
 <thead>
 <tr>
@@ -3904,7 +3912,7 @@ loss. Both are members of the factory zone <em>SD-WAN</em>, and the firewall pol
 </tr>
 </tbody>
 </table>
-<h2 id="how-sd-wan-works">How SD-WAN works<a class="headerlink" href="#how-sd-wan-works" title="Permanent link">&para;</a></h2>
+<h2 id="how-sd-wan-works">How SD-WAN works<a class="headerlink" href="#how-sd-wan-works" title="Permanent link">¶</a></h2>
 <p>The decision is made <strong>once per session</strong>, when its first packet is
 accepted by a firewall policy whose outgoing interface is an SD-WAN zone.
 The chosen member is stored in the session; every further packet of the
@@ -3948,14 +3956,14 @@ every member, and recomputes the selections whenever a member or SLA state
 changes and every 30 seconds. Only the steering part of the ruleset is
 replaced when a selection changes; the firewall policies are not reloaded
 and established sessions are not affected.</p>
-<h2 id="sd-wan-zones-and-members">SD-WAN zones and members<a class="headerlink" href="#sd-wan-zones-and-members" title="Permanent link">&para;</a></h2>
-<h3 id="what-it-is">What it is<a class="headerlink" href="#what-it-is" title="Permanent link">&para;</a></h3>
+<h2 id="sd-wan-zones-and-members">SD-WAN zones and members<a class="headerlink" href="#sd-wan-zones-and-members" title="Permanent link">¶</a></h2>
+<h3 id="what-it-is">What it is<a class="headerlink" href="#what-it-is" title="Permanent link">¶</a></h3>
 <p>A <strong>member</strong> is a WAN interface together with its gateway for IPv4 and/or
 IPv6. Each member belongs to exactly one <strong>SD-WAN zone</strong>. The factory zone
 <em>SD-WAN</em> always exists and can not be renamed or deleted. Further zones can
 be created, for example to keep internet links and links to a private
 network apart.</p>
-<h3 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
+<h3 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h3>
 <p>Once an interface is a member, firewall policies and Central SNAT rules use
 it only through its zone: the member interface is no longer offered in
 their interface pickers. Static routes, policy routes and virtual IPs can
@@ -3973,7 +3981,7 @@ still use the member interface directly.</p>
   <a href="../interfaces-zones/">Interfaces &amp; Zones</a>) when every member has one, and
   are equal otherwise.</li>
 </ul>
-<h3 id="configuration-example">Configuration example<a class="headerlink" href="#configuration-example" title="Permanent link">&para;</a></h3>
+<h3 id="configuration-example">Configuration example<a class="headerlink" href="#configuration-example" title="Permanent link">¶</a></h3>
 <p>Create a zone (only needed for a zone besides <em>SD-WAN</em>):</p>
 <ol>
 <li>Go to <strong>Network &gt; SD-WAN</strong>, tab <strong>SD-WAN Zones</strong>.</li>
@@ -4015,7 +4023,7 @@ routes can not be deleted.</p>
 <p>An interface can not become a member while a firewall policy or Central
 SNAT rule uses it on its own; change those to the zone first. An interface
 that belongs to an interface zone can not be an SD-WAN member.</p>
-<p><img alt="SD-WAN member editor for ISP-B" src="../../assets/screenshots/sd-wan/member-edit.png" /></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/member-edit.png" data-title="SD-WAN member editor for ISP-B" data-desc-position="bottom"><img alt="SD-WAN member editor for ISP-B" src="../../assets/screenshots/sd-wan/member-edit.png"></a></p>
 <table>
 <thead>
 <tr>
@@ -4093,8 +4101,8 @@ that belongs to an interface zone can not be an SD-WAN member.</p>
 <p>Finally, use the zone in a firewall policy: in
 <a href="../firewall-policy/">Firewall Policy</a>, set the <strong>Outgoing Interface</strong> of
 <em>LAN to Internet</em> to <em>SD-WAN</em>.</p>
-<h3 id="result">Result<a class="headerlink" href="#result" title="Permanent link">&para;</a></h3>
-<p><img alt="SD-WAN Zones tab with the factory zone and its two members" src="../../assets/screenshots/sd-wan/zones.png" /></p>
+<h3 id="result">Result<a class="headerlink" href="#result" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/zones.png" data-title="SD-WAN Zones tab with the factory zone and its two members" data-desc-position="bottom"><img alt="SD-WAN Zones tab with the factory zone and its two members" src="../../assets/screenshots/sd-wan/zones.png"></a></p>
 <p>The <strong>SD-WAN Zones</strong> tab lists each zone with its members below it. Above
 the list, charts show the download and upload bandwidth of the members,
 with time ranges of 1 hour, 6 hours, 24 hours and 7 days.</p>
@@ -4144,7 +4152,7 @@ with time ranges of 1 hour, 6 hours, 24 hours and 7 days.</p>
 directly, a banner above the list names it and offers to replace the
 reference with the zone, to open the object, or to remove the interface from
 the zone.</p>
-<h3 id="why-it-works">Why it works<a class="headerlink" href="#why-it-works" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works">Why it works<a class="headerlink" href="#why-it-works" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>A zone is a set of interfaces.</strong> When the policies are compiled, a
   zone in a policy's outgoing interface is expanded into its enabled
@@ -4166,14 +4174,14 @@ the zone.</p>
   firewall through ISP-B would leave through ISP-A with the wrong source
   address and be dropped by the provider.</li>
 </ul>
-<h2 id="performance-slas">Performance SLAs<a class="headerlink" href="#performance-slas" title="Permanent link">&para;</a></h2>
-<h3 id="what-it-is_1">What it is<a class="headerlink" href="#what-it-is_1" title="Permanent link">&para;</a></h3>
+<h2 id="performance-slas">Performance SLAs<a class="headerlink" href="#performance-slas" title="Permanent link">¶</a></h2>
+<h3 id="what-it-is_1">What it is<a class="headerlink" href="#what-it-is_1" title="Permanent link">¶</a></h3>
 <p>A <strong>performance SLA</strong> (health check) sends probes through each member to
 one or two servers and measures <strong>latency</strong>, <strong>jitter</strong> and <strong>packet loss</strong>.
 It decides when a member is <strong>dead</strong> and <strong>alive</strong> again, and whether a
 member meets the quality <strong>SLA targets</strong> that rules can require, for example
 at most 50 ms latency and 2 % packet loss.</p>
-<h3 id="how-it-works_1">How it works<a class="headerlink" href="#how-it-works_1" title="Permanent link">&para;</a></h3>
+<h3 id="how-it-works_1">How it works<a class="headerlink" href="#how-it-works_1" title="Permanent link">¶</a></h3>
 <p>Every check interval, the firewall sends one probe from each participating
 member to the first server; when the first server does not answer, the
 second one is used. A probe that gets no valid answer within the probe
@@ -4213,7 +4221,7 @@ timeout counts as lost.</p>
 A member without a performance SLA shows <strong>not measured</strong> and is treated as
 alive, so it is not removed from the selections when its link fails. Cover
 every member with at least one performance SLA.</p>
-<h3 id="configuration-example_1">Configuration example<a class="headerlink" href="#configuration-example_1" title="Permanent link">&para;</a></h3>
+<h3 id="configuration-example_1">Configuration example<a class="headerlink" href="#configuration-example_1" title="Permanent link">¶</a></h3>
 <p>Create the performance SLA <em>Internet</em> of the example network:</p>
 <ol>
 <li>On the <strong>Performance SLAs</strong> tab, click <strong>Create New</strong>.</li>
@@ -4226,7 +4234,7 @@ every member with at least one performance SLA.</p>
    down</strong> 5, <strong>Successful probes before up</strong> 5, <strong>Probe count</strong> 30.</li>
 <li>Leave <strong>Update static route</strong> on and click <strong>Save</strong>.</li>
 </ol>
-<p><img alt="Performance SLA Internet with two SLA targets" src="../../assets/screenshots/sd-wan/sla-edit.png" /></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/sla-edit.png" data-title="Performance SLA Internet with two SLA targets" data-desc-position="bottom"><img alt="Performance SLA Internet with two SLA targets" src="../../assets/screenshots/sd-wan/sla-edit.png"></a></p>
 <table>
 <thead>
 <tr>
@@ -4313,8 +4321,8 @@ every member with at least one performance SLA.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="result_1">Result<a class="headerlink" href="#result_1" title="Permanent link">&para;</a></h3>
-<p><img alt="Performance SLAs tab with the latency, jitter and packet loss charts of the SLA Internet" src="../../assets/screenshots/sd-wan/sla-charts.png" /></p>
+<h3 id="result_1">Result<a class="headerlink" href="#result_1" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/sla-charts.png" data-title="Performance SLAs tab with the latency, jitter and packet loss charts of the SLA Internet" data-desc-position="bottom"><img alt="Performance SLAs tab with the latency, jitter and packet loss charts of the SLA Internet" src="../../assets/screenshots/sd-wan/sla-charts.png"></a></p>
 <p>The list shows every performance SLA with its servers, protocol and the
 current latency, packet loss and jitter of each member it measures. A green
 arrow marks a member that meets the SLA targets, a red mark and red values
@@ -4325,7 +4333,7 @@ latency, jitter and packet loss charts per member, with time ranges of
 <p>In the example, ISP-A answers in well under a millisecond, while ISP-B
 shows about 63 ms latency, 9 ms jitter and occasional loss. ISP-B therefore
 meets target 2 but not target 1.</p>
-<h3 id="why-it-works_1">Why it works<a class="headerlink" href="#why-it-works_1" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works_1">Why it works<a class="headerlink" href="#why-it-works_1" title="Permanent link">¶</a></h3>
 <p><strong>Measurement window.</strong> Each member keeps the results of the last <em>probe
 count</em> probes. From this window:</p>
 <ul>
@@ -4382,8 +4390,8 @@ that contains only the member's networks and a default route through its
 gateway. The measurement of ISP-B therefore always travels over ISP-B,
 whatever the main routing table says, and it keeps working when the default
 route of the firewall has been removed or moved.</p>
-<h2 id="sd-wan-rules">SD-WAN rules<a class="headerlink" href="#sd-wan-rules" title="Permanent link">&para;</a></h2>
-<h3 id="what-it-is_2">What it is<a class="headerlink" href="#what-it-is_2" title="Permanent link">&para;</a></h3>
+<h2 id="sd-wan-rules">SD-WAN rules<a class="headerlink" href="#sd-wan-rules" title="Permanent link">¶</a></h2>
+<h3 id="what-it-is_2">What it is<a class="headerlink" href="#what-it-is_2" title="Permanent link">¶</a></h3>
 <p><strong>SD-WAN rules</strong> steer selected traffic. Each rule matches sessions by
 incoming interface, source, destination or internet service, and protocol,
 and selects one or more members with one of three strategies:</p>
@@ -4411,7 +4419,7 @@ and selects one or more members with one of three strategies:</p>
 </table>
 <p>If every member of a rule is dead, its sessions are distributed over the
 alive members of the same zones, as by the implicit rule (source IP).</p>
-<h3 id="how-it-works_2">How it works<a class="headerlink" href="#how-it-works_2" title="Permanent link">&para;</a></h3>
+<h3 id="how-it-works_2">How it works<a class="headerlink" href="#how-it-works_2" title="Permanent link">¶</a></h3>
 <p>When a firewall policy accepts a new session to an SD-WAN zone, the rules
 are checked from the top of the list down. Rules for the other IP version
 and rules whose incoming interface does not match are skipped. The first
@@ -4459,7 +4467,7 @@ methods compare the utilisation (throughput as a share of the estimated
 bandwidth) when every member has an estimate, and the absolute rate
 otherwise; they are re-evaluated every 5 seconds and switch to another
 member only when it is lower by 20 %.</p>
-<h3 id="configuration-example_2">Configuration example<a class="headerlink" href="#configuration-example_2" title="Permanent link">&para;</a></h3>
+<h3 id="configuration-example_2">Configuration example<a class="headerlink" href="#configuration-example_2" title="Permanent link">¶</a></h3>
 <p>The rule <em>Office web</em> sends web traffic of the office over the cheapest link
 that meets target 1 of the SLA <em>Internet</em>, and spreads it over every link
 that meets it:</p>
@@ -4475,7 +4483,7 @@ that meets it:</p>
 <li>Click <strong>Save</strong>. The rule is added at the end of the list; drag it to its
    position.</li>
 </ol>
-<p><img alt="SD-WAN rule Office web with the lowest cost strategy and load balancing" src="../../assets/screenshots/sd-wan/rule-edit.png" /></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/rule-edit.png" data-title="SD-WAN rule Office web with the lowest cost strategy and load balancing" data-desc-position="bottom"><img alt="SD-WAN rule Office web with the lowest cost strategy and load balancing" src="../../assets/screenshots/sd-wan/rule-edit.png"></a></p>
 <table>
 <thead>
 <tr>
@@ -4614,8 +4622,8 @@ that meets it:</p>
 </table>
 <p>Guest sessions use ISP-B and move to ISP-A only while ISP-B is dead.
 Telephony uses the link with the lower jitter.</p>
-<h3 id="result_2">Result<a class="headerlink" href="#result_2" title="Permanent link">&para;</a></h3>
-<p><img alt="SD-WAN rules with the implicit rule at the end" src="../../assets/screenshots/sd-wan/rules.png" /></p>
+<h3 id="result_2">Result<a class="headerlink" href="#result_2" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/rules.png" data-title="SD-WAN rules with the implicit rule at the end" data-desc-position="bottom"><img alt="SD-WAN rules with the implicit rule at the end" src="../../assets/screenshots/sd-wan/rules.png"></a></p>
 <p>The list shows the rules in evaluation order with their source,
 destination, members in order of preference, the selection <strong>Criteria</strong>, the
 performance SLA and the protocol. The members currently selected are framed
@@ -4630,7 +4638,7 @@ for every rule and IP version, the member that new sessions are currently
 steered to and the reason, for example <em>preferred member alive</em>, <em>lowest
 cost meeting the SLA</em>, <em>no member meets the SLA</em>, <em>kept, not better by the
 threshold</em> or <em>preferred member dead</em>.</p>
-<h3 id="why-it-works_2">Why it works<a class="headerlink" href="#why-it-works_2" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works_2">Why it works<a class="headerlink" href="#why-it-works_2" title="Permanent link">¶</a></h3>
 <p><strong>Steering on the admitting rule.</strong> A firewall policy to an SD-WAN zone is
 compiled into an admission step that calls a small, separate rule set for
 that policy and incoming interface. This rule set contains one entry per
@@ -4675,12 +4683,12 @@ results, which themselves change only after the hold described under
 outgoing interfaces by address, so the destination address space is divided
 into ranges, weighted by the member shares, and each range is routed to one
 member. Every client reaches a given destination through the same member.</p>
-<h2 id="the-implicit-rule-and-load-balancing">The implicit rule and load balancing<a class="headerlink" href="#the-implicit-rule-and-load-balancing" title="Permanent link">&para;</a></h2>
-<h3 id="what-it-is_3">What it is<a class="headerlink" href="#what-it-is_3" title="Permanent link">&para;</a></h3>
+<h2 id="the-implicit-rule-and-load-balancing">The implicit rule and load balancing<a class="headerlink" href="#the-implicit-rule-and-load-balancing" title="Permanent link">¶</a></h2>
+<h3 id="what-it-is_3">What it is<a class="headerlink" href="#what-it-is_3" title="Permanent link">¶</a></h3>
 <p>The <strong>implicit rule</strong> is always the last row of the SD-WAN rules. It
 distributes all sessions that no SD-WAN rule matched over the alive members
 of the policy's zone.</p>
-<h3 id="how-it-works_3">How it works<a class="headerlink" href="#how-it-works_3" title="Permanent link">&para;</a></h3>
+<h3 id="how-it-works_3">How it works<a class="headerlink" href="#how-it-works_3" title="Permanent link">¶</a></h3>
 <table>
 <thead>
 <tr>
@@ -4711,7 +4719,7 @@ of the policy's zone.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="configuration-example_3">Configuration example<a class="headerlink" href="#configuration-example_3" title="Permanent link">&para;</a></h3>
+<h3 id="configuration-example_3">Configuration example<a class="headerlink" href="#configuration-example_3" title="Permanent link">¶</a></h3>
 <ol>
 <li>On the <strong>SD-WAN Rules</strong> tab, edit the row of the implicit rule at the end
    of the list.</li>
@@ -4719,12 +4727,12 @@ of the policy's zone.</p>
 </ol>
 <p>In the example, both interfaces have an estimated bandwidth, so the weights
 follow the estimates; ISP-A receives five sessions for every one on ISP-B.</p>
-<h3 id="result_3">Result<a class="headerlink" href="#result_3" title="Permanent link">&para;</a></h3>
+<h3 id="result_3">Result<a class="headerlink" href="#result_3" title="Permanent link">¶</a></h3>
 <p>The implicit row of the rules list shows <em>Source IP</em> and, while both
 members are alive, both members framed in green. Each LAN client is
 assigned to one member and stays on it, so web sites that bind a login to
 the client address keep working.</p>
-<h3 id="why-it-works_3">Why it works<a class="headerlink" href="#why-it-works_3" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works_3">Why it works<a class="headerlink" href="#why-it-works_3" title="Permanent link">¶</a></h3>
 <p>Source IP uses a round-robin pool with sticky source addresses: the first
 session of a client picks the next member in the pool, and later sessions of
 the same client follow it while the client has sessions. Weights are
@@ -4733,8 +4741,8 @@ select a single member and move new sessions when the measured throughput
 (measured from the interface counters) crosses a threshold or a
 share. If every member of the zone is dead, the implicit rule uses all
 members, because no better choice exists.</p>
-<h2 id="failover">Failover<a class="headerlink" href="#failover" title="Permanent link">&para;</a></h2>
-<h3 id="what-happens">What happens<a class="headerlink" href="#what-happens" title="Permanent link">&para;</a></h3>
+<h2 id="failover">Failover<a class="headerlink" href="#failover" title="Permanent link">¶</a></h2>
+<h3 id="what-happens">What happens<a class="headerlink" href="#what-happens" title="Permanent link">¶</a></h3>
 <pre class="mermaid"><code>sequenceDiagram
     participant C as Guest client
     participant F as boundgate
@@ -4763,7 +4771,7 @@ members, because no better choice exists.</p>
     F --&gt; I
     classDef decision stroke:#C03E14,stroke-width:2px
     class B,G decision</code></pre>
-<h3 id="configuration-example_4">Configuration example<a class="headerlink" href="#configuration-example_4" title="Permanent link">&para;</a></h3>
+<h3 id="configuration-example_4">Configuration example<a class="headerlink" href="#configuration-example_4" title="Permanent link">¶</a></h3>
 <p>Failover needs no configuration of its own. It follows from:</p>
 <ul>
 <li>every member being covered by a performance SLA with <strong>Update static
@@ -4775,19 +4783,19 @@ members, because no better choice exists.</p>
 </ul>
 <p>To fail over faster, shorten the check interval or lower <em>Failed probes
 before down</em>; to ignore short interruptions, raise them.</p>
-<h3 id="result_4">Result<a class="headerlink" href="#result_4" title="Permanent link">&para;</a></h3>
+<h3 id="result_4">Result<a class="headerlink" href="#result_4" title="Permanent link">¶</a></h3>
 <p>In the demo network, ISP-B was made to drop all traffic. The member was
 declared dead about 6 seconds later (five lost probes at one per second),
 the rule <em>Guest traffic on ISP-B</em> moved to ISP-A, and the sessions through
 ISP-B were ended. After the provider answered again, ISP-B was alive after
 five answered probes, about 5 seconds, and new guest sessions used it again.</p>
-<p><img alt="SD-WAN Zones tab with ISP-B dead for IPv4 and IPv6" src="../../assets/screenshots/sd-wan/failover-zones.png" /></p>
-<p><img alt="SD-WAN rules while ISP-B is dead: ISP-B struck through, ISP-A selected by every rule" src="../../assets/screenshots/sd-wan/failover-rules.png" /></p>
-<p><img alt="SD-WAN dashboard widget with one of two members alive" src="../../assets/screenshots/sd-wan/failover-widget.png" /></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/failover-zones.png" data-title="SD-WAN Zones tab with ISP-B dead for IPv4 and IPv6" data-desc-position="bottom"><img alt="SD-WAN Zones tab with ISP-B dead for IPv4 and IPv6" src="../../assets/screenshots/sd-wan/failover-zones.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/failover-rules.png" data-title="SD-WAN rules while ISP-B is dead: ISP-B struck through, ISP-A selected by every rule" data-desc-position="bottom"><img alt="SD-WAN rules while ISP-B is dead: ISP-B struck through, ISP-A selected by every rule" src="../../assets/screenshots/sd-wan/failover-rules.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/failover-widget.png" data-title="SD-WAN dashboard widget with one of two members alive" data-desc-position="bottom"><img alt="SD-WAN dashboard widget with one of two members alive" src="../../assets/screenshots/sd-wan/failover-widget.png"></a></p>
 <p><strong>Log &amp; Report &gt; Events</strong>, filtered by the event type SD-WAN, records each
 step: the health checks declaring the member dead, the SLA targets missed,
 the member state, the rule member change and the ended sessions.</p>
-<p><img alt="Events of the failover: health check member dead, SLA target missed, sessions of a dead member ended, SD-WAN rule member changed, member dead" src="../../assets/screenshots/sd-wan/failover-events.png" /></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/failover-events.png" data-title="Events of the failover: health check member dead, SLA target missed, sessions of a dead member ended, SD-WAN rule member changed, member dead" data-desc-position="bottom"><img alt="Events of the failover: health check member dead, SLA target missed, sessions of a dead member ended, SD-WAN rule member changed, member dead" src="../../assets/screenshots/sd-wan/failover-events.png"></a></p>
 <table>
 <thead>
 <tr>
@@ -4822,7 +4830,7 @@ the member state, the rule member change and the ended sessions.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="why-it-works_4">Why it works<a class="headerlink" href="#why-it-works_4" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works_4">Why it works<a class="headerlink" href="#why-it-works_4" title="Permanent link">¶</a></h3>
 <p><strong>Detection time</strong> is roughly <em>Failed probes before down</em> × <em>check
 interval</em>, plus up to one <em>probe timeout</em> for the last probe. With the
 defaults (500 ms, 5 failures, 500 ms timeout) a dead link is detected in
@@ -4848,12 +4856,12 @@ member dead. It changes the SLA target results, which moves the sessions of
 <em>Lowest cost (SLA)</em> rules, and the measured values, which moves <em>Best
 quality</em> rules. <em>Manual</em> rules and the implicit rule react only to dead
 members.</p>
-<h2 id="nat-and-ipv6-with-sd-wan">NAT and IPv6 with SD-WAN<a class="headerlink" href="#nat-and-ipv6-with-sd-wan" title="Permanent link">&para;</a></h2>
-<h3 id="what-it-is_4">What it is<a class="headerlink" href="#what-it-is_4" title="Permanent link">&para;</a></h3>
+<h2 id="nat-and-ipv6-with-sd-wan">NAT and IPv6 with SD-WAN<a class="headerlink" href="#nat-and-ipv6-with-sd-wan" title="Permanent link">¶</a></h2>
+<h3 id="what-it-is_4">What it is<a class="headerlink" href="#what-it-is_4" title="Permanent link">¶</a></h3>
 <p>Sessions to the internet usually need source NAT to the address of the link
 they leave through. With SD-WAN that link is decided per session, so the
 NAT has to follow the member.</p>
-<h3 id="how-it-works_4">How it works<a class="headerlink" href="#how-it-works_4" title="Permanent link">&para;</a></h3>
+<h3 id="how-it-works_4">How it works<a class="headerlink" href="#how-it-works_4" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Policy-based NAT</strong> (the default NAT mode): a policy with <strong>NAT</strong> on and
   <strong>Use Outgoing Interface Address</strong> translates each session to the address
@@ -4875,7 +4883,7 @@ NAT has to follow the member.</p>
   reloaded so that the translation follows. NAT64 sessions are not
   distributed by SD-WAN rules.</li>
 </ul>
-<h3 id="why-it-works_5">Why it works<a class="headerlink" href="#why-it-works_5" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works_5">Why it works<a class="headerlink" href="#why-it-works_5" title="Permanent link">¶</a></h3>
 <p>The outgoing part of a policy exists once per member (see
 <a href="#sd-wan-zones-and-members">SD-WAN zones and members</a>), and source NAT is
 attached to it. pf evaluates it on the interface the packet really leaves,
@@ -4886,12 +4894,12 @@ address on the same link and are matched to the session.</p>
 arrives, and the translated packet is forwarded without a second outbound
 rule pass. The firewall therefore fixes one member per NAT64 policy and
 routes the translated packets to it, instead of choosing per session.</p>
-<h2 id="traffic-of-the-firewall-itself">Traffic of the firewall itself<a class="headerlink" href="#traffic-of-the-firewall-itself" title="Permanent link">&para;</a></h2>
-<h3 id="what-it-is_5">What it is<a class="headerlink" href="#what-it-is_5" title="Permanent link">&para;</a></h3>
+<h2 id="traffic-of-the-firewall-itself">Traffic of the firewall itself<a class="headerlink" href="#traffic-of-the-firewall-itself" title="Permanent link">¶</a></h2>
+<h3 id="what-it-is_5">What it is<a class="headerlink" href="#what-it-is_5" title="Permanent link">¶</a></h3>
 <p>DNS lookups, updates, VPN connections and other traffic that the firewall
 sends itself are not accepted by firewall policies, so SD-WAN rules do not
 apply to them. They follow the routing table.</p>
-<h3 id="how-it-works_5">How it works<a class="headerlink" href="#how-it-works_5" title="Permanent link">&para;</a></h3>
+<h3 id="how-it-works_5">How it works<a class="headerlink" href="#how-it-works_5" title="Permanent link">¶</a></h3>
 <p>A <strong>default route to the zone</strong> lets this traffic follow the best alive
 member. Edit the default route in <strong>Network &gt; Static Routes</strong> and select the
 zone <em>SD-WAN</em> as its interface (see
@@ -4899,20 +4907,20 @@ zone <em>SD-WAN</em> as its interface (see
 firewall then installs the gateway of one member as its default gateway:
 the alive member with the lowest fallback priority, then the lowest cost,
 then the first in port order.</p>
-<h3 id="result_5">Result<a class="headerlink" href="#result_5" title="Permanent link">&para;</a></h3>
+<h3 id="result_5">Result<a class="headerlink" href="#result_5" title="Permanent link">¶</a></h3>
 <p>In the example, the default route uses ISP-A. When ISP-A dies, the default
 route moves to ISP-B at once (event <em>SD-WAN default route changed</em>), and the
 firewall's DNS queries and update checks continue through ISP-B. After ISP-A
 has been alive for 60 seconds, the default route returns to it.</p>
-<h3 id="why-it-works_6">Why it works<a class="headerlink" href="#why-it-works_6" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works_6">Why it works<a class="headerlink" href="#why-it-works_6" title="Permanent link">¶</a></h3>
 <p>The kernel routing table can hold one default route per IP version. The
 SD-WAN service replaces it with the gateway of the best alive member when
 the current one dies, and puts the configured order back after the
 hold-down. If every member is dead, the current default route is kept,
 because removing it would not restore connectivity. Probes are not affected
 by these changes, since they use their own routing tables per member.</p>
-<h2 id="proxy-based-policies-and-inspected-traffic">Proxy-based policies and inspected traffic<a class="headerlink" href="#proxy-based-policies-and-inspected-traffic" title="Permanent link">&para;</a></h2>
-<h3 id="how-it-works_6">How it works<a class="headerlink" href="#how-it-works_6" title="Permanent link">&para;</a></h3>
+<h2 id="proxy-based-policies-and-inspected-traffic">Proxy-based policies and inspected traffic<a class="headerlink" href="#proxy-based-policies-and-inspected-traffic" title="Permanent link">¶</a></h2>
+<h3 id="how-it-works_6">How it works<a class="headerlink" href="#how-it-works_6" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Flow-based inspection</strong> (intrusion prevention, application control and
   the flow-based security profiles) inspects the packets of a steered
@@ -4928,7 +4936,7 @@ by these changes, since they use their own routing tables per member.</p>
   visible on the proxy's connection; a rule with such a condition is skipped
   for proxied traffic.</li>
 </ul>
-<h3 id="why-it-works_7">Why it works<a class="headerlink" href="#why-it-works_7" title="Permanent link">&para;</a></h3>
+<h3 id="why-it-works_7">Why it works<a class="headerlink" href="#why-it-works_7" title="Permanent link">¶</a></h3>
 <p>The proxy's connections originate on the firewall. To recognise the
 connections that belong to a proxy-based policy to an SD-WAN zone, the
 proxy marks them with a type-of-service value per listener; outbound
@@ -4937,7 +4945,7 @@ destination and protocol, and route the connection to the selected member
 with source NAT to its address. Load balancing over several members is
 applied per connection, weighted by the member shares. Methods based on the
 source address have no effect here, since the proxy is the only source.</p>
-<h2 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">&para;</a></h2>
+<h2 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Network &gt; SD-WAN:</strong> member state, throughput and utilisation on the
   <strong>SD-WAN Zones</strong> tab; latency, jitter and packet loss on the
@@ -4948,7 +4956,7 @@ source address have no effect here, since the proxy is the only source.</p>
   disabled) and the worst latency, jitter and packet loss measured by its
   performance SLAs. It links to the Performance SLAs tab.</li>
 </ul>
-<p><img alt="SD-WAN dashboard widget with both members alive" src="../../assets/screenshots/sd-wan/dashboard-widget.png" /></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/sd-wan/dashboard-widget.png" data-title="SD-WAN dashboard widget with both members alive" data-desc-position="bottom"><img alt="SD-WAN dashboard widget with both members alive" src="../../assets/screenshots/sd-wan/dashboard-widget.png"></a></p>
 <ul>
 <li><strong>Dashboard &gt; Routing Monitor:</strong> the route of the zone and the member it
   currently uses.</li>
@@ -4961,7 +4969,7 @@ source address have no effect here, since the proxy is the only source.</p>
   would use, with the reasons for the members not used (see
   <a href="../diagnostics/#route-lookup">Network Diagnostics</a>).</li>
 </ul>
-<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">¶</a></h2>
 <ol>
 <li>Check that every member is <strong>alive</strong> on the <strong>SD-WAN Zones</strong> tab and in
    the dashboard widget, and that no member shows <strong>not measured</strong>.</li>
@@ -4977,7 +4985,7 @@ source address have no effect here, since the proxy is the only source.</p>
    returns and the restore count is reached, the member is <strong>alive</strong> again
    and new sessions use it as before.</li>
 </ol>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <ul>
 <li>SD-WAN steers sessions accepted by firewall policies whose outgoing
   interface is an SD-WAN zone. Traffic of the firewall itself follows the
@@ -4995,7 +5003,7 @@ source address have no effect here, since the proxy is the only source.</p>
 <li>A member interface can not be used on its own in firewall policies and
   Central SNAT rules; use the zone.</li>
 </ul>
-<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../routing/">Static Routes and Policy Routes</a></li>
 <li><a href="../interfaces-zones/">Interfaces &amp; Zones</a></li>
@@ -5025,9 +5033,9 @@ source address have no effect here, since the proxy is the only source.</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
   Back to top
 </button>
         
@@ -5037,20 +5045,20 @@ source address have no effect here, since the proxy is the only source.</p>
   
     
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
           <a href="../routing/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Static &amp; Policy Routes">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Previous
               </span>
               <div class="md-ellipsis">
-                Static & Policy Routes
+                Static &amp; Policy Routes
               </div>
             </div>
           </a>
@@ -5068,7 +5076,7 @@ source address have no effect here, since the proxy is the only source.</p>
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
             </div>
           </a>
         
@@ -5094,7 +5102,7 @@ source address have no effect here, since the proxy is the only source.</p>
     
     
     <a href="https://boundgate.org" target="_blank" rel="noopener" title="Website" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"></path></svg>
     </a>
   
     
@@ -5102,7 +5110,7 @@ source address have no effect here, since the proxy is the only source.</p>
     
     
     <a href="https://pkg.boundgate.org" target="_blank" rel="noopener" title="Package repository" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"></path></svg>
     </a>
   
     
@@ -5110,7 +5118,7 @@ source address have no effect here, since the proxy is the only source.</p>
     
     
     <a href="https://github.com/boundgate/core" target="_blank" rel="noopener" title="Source" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
     </a>
   
 </div>
@@ -5132,10 +5140,13 @@ source address have no effect here, since the proxy is the only source.</p>
     
     
   <script src="../../assets/javascripts/mermaid-11.17.2.min.js"></script>
+  <script src="../../assets/javascripts/diagram-zoom.js"></script>
   
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
 
-  </body>
-</html>
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
