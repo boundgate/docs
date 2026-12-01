@@ -12,7 +12,7 @@ traffic, events and security verdicts in a local log database.
 | Firewall User Monitor | Dashboard > Firewall User Monitor | [Firewall User Monitor](monitoring/firewall-user-monitor.md) |
 | Detected Devices | Dashboard > Detected Devices | [Detected Devices](monitoring/detected-devices.md) |
 | DHCP, Routing, Traffic Shaping and Load Balance monitors | Dashboard > ... Monitor | [Monitors](monitoring/monitors.md) |
-| WiFi Clients | Dashboard > WiFi Clients | WiFi Controller |
+| WiFi Clients | Dashboard > WiFi Clients | [WiFi Controller](guides/wifi-controller.md#verification-wifi-clients) |
 | IPsec, OpenVPN and WireGuard monitors, VPN map | Dashboard > ... Monitor, VPN Map | [VPN monitors and VPN Map](guides/vpn/monitors.md) |
 | Forward and local traffic | Log & Report > Forward Traffic, Local Traffic | [Logs and reports](monitoring/logs.md#traffic-logs) |
 | Events | Log & Report > Events | [Logs and reports](monitoring/logs.md#events) |
