@@ -12,9 +12,7 @@ while keeping the configuration format and packages of its upstream platform.
 
 ## Where to start
 
-- [Install](getting-started/install.md) and
-  [Switch from OPNsense](getting-started/switch-from-opnsense.md): how a
-  firewall becomes a Boundgate firewall.
+- [Install](getting-started/install.md): installer images and requirements.
 - [Firewall Policy](guides/firewall-policy.md): how traffic through the
   firewall is allowed, denied and logged.
 - [Central SNAT](guides/central-snat.md) and

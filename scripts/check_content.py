@@ -46,7 +46,6 @@ UPSTREAM_NAME_ALLOWED = {
     "docs/index.md",
     "docs/about.md",
     "docs/getting-started/install.md",
-    "docs/getting-started/switch-from-opnsense.md",
     "docs/release-notes/index.md",
     "scripts/check_content.py",
     ".github/workflows/docs.yml",

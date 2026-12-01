@@ -6,11 +6,11 @@
 
 ## How Boundgate is installed
 
-For the first releases, Boundgate is installed by switching an existing
-OPNsense firewall of the matching platform series (26.7, fully updated) to
-the Boundgate packages. See [Switch from OPNsense](switch-from-opnsense.md).
-
-Boundgate installer images are *planned* for a later release.
+Boundgate is installed from its own installer images (ISO for USB or
+optical media, a serial-console variant, a pre-installed disk image and
+virtual machine images). It is a separate product: existing OPNsense
+installations are not converted. A configuration can be rebuilt on a new
+Boundgate installation.
 
 ## Requirements
 

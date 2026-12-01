@@ -74,7 +74,6 @@ nav:
   - Home: index.md
   - Getting started:
       - Install: getting-started/install.md
-      - Switch from OPNsense: getting-started/switch-from-opnsense.md
   - Configuration guides:
       - Firewall Policy: guides/firewall-policy.md
       - Central SNAT: guides/central-snat.md
