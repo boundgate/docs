@@ -2,43 +2,321 @@
 
 **Menu:** Policy & Objects > Firewall Policy
 
-Firewall policies control traffic that passes *through* the firewall. Each
-policy describes traffic from an incoming interface to an outgoing interface
-and combines addresses, services, schedule, action, NAT, security profiles and
-logging in one entry. Traffic addressed to the firewall itself is handled by
-[Local-In Policy](local-in-policy.md).
+Firewall policies decide which traffic may pass *through* the firewall. A
+policy names the interface the traffic arrives on, the interface it leaves
+on, the addresses and services it covers and what happens to it. Inspection
+by security profiles and logging are part of the same entry, so one policy
+describes a traffic flow completely.
 
-## How policies are evaluated
+Traffic addressed to the firewall itself, such as management access or VPN
+negotiation, is not handled here; see [Local-In Policy](local-in-policy.md).
 
-- Policies are evaluated in order; the first matching policy decides.
-- Traffic that matches no policy is denied by the **Implicit Deny** entry at
-  the end of the list. Logging of implicitly denied traffic can be switched on
-  separately for IPv4 and IPv6.
-- One policy can match IPv4, IPv6 or both (default: both). Delegated (dynamic)
-  IPv6 prefixes are followed automatically.
+## Concepts
 
-## Main settings
+### Evaluation order
+
+Policies are checked from the top of the list to the bottom. The first policy
+that matches a new connection decides; later policies are not consulted. Each
+policy has an **ID** (shown in brackets after its name) that sets its
+position. Place specific policies above general ones: in the demo
+configuration used for the screenshots, *LAN to Internet* (all destinations)
+is the last policy, so the more specific policies for the DMZ and the branch
+office above it are found first.
+
+A connection that matches no policy is dropped by the **Implicit Deny** entry
+at the end of the list. Replies belonging to an accepted connection are
+passed automatically and need no policy of their own.
+
+### Interfaces in a policy
+
+The **Incoming interface** and **Outgoing interface** of a policy can each
+hold one or more of the following:
+
+| Entry | Matches |
+|---|---|
+| Interface | Traffic on that interface, for example *port4 (DMZ)* |
+| [Zone](interfaces-zones.md#zones) | Traffic on any member interface of the zone |
+| [SD-WAN zone](sd-wan.md) | Traffic on any SD-WAN member, for example *virtual-wan-link* |
+| IPsec tunnel | Traffic through a site-to-site tunnel interface, for example *Branch-Office* |
+| Dial-up tunnel | Traffic of the users connected to a remote-access tunnel, for example *Remote-Access* |
+| any | Every interface |
+
+For an interface or a tunnel, the outgoing interface is the one the routing
+table selects for the destination. When the outgoing interface is an SD-WAN
+zone, accepted traffic is sent through the SD-WAN members as the
+[SD-WAN](sd-wan.md) settings decide. Put policies whose traffic must take
+another path, such as a VPN tunnel, above a general policy to the SD-WAN
+zone.
+
+An interface that belongs to a zone is selected through the zone. Interfaces
+that are zone members are not offered on their own.
+
+### Objects
+
+Policies refer to objects instead of raw values, so a change to an object
+applies to every policy that uses it:
+
+| Object | Menu | Used for |
+|---|---|---|
+| Addresses and address groups | Policy & Objects > Addresses | Source and destination (hosts, networks, ranges, host names, countries) |
+| Services and service groups | Policy & Objects > Services | Protocols and ports |
+| Schedules | Firewall: Schedules | Times at which a policy applies |
+| Users and user groups | User & Authentication | Source, for identity-based policies |
+| Internet services | Policy & Objects > Internet Service Database | Destination, for well-known cloud and internet services |
+
+Objects can also be created from inside the policy editor; the picker offers
+a **Create** entry for the object type being selected.
+
+### NAT
+
+In the default Central SNAT mode a policy carries no NAT settings. Source NAT
+for accepted traffic comes from the rules in
+[Central SNAT](central-snat.md), and published servers are configured as
+destination NAT under **Policy & Objects > DNAT & Virtual IPs**. The policy
+for a published server uses the server's internal address as destination.
+
+### Security profiles and logging
+
+An ACCEPT policy can attach [security profiles](security-profiles/index.md)
+(AntiVirus, Web Filter, DNS Filter, Application Control, IPS, File Filter,
+Geo Blocking, SSL Inspection) and choose flow-based or proxy-based
+inspection. Logging is set per policy: an ACCEPT policy can log all sessions
+or security events only, a DENY policy logs the traffic it blocks.
+
+## The policy list
+
+![Firewall Policy list in Interface Pair View](../assets/screenshots/firewall-policy/policy-list.png)
+
+The list has two views, selected with the view button next to **Export**:
+
+- **Interface Pair View** groups the policies under a heading per
+  incoming and outgoing interface pair, for example
+  *Internal → port4 (DMZ)*. The number after the heading is the number of
+  policies in the group. Within a group, policies keep their global order.
+- **By Sequence** shows all policies as one list in evaluation order, with
+  **From** and **To** columns for the interfaces.
+
+![Firewall Policy list By Sequence](../assets/screenshots/firewall-policy/policy-list-sequence.png)
+
+| Column | Content |
+|---|---|
+| Policy | Name and ID; a disabled policy is shown greyed out |
+| From / To | Incoming and outgoing interfaces (By Sequence view) |
+| Source / Destination | Address objects, users and internet services; *all* when unrestricted |
+| Schedule | *always*, or the schedule that limits the policy |
+| Service | Services and service groups; *ALL* when unrestricted |
+| Action | ACCEPT or DENY |
+| Security Profiles | Attached profiles and the inspection mode |
+| Log | *All* (all sessions), *Security events*, *Violation* (blocked traffic) or not logged |
+| Bytes / Hits | Traffic and packets counted since the last filter reload or counter reset |
+
+Further columns can be shown or hidden with the column button at the right
+of the toolbar.
+
+### Working with policies
+
+Select a policy to show its action bar (**Edit**, **Clone**, **Disable**,
+**Delete**, **More**), or right-click it for the full menu:
+
+![Context menu of a policy](../assets/screenshots/firewall-policy/policy-context-menu.png)
+
+| Action | Effect |
+|---|---|
+| Filter by Policy | Shows only this policy |
+| Edit | Opens the policy editor |
+| Insert | Creates a new policy directly above or below this one |
+| Set Status | Enables or disables the policy |
+| Delete | Removes the policy |
+| Copy / Paste | Copies the policy and pastes the copy above or below another policy |
+| Clone | Opens the editor with a copy of the policy |
+| Move to... | Moves the policy before another policy or to the end |
+| Show matching logs | Opens **Log & Report > Forward Traffic** filtered to this policy |
+
+Policies can also be moved by dragging the handle in front of the name.
+Changes are applied to the running firewall when they are saved.
+
+The search field filters the list by any text; the filter button adds
+conditions on single columns. **Export** saves the list as CSV or JSON.
+
+## Create a firewall policy
+
+1. Go to **Policy & Objects > Firewall Policy** and click **Create new**.
+   To create the policy at a particular position, right-click an existing
+   policy and choose **Insert > Policy above** or **Policy below** instead.
+2. Enter a **Name** and choose the **Action**.
+3. Select the **Incoming interface** and **Outgoing interface**. Click the
+   field to open the interface picker, select one or more entries and close
+   the picker.
+4. Under **Source & Destination**, choose the **IP version** and select the
+   **Source**, **Destination** and **Service** objects.
+5. For an ACCEPT policy, choose the inspection mode and the security
+   profiles under **Security Profiles**.
+6. Under **Logging Options**, choose what to log.
+7. Click **Save**. The policy is applied immediately.
+
+![New policy: general settings and Source & Destination](../assets/screenshots/firewall-policy/policy-new.png)
+
+![Interface picker of the policy editor](../assets/screenshots/firewall-policy/policy-interface-picker.png)
+
+### General settings
 
 | Setting | Description |
 |---|---|
-| Incoming / Outgoing interface | An interface, a [zone](interfaces-zones.md), an [SD-WAN zone](sd-wan.md) or a VPN interface |
-| Source / Destination | Address objects and groups: subnet, range, FQDN, country, internet service, virtual IP; the source can also include users and groups. Each can be negated |
-| Service | Service objects and groups (TCP, UDP, ICMP, ICMPv6, IP protocol number) from **Policy & Objects > Services** |
-| Schedule | Optional schedule object limiting when the policy applies |
-| Action | ACCEPT or DENY |
-| NAT | Source NAT for the policy, when NAT is configured per policy (see [Central SNAT](central-snat.md)) |
-| Security profiles | Inspection mode (flow-based or proxy-based) and [security profiles](security-profiles/index.md), on ACCEPT policies |
-| Log | Security events only or all sessions (ACCEPT); violation traffic (DENY) |
+| Name | Short name of the policy (required). It appears in the list and in the logs. |
+| Schedule | *always*, or a schedule object; outside the schedule the policy does not match. |
+| Action | **ACCEPT** passes the connection and tracks it; **DENY** drops it silently. |
+| Incoming interface | Interfaces, zones or tunnels the traffic arrives on (required). |
+| Outgoing interface | Interfaces, zones or tunnels the traffic leaves on, as chosen by routing (required). |
 
-## Working with the list
+### Source & Destination
 
-- Two views: **By Sequence** and **Interface Pair View**.
-- Counters for bytes, hits and last hit per policy, with a link to the
-  matching log entries.
-- Policies can be cloned. A session in the [traffic log](../monitoring-logs.md)
-  can be used to pre-fill a new policy.
+| Setting | Description |
+|---|---|
+| IP version | **IPv4 + IPv6** (default), **IPv4** or **IPv6**. Objects that hold no address of the selected version are hidden in the pickers. |
+| Source | Address objects and groups, users and user groups (identity-based policies) or internet services. *all* matches every source. |
+| Destination | Address objects and groups, host names or internet services. A host name entered here is kept in a managed host object whose addresses follow DNS. |
+| Service | Services and service groups. Empty matches all traffic (*ALL*). An internet service as destination brings its own protocols and ports, so the service field is not used then. |
+| Negate (source or destination) | Shown when the field holds a single entry: the policy matches everything except that entry. |
 
-## Existing rules
+### Firewall/Network Options
 
-When a firewall is switched to Boundgate, its existing filter rules are
-converted into policies. The original rules are disabled, not deleted.
+| Setting | Description |
+|---|---|
+| Inspection mode | **Flow-based** inspects packets as they pass; **Proxy-based** terminates web connections on the firewall to inspect their content. Profile options that do not apply to the selected mode are hidden. |
+| NAT | In Central SNAT mode, a note links to the Central SNAT rules that translate this policy's traffic. |
+| NAT46 / NAT64 | Translation between IPv4 and IPv6 for this policy: **Off** (default), **NAT46** or **NAT64**. |
+
+### Security Profiles
+
+Each profile type is switched on with its toggle and a profile is selected.
+The help text under each type explains what it inspects in the selected
+inspection mode. **+ Create** opens the profile editor. See
+[Security Profiles](security-profiles/index.md).
+
+### Logging Options
+
+![Logging options of a policy](../assets/screenshots/firewall-policy/policy-logging.png)
+
+| Setting | Description |
+|---|---|
+| Log traffic | ACCEPT policies: **Off**, **Security events** (events of the attached security profiles) or **All sessions**. |
+| Log Violation Traffic | DENY policies: logs the connections the policy drops. |
+| Comments | Free text shown in the list and in the editor. |
+| Enable this policy | A disabled policy stays in the list but is not evaluated. |
+
+## Edit a policy and read its statistics
+
+Open a policy with **Edit**. The right-hand panel
+shows the counters of the policy and links to related pages:
+
+![Editing the policy Web server access](../assets/screenshots/firewall-policy/policy-edit.png)
+
+| Counter | Meaning |
+|---|---|
+| ID | Position of the policy in the evaluation order |
+| Hits (packets) | Packets matched by the policy |
+| Bytes | Traffic matched by the policy |
+| Active sessions | Connections currently open through the policy |
+| Evaluations | How often the policy was checked |
+
+Counters start at zero after a filter reload or a counter reset.
+**View matching logs** opens the Forward Traffic log filtered to the policy,
+and **API Preview** shows the request the form sends when it is saved.
+
+## Implicit Deny
+
+The **Implicit Deny** entry is always the last line of the list and cannot be
+moved or deleted. It drops every connection that no policy accepted. Open it
+to choose whether the dropped traffic is logged, separately for IPv4 and
+IPv6. Both are on by default.
+
+![The Implicit Deny entry](../assets/screenshots/firewall-policy/implicit-deny.png)
+
+## Examples
+
+The examples use the objects of the demo configuration: the zone
+*Internal* (LAN and voice VLAN), the zone *Untrusted* (guest VLAN), the DMZ
+port, the SD-WAN zone *virtual-wan-link* with the members *ISP-A* and
+*ISP-B*, and the IPsec tunnel *Branch-Office*.
+
+### Internet access for the office
+
+| Setting | Value |
+|---|---|
+| Name | LAN to Internet |
+| Incoming interface | Internal |
+| Outgoing interface | virtual-wan-link |
+| Source | Office LAN (192.0.2.0/25, 2001:db8:0:10::/64) |
+| Destination | all |
+| Service | ALL |
+| Action | ACCEPT |
+| Log traffic | All sessions |
+
+Source NAT to the address of the outgoing WAN interface comes from a Central
+SNAT rule with the outgoing interface *virtual-wan-link*.
+
+### Publishing a web server in the DMZ
+
+1. Under **Policy & Objects > DNAT & Virtual IPs**, create a virtual IP that
+   maps the public address 203.0.113.4 on the WAN interface to the web
+   server 192.0.2.130.
+2. Create an address object *Web Server* for 192.0.2.130 and
+   2001:db8:0:20::130.
+3. Create the policy:
+
+| Setting | Value |
+|---|---|
+| Name | Web server access |
+| Incoming interface | virtual-wan-link |
+| Outgoing interface | port4 (DMZ) |
+| Source | all |
+| Destination | Web Server |
+| Service | HTTP, HTTPS |
+| Action | ACCEPT |
+
+The destination is the server's internal address: destination NAT happens
+before the policy is checked.
+
+### Keeping guests away from internal networks
+
+Two policies for the *Untrusted* zone: *Guest internet* accepts the services
+of the group *Web Access* and DNS to *virtual-wan-link*, and *Block guests
+to internal* denies everything to *Internal* and the DMZ with **Log
+Violation Traffic** on. Without the DENY policy the Implicit Deny drops the
+same traffic; the explicit policy documents the intent and keeps its own
+counters and log entries.
+
+### Site-to-site traffic
+
+A route-based IPsec tunnel is an interface in the policy pickers. Traffic in
+each direction needs its own policy, for example *Head office to branch*
+(Internal → Branch-Office, Office LAN → Branch LAN) and *Branch to head
+office* (Branch-Office → Internal and port4 (DMZ)). See
+[IPsec](vpn/ipsec.md#5-allow-the-traffic).
+
+## Verification
+
+- **Counters:** the Bytes / Hits column and the statistics in the editor
+  show whether a policy is used.
+- **Logs:** **Show matching logs** in the context menu or **View matching
+  logs** in the editor opens **Log & Report > Forward Traffic** with the
+  sessions the policy handled.
+- **Policy match:** the **Policy match** button above the list opens a tool
+  that finds the policy a given connection would match. Enter the incoming
+  interface, protocol, source, destination and, if needed, ports; the
+  outgoing interface is taken from the routing table unless it is set. The
+  result names the matching policy and lists every policy above it with the
+  reason it did not match. **Show in list** jumps to the policy.
+
+![Policy match tool with a connection that only the Implicit Deny matches](../assets/screenshots/firewall-policy/policy-match.png)
+
+## Limitations
+
+- Policies apply to traffic through the firewall only. Traffic to the
+  firewall is controlled by [Local-In Policy](local-in-policy.md) and the
+  administrative access of each interface.
+- Negation of the source or destination applies to a single entry.
+- Host names in the destination are resolved periodically; a connection to
+  an address the name has only just started to use may be handled by a later
+  policy until the next resolution.
+- An interface that is a member of a zone can only be used through the zone.
