@@ -16,7 +16,7 @@ VPN in the administrator's profile.
 
 The monitors use the same list as the configuration pages:
 
-- **Summary cards** at the top count the tunnels or peers per state and per
+- **Summary cards** at the top of the IPsec and WireGuard monitors count the tunnels or peers per state and per
   age (uptime or handshake age). Clicking an entry of a card filters the list
   to it; clicking it again removes the filter.
 - **Search and filters**: the search field searches all columns, or one
@@ -70,6 +70,7 @@ See [IPsec](ipsec.md) for the configuration.
 
 ## OpenVPN Monitor
 
+![Dashboard > OpenVPN Monitor](../../assets/screenshots/vpn-monitors/openvpn-monitor.png)
 
 The monitor shows one row per connected user or peer of each server
 instance, one row per client instance, and one *Listening* row for a server
@@ -89,7 +90,7 @@ flat.
 | Bytes In / Out | Data received and sent |
 | Cipher | Data channel cipher (hidden by default) |
 
-**End Session** disconnects the selected users or peers after a
+**OpenVPN** in the toolbar opens **VPN > OpenVPN**. **End Session** disconnects the selected users or peers after a
 confirmation. The client is told to exit rather than reconnect, and the user's
 mapping in the Firewall User Monitor ends at once.
 

@@ -159,7 +159,7 @@ Advanced options (remote access):
 | Field | Description |
 |---|---|
 | Client traffic | Remote access, TUN: **Split tunnel** (only the networks below go through the tunnel) or **Full tunnel** (all client traffic; internet access then needs a policy from the instance's interface to the WAN with NAT). |
-| Networks | Routes pushed to the clients: networks (CIDR), addresses, or address objects of the kinds host and network. Host names are left out. Site to site: the local networks the peers reach. |
+| Networks | Routes pushed to the clients: networks (CIDR), addresses, or address objects of the kinds host and network (ranges in them are sent as the covering networks). Host names are left out. Site to site: the local networks the peers reach. |
 | Remote networks | Site to site: networks behind the peer, routed here through the tunnel. |
 | Peer certificate name | Site-to-site server: the common name of the peer's certificate through which the remote networks are reached. |
 | DNS server | Remote access: **This firewall** (its tunnel address), **Specify** or **None** (clients keep their own DNS). |
@@ -360,8 +360,9 @@ port (protocol and port must match the client configuration).
 - Single sign-on needs a TUN instance and a client with web authentication;
   users must be in a group named like the instance's user group at the
   identity provider.
-- Networks accept addresses, networks and host or network objects; host
-  names, ranges and object groups are not used.
+- Networks accept addresses, networks and address objects of the kinds host
+  and network (address ranges in them are sent as the networks that cover
+  them); host names and object groups are not used.
 - Users of TAP remote access instances are not mapped to their addresses, so
   user-based policies and the Firewall User Monitor do not include them.
 
