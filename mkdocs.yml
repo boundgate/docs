@@ -1,13 +1,12 @@
 site_name: Boundgate documentation
 site_url: https://docs.boundgate.org/
-site_description: User documentation for Boundgate, a firewall operating system based on OPNsense.
+site_description: User documentation for Boundgate, an open-source firewall operating system.
 repo_url: https://github.com/boundgate/docs
 repo_name: boundgate/docs
 edit_uri: edit/main/docs/
 copyright: >-
   Documentation text licensed under
   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-  OPNsense&reg; is a registered trademark of Deciso B.V.; Boundgate is not affiliated with or endorsed by Deciso B.V.
 
 strict: true
 
@@ -15,6 +14,8 @@ theme:
   name: material
   language: en
   font: false
+  logo: assets/images/logo.svg
+  favicon: assets/images/favicon.png
   icon:
     repo: fontawesome/brands/github
   features:
@@ -28,23 +29,28 @@ theme:
     - toc.follow
   palette:
     - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-auto
         name: Switch to light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: blue grey
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: blue grey
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to system preference
+
+extra_css:
+  - assets/stylesheets/boundgate.css
 
 extra:
   version:
