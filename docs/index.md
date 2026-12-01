@@ -5,11 +5,6 @@ firewall around ordered policies between interfaces, a central source NAT
 table, security profiles attached to policies and a log view per session,
 while keeping the configuration format and packages of its upstream platform.
 
-!!! info "Status"
-    No Boundgate release has been published yet. This documentation describes
-    the 2026.12 series (platform 26.7) and is written ahead of the first
-    release. Pages marked *coming soon* will be completed with that release.
-
 ## Where to start
 
 - [Install](getting-started/install.md): installer images and requirements.

@@ -41,7 +41,7 @@ VENDOR_PATTERNS = [
 # The upstream name may only appear in attribution and switching instructions.
 UPSTREAM_NAME = re.compile(r"opnsense", re.IGNORECASE)
 # product documentation only: no roadmap, test status, known-issue or comparison wording
-STATUS_WORDING = re.compile(r"\b(planned|roadmap|not yet (?:validated|tested|supported|available)|untested|tested|known issues?|workaround|work in progress|todo|fixme|beta|experimental|broken|reference firewall)\b", re.IGNORECASE)
+STATUS_WORDING = re.compile(r"\b(planned|roadmap|coming soon|not yet (?:validated|tested|supported|available)|untested|tested|known issues?|workaround|work in progress|todo|fixme|beta|experimental|broken|reference firewall)\b", re.IGNORECASE)
 UPSTREAM_NAME_ALLOWED = {
     "README.md",
     "mkdocs.yml",
