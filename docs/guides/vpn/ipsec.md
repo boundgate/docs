@@ -73,6 +73,14 @@ The steps use the demo configuration: the head office firewall
 (WAN address 203.0.113.2, networks 192.0.2.0/24) and a branch office gateway
 at 203.0.113.50 with the network 198.51.100.128/25.
 
+[![Site-to-site topology: head office and branch office connected by the route-based IPsec tunnel Branch-Office](../../assets/diagrams/ipsec/site-to-site.svg)](../../assets/diagrams/ipsec/site-to-site.svg)
+
+The tunnel runs between the WAN addresses 203.0.113.2 and 203.0.113.50
+across the internet. On the head office firewall it is the interface
+*Branch-Office*: a static route sends traffic for 198.51.100.128/25 into
+it, and policies allow the traffic between *Internal* and *Branch-Office*.
+The second WAN (198.51.100.2) is not used by this tunnel.
+
 ### 1. Network
 
 Go to **VPN > IPsec Tunnels**, click **Create New** and fill in the general

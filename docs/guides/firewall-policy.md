@@ -27,6 +27,45 @@ A connection that matches no policy is dropped by the **Implicit Deny** entry
 at the end of the list. Replies belonging to an accepted connection are
 passed automatically and need no policy of their own.
 
+### How a new connection is evaluated
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+---
+flowchart TD
+    A([New connection arrives on an interface]) --> D[Destination NAT: a virtual IP maps the destination to the internal server]
+    D --> B{Addressed to the firewall itself?}
+    B -- yes --> L[Local-In policy]
+    B -- no --> R[Routing selects the outgoing interface: policy routes, SD-WAN rules, routing table]
+    R --> P[Firewall policies, top to bottom: interfaces, source, destination, service, schedule]
+    P --> M{First matching policy}
+    M -- ACCEPT --> S[Security profiles inspect the session, flow-based or proxy-based]
+    M -- DENY --> X([Dropped, logged with Log Violation Traffic])
+    M -- no match --> I([Implicit Deny: dropped and logged])
+    S -- allowed --> N[Source NAT: NAT setting of the policy or Central SNAT rule]
+    S -- blocked --> Y([Blocked by the profile, security event logged])
+    N --> F([Forwarded; the session is tracked and its replies pass])
+    classDef decision stroke:#C03E14,stroke-width:2px
+    class B,M decision
+```
+
+Only the first packet of a connection takes this path. Once a policy accepts
+it, the connection is entered in the state table with its translations, and
+every later packet of it, in both directions, is matched against that entry
+instead of the policy list. This is why replies need no policy of their own,
+and why the Bytes / Hits counters of a policy keep growing while the
+connections it accepted are open.
+
+Destination NAT comes first, so the policy for a published server sees the
+server as the destination: in Central SNAT mode its internal address, in
+policy-based NAT mode the virtual IP that the policy names. Routing comes
+before the policy check because the outgoing interface is one of the match
+criteria. Source NAT is applied last, to traffic that is already accepted, so
+source addresses in policies are always the original, internal ones.
+
 ### Interfaces in a policy
 
 The **Incoming interface** and **Outgoing interface** of a policy can each

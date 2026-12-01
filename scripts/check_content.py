@@ -34,8 +34,11 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-TEXT_SUFFIXES = {".md", ".yml", ".yaml", ".txt", ".py", ".html", ".css", ".js", ".json", ".toml", ".cfg", ""}
+TEXT_SUFFIXES = {".md", ".yml", ".yaml", ".txt", ".py", ".html", ".css", ".js", ".json", ".toml", ".cfg", ".sh",
+                 ".drawio", ".svg", ".xml", ""}
 SKIP_FILES = {"LICENSE"}  # verbatim licence text
+# third-party files kept verbatim (vendored so the site makes no requests to other servers)
+SKIP_PREFIXES = ("docs/assets/javascripts/mermaid-",)
 
 # Vendor product names, assembled from parts so this file passes its own check.
 _V = "f" + "orti"
@@ -145,7 +148,7 @@ def token_hashes(token: str) -> list[str]:
 
 def check_file(path: pathlib.Path, denylist: set[str], phrases: dict[int, set[str]]) -> list[str]:
     rel = path.relative_to(ROOT).as_posix()
-    if rel in SKIP_FILES or path.suffix.lower() not in TEXT_SUFFIXES or rel in ("scripts/denylist.sha256", "scripts/copied-text.deny"):
+    if rel in SKIP_FILES or rel.startswith(SKIP_PREFIXES) or path.suffix.lower() not in TEXT_SUFFIXES or rel in ("scripts/denylist.sha256", "scripts/copied-text.deny"):
         return []
     try:
         text = path.read_text(encoding="utf-8")

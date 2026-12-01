@@ -839,6 +839,44 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
+ * Diagrams
+ *
+ * draw.io network diagrams are exported as SVG with a white background and
+ * keep it in the dark scheme. Mermaid flow charts follow the scheme: neutral
+ * boxes and thin lines; decisions and highlighted paths get the orange accent
+ * #C03E14 with classDef / linkStyle in the diagram (see README.md).
+ * ------------------------------------------------------------------------- */
+.md-typeset img[src*="diagrams/"] {
+  display: block;
+  margin: 1em 0;
+  background: #FFFFFF;
+  border: 1px solid var(--bgd-border);
+  border-radius: 3px;
+}
+
+[data-md-color-scheme="default"] {
+  --md-mermaid-font-family: var(--bg-font);
+  --md-mermaid-node-bg-color: #FFFFFF;
+  --md-mermaid-node-fg-color: var(--bg-text);
+  --md-mermaid-edge-color: var(--bg-text);
+  --md-mermaid-label-bg-color: #FFFFFF;
+  --md-mermaid-label-fg-color: var(--bg-text);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-mermaid-font-family: var(--bg-font);
+  --md-mermaid-node-bg-color: var(--bg-navy-700);
+  --md-mermaid-node-fg-color: var(--bg-navy-text);
+  --md-mermaid-edge-color: var(--bg-navy-text);
+  --md-mermaid-label-bg-color: var(--md-default-bg-color);
+  --md-mermaid-label-fg-color: #E6EBEE;
+}
+
+.md-typeset .mermaid {
+  margin: 1em 0;
+}
+
+/* ---------------------------------------------------------------------------
  * Footer
  * ------------------------------------------------------------------------- */
 .md-footer__link:hover,

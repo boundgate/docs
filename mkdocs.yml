@@ -12,6 +12,7 @@ strict: true
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   font: false
   logo: assets/images/logo.svg
@@ -52,6 +53,12 @@ theme:
 extra_css:
   - assets/stylesheets/boundgate.css
 
+# draw.io sources and the diagram template are not part of the site; the
+# exported SVGs are (see README.md, Diagrams)
+exclude_docs: |
+  *.drawio
+  /assets/diagrams/_template/
+
 extra:
   version:
     provider: mike
@@ -78,7 +85,11 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
