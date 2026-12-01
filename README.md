@@ -21,6 +21,14 @@ endorsed by Deciso B.V.
   and loaded only on pages with a diagram, so the site makes no requests to a
   CDN. `overrides/main.html` loads it; to update it, replace the file and the
   version in both places.
+- [mkdocs-glightbox](https://github.com/blueswen/mkdocs-glightbox): every
+  image and diagram opens in a lightbox when clicked (zoom, drag, pinch zoom
+  on touch screens, Esc or the close button to close; the alt text is the
+  caption). The plugin copies GLightbox into the site; nothing is loaded from
+  a CDN. Mermaid charts get an expand control in their top right corner that
+  opens them in the same lightbox (`docs/assets/javascripts/diagram-zoom.js`).
+  Do not wrap an image in a link to itself; the lightbox does this. An image
+  that must not open in the lightbox gets the class `off-glb`.
 
 Material for MkDocs is in maintenance mode: critical and security fixes
 continue until May 2027, no new features. All versions are pinned with hashes
@@ -94,6 +102,21 @@ applies:
 Add screenshots of the web interface and diagrams wherever they make a step
 or a concept easier to follow.
 
+### Page layout
+
+A feature with several scenarios becomes a section:
+
+- an **Overview** page: concepts, how it works, the variants compared and when
+  to use which, interactions with policies, routing, Local-In policy and
+  SD-WAN, and why it works;
+- one page per **scenario** (for example site-to-site, remote access);
+- a **Monitoring & troubleshooting** page.
+
+Variants that are only a setting within a scenario (for example IKEv1 and
+IKEv2) are not separate pages; where their steps differ, use content tabs.
+A page that moves gets a redirect from its old URL. The IPsec section is the
+reference example.
+
 ## Diagrams
 
 | Kind | Tool | Where |
@@ -128,7 +151,25 @@ Style:
 - White background, Helvetica / sans-serif, no shadows or gradients,
   straight or orthogonal layout.
 - A diagram that uses more than one link type has a legend (library entry
-  *Legend*; delete the rows that are not used).
+  *Legend*; delete the rows that are not used). A one-row legend under the
+  drawing saves height.
+
+Size: diagrams are shown at the full width of the content column, about
+880 px on a wide screen (wider than the running text), and open full size in
+the lightbox. Draw them for that:
+
+- Canvas width (the exported SVG) about 1100 px, at most 1300 px. A wider
+  topology is split into two diagrams or drawn top to bottom.
+- Font sizes as in the template: device names 14 px bold, identifier lines
+  13 px, ports, link labels and notes 12 px, group titles 15 px bold. Do not go
+  below 12 px; at 1100 px a 14 px label is still 11 px on the page.
+- Keep empty space small: devices close to the group edge, groups close
+  together, a gap between two devices just long enough for the link label.
+- Ports on the top edge of a device sit left or right of the icon.
+
+Any other wide element (a large screenshot, a table) can also use the full
+width of the content column: add `{ .wide }` after an image, or the class
+`wide` to an HTML block.
 
 Line colour and pattern show the connection type:
 

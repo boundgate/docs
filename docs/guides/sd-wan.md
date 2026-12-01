@@ -31,7 +31,7 @@ primary, fast link; ISP-B on port3 has a higher latency and some packet
 loss. Both are members of the factory zone *SD-WAN*, and the firewall policy
 *LAN to Internet* allows port1 to the zone.
 
-[![SD-WAN topology: the office LAN on port1, ISP-A on port2 and ISP-B on port3 as members of the zone SD-WAN, health check targets on the internet](../assets/diagrams/sd-wan/topology.svg)](../assets/diagrams/sd-wan/topology.svg)
+![SD-WAN topology: the office LAN on port1, ISP-A on port2 and ISP-B on port3 as members of the zone SD-WAN, health check targets on the internet](../assets/diagrams/sd-wan/topology.svg)
 
 | Object | Value |
 |---|---|

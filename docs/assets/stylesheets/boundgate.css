@@ -839,19 +839,90 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
- * Diagrams
+ * Diagrams and the lightbox
  *
  * draw.io network diagrams are exported as SVG with a white background and
  * keep it in the dark scheme. Mermaid flow charts follow the scheme: neutral
  * boxes and thin lines; decisions and highlighted paths get the orange accent
  * #C03E14 with classDef / linkStyle in the diagram (see README.md).
+ *
+ * Diagrams, and anything marked with the class "wide" ({ .wide } after an
+ * image), use the full width of the content column instead of the line
+ * length of the running text.
  * ------------------------------------------------------------------------- */
 .md-typeset img[src*="diagrams/"] {
   display: block;
+  width: 100%;
+  height: auto;
   margin: 1em 0;
   background: #FFFFFF;
   border: 1px solid var(--bgd-border);
   border-radius: 3px;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-content__inner > p:has(img[src*="diagrams/"], .wide),
+  .md-content__inner > .wide {
+    max-width: none;
+  }
+}
+
+/* images open in the lightbox: show it */
+.md-typeset a.glightbox {
+  display: block;
+  cursor: zoom-in;
+}
+
+.md-typeset a.glightbox:focus-visible {
+  outline: 2px solid var(--bg-accent);
+  outline-offset: 2px;
+}
+
+/* lightbox backdrop: the navy of the interface instead of black */
+.goverlay {
+  background: rgba(21, 28, 34, .94);
+}
+
+/* Mermaid chart with its expand control (diagram-zoom.js) */
+.bgd-diagram-zoomable {
+  position: relative;
+}
+
+.bgd-diagram-expand {
+  position: absolute;
+  top: .2rem;
+  right: .2rem;
+  display: flex;
+  padding: .3rem;
+  border: 1px solid var(--bgd-border);
+  border-radius: var(--bg-radius-control);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color--light);
+  cursor: zoom-in;
+}
+
+.bgd-diagram-expand:hover,
+.bgd-diagram-expand:focus-visible {
+  color: var(--bg-accent);
+  border-color: var(--bg-accent);
+}
+
+/* the chart in the lightbox: as large as the window allows */
+.glightbox-container .gslide-inline {
+  background: var(--md-default-bg-color);
+}
+
+.glightbox-container .gslide-inline .ginlined-content {
+  max-height: 90vh;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.bgd-mermaid-zoom svg {
+  display: block;
+  max-width: 100% !important;
+  height: auto;
+  margin: 0 auto;
 }
 
 [data-md-color-scheme="default"] {

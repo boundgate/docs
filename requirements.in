@@ -4,3 +4,5 @@
 mkdocs==1.6.1
 mkdocs-material==9.8.2
 mike==2.2.0
+# image and diagram lightbox; ships GLightbox with the site, no CDN
+mkdocs-glightbox==0.5.3

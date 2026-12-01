@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 
 {#- Mermaid is served from this site, not from a CDN, and only on pages that
-    contain a diagram. Loaded before the theme bundle, which then uses it. -#}
+    contain a diagram. Loaded before the theme bundle, which then uses it;
+    diagram-zoom.js reads the chart sources before the bundle renders them. -#}
 {% block scripts %}
   {%- if page and page.content and 'class="mermaid"' in page.content %}
   <script src="{{ 'assets/javascripts/mermaid-11.17.2.min.js' | url }}"></script>
+  <script src="{{ 'assets/javascripts/diagram-zoom.js' | url }}"></script>
   {%- endif %}
   {{ super() }}
 {% endblock %}
