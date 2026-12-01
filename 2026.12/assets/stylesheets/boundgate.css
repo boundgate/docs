@@ -86,7 +86,6 @@
   --md-footer-fg-color--lighter: var(--bg-navy-muted);
 
   /* theme roles */
-  --bgd-canvas: var(--bg-content);
   --bgd-panel: var(--bg-surface);
   --bgd-border: var(--bg-border);
   --bgd-control-border: var(--bg-border-strong);
@@ -140,7 +139,6 @@
   --md-footer-bg-color: var(--bg-navy-800);
   --md-footer-bg-color--dark: var(--bg-navy-900);
 
-  --bgd-canvas: var(--bg-content);
   --bgd-panel: var(--bg-surface);
   --bgd-border: var(--bg-border);
   --bgd-control-border: var(--bg-border-strong);
@@ -178,6 +176,10 @@ body {
   padding: .3rem .2rem .3rem .4rem;
 }
 
+.md-header__button.md-logo:hover {
+  opacity: 1;
+}
+
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
   height: 1.3rem;
@@ -196,8 +198,6 @@ body {
 
   .md-header__title .md-header__topic:first-child .md-ellipsis::after {
     content: "Documentation";
-    padding-left: .6rem;
-    border-left: 1px solid rgba(255, 255, 255, .28);
     font-size: .8rem;
     font-weight: 600;
     color: var(--bg-navy-text);
@@ -243,45 +243,143 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
- * Page canvas and content panel (desktop): grey canvas, white panel
+ * Application layout (desktop), like the web interface:
+ *   full-width top bar with the logo cell above the menu column,
+ *   menu fixed to the left window edge, content filling the rest,
+ *   table of contents at the right edge of the content area.
  * ------------------------------------------------------------------------- */
+:root {
+  --bgd-side-w: 13.6rem;     /* menu column (272px) */
+  --bgd-toc-w: 12rem;        /* table of contents column */
+  --bgd-pad-x: 2.4rem;       /* content padding */
+  --bgd-measure: 36rem;      /* line length of running text, about 80 characters */
+}
+
 @media screen {
   body,
-  .md-main {
-    background-color: var(--bgd-canvas);
+  .md-main,
+  .md-content {
+    background-color: var(--bgd-panel);
   }
 }
 
 @media screen and (min-width: 76.25em) {
-  .md-main__inner {
-    margin-top: 0;
+  /* no centred max-width grid: the layout uses the whole window */
+  .md-header__inner.md-grid,
+  .md-footer .md-grid,
+  .md-footer-meta .md-grid {
+    max-width: none;
+    margin: 0;
   }
 
-  .md-content {
-    margin: 1.2rem 0 1.6rem;
-    background-color: var(--bgd-panel);
-    border: 1px solid var(--bgd-border);
-    border-radius: 3px;
-    box-shadow: var(--bgd-panel-shadow);
+  /* logo cell: same width and colour as the menu column */
+  .md-header__inner {
+    padding: 0 .4rem 0 0;
   }
 
-  [dir="ltr"] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner {
-    margin-left: 1.4rem;
+  [dir] .md-header__button.md-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: var(--bgd-side-w);
+    height: 2.4rem;
+    margin: 0;
+    padding: 0 .8rem;
+    border-radius: 0;
+    background-color: var(--bg-navy-700);
   }
 
+  [dir] .md-header__title {
+    margin-left: 1.2rem;
+  }
+
+  /* menu column fixed to the left edge, full height, scrolls on its own */
+  .md-sidebar--primary {
+    position: fixed;
+    top: 2.4rem;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    align-self: stretch;
+    width: var(--bgd-side-w);
+    height: auto;
+    padding: 0;
+    background-color: var(--bg-navy-700);
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    height: 100% !important;
+    max-height: none;
+  }
+
+  .md-main__inner.md-grid {
+    max-width: none;
+    margin: 0 0 0 var(--bgd-side-w);
+  }
+
+  [dir] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner,
   .md-content__inner {
-    margin-right: 1.4rem;
-    padding-top: .8rem;
+    position: relative;
+    max-width: none;
+    margin: 0 var(--bgd-pad-x) 2.4rem;
+    padding-top: 1.6rem;
   }
 
+  /* running text keeps a readable line length; tables and screenshots may be wider */
+  .md-content__inner > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, hr, .admonition, details, .highlight, pre) {
+    max-width: var(--bgd-measure);
+  }
+
+  /* edit button at the end of the text column, next to the page title */
+  .md-content__inner > .md-content__button {
+    position: absolute;
+    top: 1.75rem;
+    left: calc(min(var(--bgd-measure), 100%) - 1.2rem);
+    float: none;
+    margin: 0;
+  }
+
+  .md-content__inner > .md-content__button + h1,
+  .md-content__inner > h1:first-of-type {
+    padding-right: 1.8rem;
+  }
+
+  /* the content column grows up to a limit; the table of contents follows it */
+  .md-content {
+    flex: 1 1 auto;
+    max-width: calc(var(--bgd-measure) + 8rem + 2 * var(--bgd-pad-x));
+  }
+
+  /* table of contents: right of the content column */
   .md-sidebar--secondary {
-    padding-top: 2rem;
+    width: var(--bgd-toc-w);
+    margin-right: .4rem;
+    padding-top: 1.6rem;
+  }
+
+  /* footer under the content area only */
+  .md-footer {
+    margin-left: var(--bgd-side-w);
+  }
+
+  /* back-to-top button centred over the content area */
+  .md-top {
+    margin-left: calc(var(--bgd-side-w) / 2);
+  }
+
+  .md-footer__inner,
+  .md-footer-meta__inner {
+    padding-left: calc(var(--bgd-pad-x) - .4rem);
+    padding-right: var(--bgd-pad-x);
   }
 }
 
-@media screen and (max-width: 76.234375em) {
-  .md-content {
-    background-color: var(--bgd-panel);
+/* wide windows: more air around the content, wider table of contents */
+@media screen and (min-width: 100em) {
+  :root {
+    --bgd-pad-x: 3.2rem;
+    --bgd-toc-w: 13.6rem;
   }
 }
 
@@ -289,16 +387,8 @@ body {
  * Navigation: dark column like the web interface's menu (desktop)
  * ------------------------------------------------------------------------- */
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary {
-    padding: 0;
-  }
-
-  /* the scroll area gets the colour; a clipped shadow extends it to the window edge */
   .md-sidebar--primary .md-sidebar__scrollwrap {
     margin: 0;
-    background-color: var(--bg-navy-700);
-    box-shadow: -100vw 0 0 100vw var(--bg-navy-700);
-    clip-path: inset(0 0 0 -100vw);
     scrollbar-color: var(--bg-navy-500) transparent;
   }
 
@@ -452,8 +542,8 @@ body {
 
 @media screen and (min-width: 60em) {
   .md-sidebar--secondary .md-nav__title {
-    background: var(--bgd-canvas);
-    box-shadow: 0 0 .4rem .4rem var(--bgd-canvas);
+    background: var(--bgd-panel);
+    box-shadow: 0 0 .4rem .4rem var(--bgd-panel);
   }
 }
 
