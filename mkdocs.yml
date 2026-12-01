@@ -139,6 +139,8 @@ nav:
       - Firewall User Monitor: monitoring/firewall-user-monitor.md
       - Detected Devices: monitoring/detected-devices.md
       - Logs & Reports: monitoring/logs.md
+  - Reference:
+      - Menu reference: reference/menu.md
   - Release notes: release-notes/index.md
   - About: about.md
   - Website: https://boundgate.org
