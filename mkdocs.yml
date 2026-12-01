@@ -91,11 +91,20 @@ nav:
   - Getting started:
       - Install: getting-started/install.md
   - Configuration guides:
-      - Firewall Policy: guides/firewall-policy.md
-      - NAT: guides/central-snat.md
-      - Local-In Policy: guides/local-in-policy.md
-      - Interfaces & Zones: guides/interfaces-zones.md
-      - SD-WAN: guides/sd-wan.md
+      - Network:
+          - Interfaces & Zones: guides/interfaces-zones.md
+          - DHCP: guides/dhcp.md
+          - DNS: guides/dns.md
+          - Routing: guides/routing.md
+          - SD-WAN: guides/sd-wan.md
+          - Traffic Shaping: guides/traffic-shaping.md
+          - Load Balancing: guides/load-balancing.md
+          - Diagnostics: guides/diagnostics.md
+      - Policy & Objects:
+          - Firewall Policy: guides/firewall-policy.md
+          - Objects: guides/objects.md
+          - NAT: guides/central-snat.md
+          - Local-In Policy: guides/local-in-policy.md
       - VPN:
           - IPsec: guides/vpn/ipsec.md
           - WireGuard: guides/vpn/wireguard.md

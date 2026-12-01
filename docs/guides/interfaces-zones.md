@@ -128,7 +128,7 @@ set separately for IPv4 and IPv6.
 A change that would cut off the web session it is made from is refused.
 Changes take effect when the interface is saved; sessions of services that
 were removed are closed. Further rules for traffic to the firewall are
-configured as [Local-In Policy](local-in-policy.md).
+configured as [Local-In Policy](local-in-policy.md#opening-and-restricting).
 
 ### DHCP Server
 
@@ -146,7 +146,8 @@ configured as [Local-In Policy](local-in-policy.md).
 | IPv6-only wait time (s) | How long such a client stays without IPv4 before it asks again, 300 to 86400 seconds (default 1800). |
 | Client Address Rules | Fixed addresses for known clients. **Add from Current Leases** creates a rule from a current lease. The implicit last rule assigns addresses from the range to unknown clients. |
 
-The leases are shown under **Dashboard > DHCP Monitor**.
+The leases are shown under **Dashboard > DHCP Monitor**. All DHCP settings,
+options and reservations are described in [DHCP](dhcp.md).
 
 ### DHCPv6 Server and Router Advertisements
 
@@ -173,7 +174,7 @@ list and the router advertisement priority, interval, lifetime and MTU.
 | Device detection | Detects the devices on the interface (MAC address, addresses, vendor) for the device lists, the address picker and the DHCP monitor. Not available on WAN interfaces. |
 | Security mode | **Captive Portal** turns the interface into a captive portal network; see [Captive Portal](captive-portal.md). |
 | Receive LLDP / Transmit LLDP | Follow the global LLDP setting, or enable or disable LLDP on this interface. |
-| Outbound / Inbound shaping profile | Traffic shaping profiles for the interface (existing interfaces only). |
+| Outbound / Inbound shaping profile | [Traffic shaping](traffic-shaping.md) profiles for the interface (existing interfaces only). |
 | Status | Enables or disables the interface. The interface that carries the current management session cannot be disabled. |
 | MTU | Advanced option; empty uses the device default (usually 1500). |
 
@@ -310,3 +311,10 @@ Policies are written for *Internal*, *Untrusted*, *port4 (DMZ)* and
 - Interface names are limited to 15 characters.
 - HTTP administrative access only redirects to HTTPS and requires HTTPS on
   the same interface.
+
+## Related guides
+
+- [DHCP](dhcp.md) and [DNS](dns.md): address assignment and name resolution on an interface
+- [Routing](routing.md) and [SD-WAN](sd-wan.md): routes and WAN links
+- [Firewall Policy](firewall-policy.md) and [Local-In Policy](local-in-policy.md): traffic through and to the firewall
+- [Diagnostics](diagnostics.md): checking connectivity from an interface

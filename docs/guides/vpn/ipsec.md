@@ -21,7 +21,7 @@ Three things make traffic flow through a site-to-site tunnel:
 
 1. the tunnel itself, with phase 2 selectors that cover the networks on both
    sides;
-2. a **static route** to the remote networks through the tunnel interface
+2. a [static route](../routing.md#create-a-static-route) to the remote networks through the tunnel interface
    (**Network > Static Routes**);
 3. **firewall policies** with the tunnel as incoming or outgoing interface,
    one for each direction that is allowed.

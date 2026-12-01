@@ -10,7 +10,7 @@ Policy-based NAT is the default: the switch is off on a new installation.
 
 ## NAT modes
 
-| Mode | Source NAT | Virtual IPs (destination NAT) |
+| Mode | Source NAT | [Virtual IPs](objects.md#virtual-ips) (destination NAT) |
 |---|---|---|
 | Policy-based NAT (default) | NAT settings on each [firewall policy](firewall-policy.md) | Apply only when a policy uses the virtual IP as destination |
 | Central SNAT | An ordered Central SNAT table, independent of firewall policies | Apply on their own |
@@ -76,7 +76,8 @@ upgrade.
 
 ## IP pools
 
-**Policy & Objects > IP Pools** defines address pools for source NAT:
+**Policy & Objects > IP Pools** defines address pools for source NAT (fields
+and steps: [Objects](objects.md#ip-pools)):
 Overload, One-to-One and Fixed Port Range for IPv4; Overload and One-to-One
 (prefix translation) for IPv6. Pools are used by firewall policies in
 policy-based NAT mode and by Central SNAT rules in Central SNAT mode.

@@ -44,7 +44,8 @@ hold one or more of the following:
 For an interface or a tunnel, the outgoing interface is the one the routing
 table selects for the destination. When the outgoing interface is an SD-WAN
 zone, accepted traffic is sent through the SD-WAN members as the
-[SD-WAN](sd-wan.md) settings decide. Put policies whose traffic must take
+[SD-WAN rules](sd-wan.md#the-sd-wan-rules-tab) decide;
+[policy routes](routing.md#policy-routes) are evaluated before them. Put policies whose traffic must take
 another path, such as a VPN tunnel, above a general policy to the SD-WAN
 zone.
 
@@ -58,11 +59,11 @@ applies to every policy that uses it:
 
 | Object | Menu | Used for |
 |---|---|---|
-| Addresses and address groups | Policy & Objects > Addresses | Source and destination (hosts, networks, ranges, host names, countries) |
-| Services and service groups | Policy & Objects > Services | Protocols and ports |
-| Schedules | Firewall: Schedules | Times at which a policy applies |
+| [Addresses and address groups](objects.md#addresses) | Policy & Objects > Addresses | Source and destination (hosts, networks, ranges, host names, countries) |
+| [Services and service groups](objects.md#services) | Policy & Objects > Services | Protocols and ports |
+| [Schedules](objects.md#schedules) | Firewall: Schedules | Times at which a policy applies |
 | Users and user groups | User & Authentication | Source, for identity-based policies |
-| Internet services | Policy & Objects > Internet Service Database | Destination, for well-known cloud and internet services |
+| [Internet services](objects.md#internet-service-database) | Policy & Objects > Internet Service Database | Destination, for well-known cloud and internet services |
 
 Objects can also be created from inside the policy editor; the picker offers
 a **Create** entry for the object type being selected.
@@ -71,8 +72,9 @@ a **Create** entry for the object type being selected.
 
 In the default policy-based NAT mode each ACCEPT policy carries its own
 source NAT settings: the **NAT** switch (on for a new policy) translates the
-source address to the address of the outgoing interface or to an IP pool. A
-published server is a virtual IP under **Policy & Objects > Virtual IPs**,
+source address to the address of the outgoing interface or to an
+[IP pool](objects.md#ip-pools). A published server is a
+[virtual IP](objects.md#virtual-ips) under **Policy & Objects > Virtual IPs**,
 used as the destination of the policy that allows the traffic to it.
 
 In the optional Central SNAT mode a policy carries no NAT settings apart
@@ -342,3 +344,11 @@ office* (Branch-Office → Internal and port4 (DMZ)). See
   an address the name has only just started to use may be handled by a later
   policy until the next resolution.
 - An interface that is a member of a zone can only be used through the zone.
+
+## Related guides
+
+- [Objects](objects.md): addresses, services, schedules, internet services, IP pools and virtual IPs
+- [NAT](central-snat.md): policy-based NAT and Central SNAT
+- [Local-In Policy](local-in-policy.md): traffic to the firewall itself
+- [Interfaces & Zones](interfaces-zones.md), [SD-WAN](sd-wan.md) and [Routing](routing.md): the interfaces a policy names and how the outgoing interface is chosen
+- [Traffic Shaping](traffic-shaping.md): bandwidth limits and priorities for the traffic a policy accepts
