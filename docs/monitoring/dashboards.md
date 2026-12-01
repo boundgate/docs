@@ -10,6 +10,8 @@ or log entries behind it.
 
 ## Status dashboard
 
+![Dashboard > Status](../assets/screenshots/monitoring/status-dashboard.png)
+
 
 ### Widgets
 
@@ -52,6 +54,8 @@ Widgets line up in rows: every widget of a row gets the height of the tallest
 one, and the last widget of a row is widened to the end of the row.
 
 ## Security dashboard
+
+![Dashboard > Security, last 24 hours](../assets/screenshots/monitoring/security-overview.png)
 
 
 The Security dashboard shows the events of the
