@@ -110,7 +110,19 @@ nav:
       - Captive Portal: guides/captive-portal.md
       - Security Profiles:
           - guides/security-profiles/index.md
+          - AntiVirus: guides/security-profiles/antivirus.md
+          - Web Filter: guides/security-profiles/web-filter.md
+          - DNS Filter: guides/security-profiles/dns-filter.md
+          - Application Control: guides/security-profiles/application-control.md
           - Geo Blocking: guides/security-profiles/geo-blocking.md
+          - Intrusion Prevention: guides/security-profiles/intrusion-prevention.md
+          - File Filter: guides/security-profiles/file-filter.md
+          - SSL/SSH Inspection: guides/security-profiles/ssl-inspection.md
+          - Diagnostics: guides/security-profiles/diagnostics.md
+          - Threat Feeds: guides/security-profiles/threat-feeds.md
+          - Internet Service Database: guides/security-profiles/internet-service-database.md
+          - Scan Protection: guides/security-profiles/scan-protection.md
+          - Security updates: guides/security-profiles/security-updates.md
       - System:
           - Administrators & Admin Profiles: guides/system/administrators.md
           - REST API: guides/system/api.md
