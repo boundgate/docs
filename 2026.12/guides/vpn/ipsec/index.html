@@ -13,7 +13,7 @@
         <link rel="prev" href="../../local-in-policy/">
       
       
-        <link rel="next" href="../wireguard/">
+        <link rel="next" href="site-to-site/">
       
       
         
@@ -24,7 +24,7 @@
     
     
       
-        <title>IPsec - Boundgate documentation</title>
+        <title>IPsec overview - Boundgate documentation</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ipsec" class="md-skip">
+        <a href="#ipsec-overview" class="md-skip">
           Skip to content
         </a>
       
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              IPsec
+              IPsec overview
             
           </span>
         </div>
@@ -1008,16 +1008,35 @@
   
   
   
-    <li class="md-nav__item md-nav__item--active">
+    
+    
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
+        
+          
+        
       
         
       
+        
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3_1" checked="">
+        
           
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
   
   
   <span class="md-ellipsis">
@@ -1031,17 +1050,43 @@
   
   
 
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_3_3_1" id="__nav_3_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IPsec
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="site-to-site/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    IPsec
+    Site-to-site tunnels
   
 
     
@@ -1050,263 +1095,69 @@
   
 
       </a>
-      
-        
+    </li>
+  
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+              
+            
+              
+                
   
   
   
+  
+    <li class="md-nav__item">
+      <a href="remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
     
   
+    Remote access
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#concepts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Concepts
-      
-    </span>
-  </a>
+
+    
+  </span>
   
-    <nav class="md-nav" aria-label="Concepts">
-      <ul class="md-nav__list">
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="monitoring/" class="md-nav__link">
         
-          <li class="md-nav__item">
-  <a href="#route-based-site-to-site-tunnels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Route-based site-to-site tunnels
-      
-    </span>
-  </a>
   
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dial-up-tunnels" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dial-up tunnels
-      
-    </span>
-  </a>
   
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#phases" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Phases
-      
-    </span>
-  </a>
+  <span class="md-ellipsis">
+    
   
-</li>
-        
-      </ul>
-    </nav>
+    Monitoring &amp; troubleshooting
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-tunnel-list" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The tunnel list
-      
-    </span>
-  </a>
+
+    
+  </span>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#create-a-site-to-site-tunnel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create a site-to-site tunnel
-      
-    </span>
-  </a>
   
-    <nav class="md-nav" aria-label="Create a site-to-site tunnel">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#1-network" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Network
-      
-    </span>
-  </a>
+
+      </a>
+    </li>
   
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-authentication-and-phase-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Authentication and phase 1
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-phase-2-selectors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Phase 2 selectors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-route-the-remote-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Route the remote networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#5-allow-the-traffic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Allow the traffic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#settings-for-the-remote-gateway" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Settings for the remote gateway
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#remote-access" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Remote access
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Remote access">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#prepare-the-users" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prepare the users
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create-a-dial-up-tunnel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create a dial-up tunnel
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#allow-the-users-traffic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Allow the users' traffic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#client-profiles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Client profiles
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#monitoring" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Monitoring
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -2908,22 +2759,33 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#concepts" class="md-nav__link">
+  <a href="#what-ipsec-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Concepts
+        What IPsec is
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Concepts">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#route-based-site-to-site-tunnels" class="md-nav__link">
+  <a href="#ike-in-two-phases" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Route-based site-to-site tunnels
+        IKE in two phases
       
     </span>
   </a>
@@ -2931,10 +2793,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dial-up-tunnels" class="md-nav__link">
+  <a href="#security-associations-and-lifetimes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dial-up tunnels
+        Security associations and lifetimes
       
     </span>
   </a>
@@ -2942,10 +2804,226 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#phases" class="md-nav__link">
+  <a href="#traffic-selectors" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Phases
+        Traffic selectors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-based-and-dial-up-tunnels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route-based and dial-up tunnels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nat-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NAT traversal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dead-peer-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dead peer detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ikev1-and-ikev2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IKEv1 and IKEv2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IKEv1 and IKEv2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-version-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which version to use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aggressive-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aggressive mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xauth-and-eap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XAuth and EAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithms-and-proposals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithms and proposals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Algorithms and proposals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diffie-hellman-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffie-Hellman groups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-proposals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing proposals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipv4-and-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv4 and IPv6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipsec-and-the-rest-of-the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPsec and the rest of the firewall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IPsec and the rest of the firewall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#firewall-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local-In
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sd-wan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SD-WAN
       
     </span>
   </a>
@@ -2969,22 +3047,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#create-a-site-to-site-tunnel" class="md-nav__link">
+  <a href="#why-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Create a site-to-site tunnel
+        Why it works
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Create a site-to-site tunnel">
+    <nav class="md-nav" aria-label="Why it works">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-network" class="md-nav__link">
+  <a href="#what-the-firewall-generates" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Network
+        What the firewall generates
       
     </span>
   </a>
@@ -2992,10 +3070,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-authentication-and-phase-1" class="md-nav__link">
+  <a href="#packet-path-of-a-site-to-site-tunnel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Authentication and phase 1
+        Packet path of a site-to-site tunnel
       
     </span>
   </a>
@@ -3003,43 +3081,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-phase-2-selectors" class="md-nav__link">
+  <a href="#packet-path-of-a-dial-up-tunnel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Phase 2 selectors
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-route-the-remote-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Route the remote networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#5-allow-the-traffic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Allow the traffic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#settings-for-the-remote-gateway" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Settings for the remote gateway
+        Packet path of a dial-up tunnel
       
     </span>
   </a>
@@ -3048,89 +3093,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#remote-access" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Remote access
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Remote access">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#prepare-the-users" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prepare the users
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#create-a-dial-up-tunnel" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create a dial-up tunnel
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#allow-the-users-traffic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Allow the users' traffic
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#client-profiles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Client profiles
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#monitoring" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Monitoring
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
-      
-    </span>
-  </a>
   
 </li>
       
@@ -3139,6 +3101,17 @@
     <span class="md-ellipsis">
       
         Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
       
     </span>
   </a>
@@ -3162,7 +3135,7 @@
 
 
   
-    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/vpn/ipsec.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/vpn/ipsec/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
     </a>
@@ -3170,50 +3143,467 @@
   
 
 
-<h1 id="ipsec">IPsec<a class="headerlink" href="#ipsec" title="Permanent link">¶</a></h1>
+<h1 id="ipsec-overview">IPsec overview<a class="headerlink" href="#ipsec-overview" title="Permanent link">¶</a></h1>
 <p><strong>Menus:</strong> VPN &gt; IPsec Tunnels; Dashboard &gt; IPsec Monitor</p>
-<p>IPsec connects networks over the internet (site-to-site) and lets users
-reach internal networks from their devices (remote access, also called
-dial-up). Tunnels are created in one editor with the sections Network,
-Authentication, Phase 1 Proposal and Phase 2 Selectors. Which traffic may use
-a tunnel is decided by <a href="../../firewall-policy/">firewall policies</a>, as for any
-other interface.</p>
-<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">¶</a></h2>
-<h3 id="route-based-site-to-site-tunnels">Route-based site-to-site tunnels<a class="headerlink" href="#route-based-site-to-site-tunnels" title="Permanent link">¶</a></h3>
-<p>Every site-to-site tunnel gets its own tunnel interface (<code>ipsec1000</code>,
-<code>ipsec1001</code>, ...), named after the tunnel in the GUI. In <strong>Network &gt;
-Interfaces</strong> it appears under the outgoing interface the tunnel uses.</p>
-<p>Three things make traffic flow through a site-to-site tunnel:</p>
+<p>IPsec protects IP traffic between two gateways, or between a gateway and a
+user's device, with encryption and integrity checks that both ends have
+agreed on. The firewall uses it for two scenarios:</p>
+<ul>
+<li><strong>Site to site</strong>: two networks, for example a head office and a branch
+  office, are joined through the internet. Each site keeps its own internet
+  access and its own policies; traffic between the sites passes the tunnel.</li>
+<li><strong>Remote access</strong> (dial-up): users connect from their notebooks and phones
+  with the VPN client built into the operating system, sign in with their
+  user name and password or a certificate, and reach the internal networks
+  that the policies allow.</li>
+</ul>
+<p>Both are configured in one editor under <strong>VPN &gt; IPsec Tunnels</strong>. The IKE
+version (IKEv1 or IKEv2) is a setting of each tunnel, not a separate kind of
+tunnel.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPsec overview (this page)</td>
+<td>How IPsec works, IKEv1 and IKEv2, algorithms, IP versions, and how tunnels fit into policies, routing, Local-In and SD-WAN</td>
+</tr>
+<tr>
+<td><a href="site-to-site/">Site-to-site tunnels</a></td>
+<td>Route-based tunnel between two gateways: configuration, routes, policies, verification, troubleshooting</td>
+</tr>
+<tr>
+<td><a href="remote-access/">Remote access</a></td>
+<td>Dial-up tunnels for users: address pool, DNS and split networks, EAP, XAuth, certificates, client setup</td>
+</tr>
+<tr>
+<td><a href="monitoring/">Monitoring &amp; troubleshooting</a></td>
+<td>IPsec Monitor, events, Debug Flow and a step-by-step troubleshooting chart</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-ipsec-is">What IPsec is<a class="headerlink" href="#what-ipsec-is" title="Permanent link">¶</a></h2>
+<p>IPsec is a set of protocols that work together:</p>
+<ul>
+<li><strong>IKE</strong> (Internet Key Exchange, UDP port 500, and 4500 behind NAT)
+  authenticates the two ends and negotiates the algorithms and keys. It runs
+  between the two gateways only and carries no user traffic.</li>
+<li><strong>ESP</strong> (Encapsulating Security Payload, IP protocol 50, or inside UDP 4500
+  behind NAT) carries the protected traffic. Each packet is encrypted,
+  protected against changes and numbered against replay.</li>
+</ul>
+<p>The firewall uses ESP in <strong>tunnel mode</strong>: the original packet, with its
+internal source and destination addresses, is encrypted completely and put
+into a new packet between the two gateways' public addresses. On the
+internet only the gateways' addresses are visible.</p>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
+<h3 id="ike-in-two-phases">IKE in two phases<a class="headerlink" href="#ike-in-two-phases" title="Permanent link">¶</a></h3>
+<p>A tunnel comes up in two steps, called phases:</p>
 <ol>
-<li>the tunnel itself, with phase 2 selectors that cover the networks on both
-   sides;</li>
-<li>a <a href="../../routing/#create-a-static-route">static route</a> to the remote networks through the tunnel interface
-   (<strong>Network &gt; Static Routes</strong>);</li>
-<li><strong>firewall policies</strong> with the tunnel as incoming or outgoing interface,
-   one for each direction that is allowed.</li>
+<li><strong>Phase 1</strong> sets up the <strong>IKE security association</strong> (IKE SA). The two
+   gateways agree on an encryption and an integrity algorithm, run a
+   Diffie-Hellman exchange to create shared keys without sending them, and
+   prove their identities to each other with a pre-shared key or a
+   certificate. Everything that follows is protected by the IKE SA.</li>
+<li><strong>Phase 2</strong> sets up the <strong>IPsec security associations</strong> (child SAs) for
+   the traffic, one for each direction. They carry their own keys and
+   algorithms and describe which traffic they protect: the <strong>traffic
+   selectors</strong>.</li>
 </ol>
-<h3 id="dial-up-tunnels">Dial-up tunnels<a class="headerlink" href="#dial-up-tunnels" title="Permanent link">¶</a></h3>
-<p>A tunnel with the remote gateway <strong>Dialup User</strong> accepts connections from
-clients with changing addresses. All users connected to it share one
-interface named after the tunnel, for example <em>Remote-Access</em>, which is used
-as the incoming interface of the policies for their traffic. The clients
-receive an address from the tunnel's address ranges, DNS servers and the
-networks they may reach.</p>
-<p>Who may connect is decided by the tunnel's <strong>User Group</strong> and by the
-policies: a user is admitted only when an enabled policy with the tunnel as
-incoming interface lists the user or one of the user's groups, or lists no
-users at all.</p>
-<h3 id="phases">Phases<a class="headerlink" href="#phases" title="Permanent link">¶</a></h3>
-<p>IKE negotiates the tunnel in two steps. <strong>Phase 1</strong> authenticates the two
-gateways (pre-shared key or certificate) and sets up an encrypted control
-channel. <strong>Phase 2</strong> negotiates the security associations that carry the
-traffic between the networks named by the <strong>phase 2 selectors</strong>. Both sides
-must agree on the algorithms (proposals) and Diffie-Hellman groups of each
-phase.</p>
+<p>The settings in the tunnel editor follow this order: the <strong>Phase 1
+Proposal</strong> section belongs to the IKE SA, the <strong>Phase 2 Selectors</strong> to the
+child SAs.</p>
+<p>With IKEv2, four messages bring up the IKE SA and the first child SA
+together:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant I as Initiator (this firewall)
+    participant R as Responder (remote gateway)
+    I-&gt;&gt;R: IKE_SA_INIT: phase 1 proposals, Diffie-Hellman value, nonce, NAT detection
+    R-&gt;&gt;I: IKE_SA_INIT: chosen proposal, Diffie-Hellman value, nonce, NAT detection
+    Note over I,R: Keys derived; all further messages are encrypted
+    I-&gt;&gt;R: IKE_AUTH: identity, authentication, phase 2 proposals, traffic selectors
+    R-&gt;&gt;I: IKE_AUTH: identity, authentication, chosen phase 2 proposal, traffic selectors
+    Note over I,R: IKE SA and first child SA up: ESP traffic flows
+    I--&gt;&gt;R: INFORMATIONAL: dead peer detection, deletes
+    I--&gt;&gt;R: CREATE_CHILD_SA: rekeying, further child SAs</code></pre>
+<p>IKEv1 needs more messages for the same result: six in main mode (three in
+aggressive mode) for phase 1, then three in quick mode for each phase 2.</p>
+<h3 id="security-associations-and-lifetimes">Security associations and lifetimes<a class="headerlink" href="#security-associations-and-lifetimes" title="Permanent link">¶</a></h3>
+<p>Every SA has a lifetime. Before it runs out, the gateways negotiate a
+replacement (rekeying), so the traffic continues without a break:</p>
+<ul>
+<li>The IKE SA lives for the phase 1 <strong>Key Lifetime</strong> (default 86,400
+  seconds). With <strong>Rekey</strong> on, it is renewed with new keys; with
+  <strong>Reauthenticate</strong> on, a new IKE SA is built with a full authentication
+  instead.</li>
+<li>The child SAs live for the phase 2 <strong>Key Lifetime</strong>, in seconds (default
+  43,200), in kilobytes, or both. The firewall starts the rekeying at 90 % of
+  the lifetime.</li>
+</ul>
+<p>With <strong>Enable perfect forward secrecy (PFS)</strong>, every phase 2 rekeying runs a
+new Diffie-Hellman exchange, so a key that becomes known later does not
+reveal the traffic protected by earlier or later keys.</p>
+<h3 id="traffic-selectors">Traffic selectors<a class="headerlink" href="#traffic-selectors" title="Permanent link">¶</a></h3>
+<p>The traffic selectors of a child SA name the local and remote networks (and,
+if set, the protocol and ports) whose traffic it carries. Both gateways must
+agree on them. A gateway that receives a packet through the SA that lies
+outside the agreed selectors drops it.</p>
+<p>On the firewall, each <strong>phase 2 selector</strong> of a tunnel has a <strong>Local
+Address</strong> and a <strong>Remote Address</strong>: a subnet, a range or a host, IPv4 or
+IPv6. <code>0.0.0.0/0</code> and <code>::/0</code> stand for everything.</p>
+<h3 id="route-based-and-dial-up-tunnels">Route-based and dial-up tunnels<a class="headerlink" href="#route-based-and-dial-up-tunnels" title="Permanent link">¶</a></h3>
+<p>The firewall builds two kinds of tunnels:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Site to site (route-based)</th>
+<th>Remote access (dial-up)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote Gateway</td>
+<td><strong>Static IP Address</strong> or <strong>Dynamic DNS</strong></td>
+<td><strong>Dialup User</strong></td>
+</tr>
+<tr>
+<td>Peers</td>
+<td>One remote gateway</td>
+<td>Any number of clients with changing addresses</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Its own tunnel interface (<code>ipsec1000</code>, <code>ipsec1001</code>, ...), named after the tunnel</td>
+<td>One interface named after the tunnel, shared by all connected users</td>
+</tr>
+<tr>
+<td>Which traffic enters the tunnel</td>
+<td>The routing table: static routes to the tunnel interface</td>
+<td>Each client's tunnel address; the client decides what it sends</td>
+</tr>
+<tr>
+<td>Traffic selectors</td>
+<td>The phase 2 selectors</td>
+<td>Local side everything, remote side the client's tunnel address</td>
+</tr>
+<tr>
+<td>Who starts the tunnel</td>
+<td>Either side</td>
+<td>The client</td>
+</tr>
+</tbody>
+</table>
+<p>In both cases the tunnel name is what the <a href="../../firewall-policy/">firewall
+policies</a> show as the incoming or outgoing
+interface.</p>
+<h3 id="nat-traversal">NAT traversal<a class="headerlink" href="#nat-traversal" title="Permanent link">¶</a></h3>
+<p>ESP has no ports, so a NAT device between the gateways cannot map it. During
+the first IKE exchange both ends send hashes of their addresses and ports.
+When they do not match what arrives, a NAT device is in the path, and both
+ends move IKE to UDP port 4500 and wrap ESP into UDP 4500 as well. While NAT
+is present, keepalive packets keep the NAT mapping open.</p>
+<p><strong>NAT Traversal</strong> in the tunnel editor:</p>
+<ul>
+<li><strong>Enable</strong> (default): UDP encapsulation is used when NAT is detected.</li>
+<li><strong>Forced</strong>: ESP is always sent in UDP 4500, also without NAT. Use it when
+  a device in the path blocks or mishandles plain ESP.</li>
+</ul>
+<h3 id="dead-peer-detection">Dead peer detection<a class="headerlink" href="#dead-peer-detection" title="Permanent link">¶</a></h3>
+<p>A gateway that disappears (power loss, link failure) does not delete its
+SAs. <strong>Dead Peer Detection</strong> finds this out: when nothing has been received
+from the peer for <strong>DPD Retry Interval</strong> seconds, the firewall sends a
+liveness check. When <strong>DPD Retry Count</strong> checks in a row are not answered,
+the peer counts as dead and its SAs are deleted. A site-to-site tunnel is
+then negotiated again immediately; a dial-up client's SAs are removed.</p>
+<p><strong>On Idle</strong> and <strong>On Demand</strong> both send the check only when the peer has
+been silent for the retry interval; <strong>Disable</strong> turns the check off.</p>
+<h2 id="ikev1-and-ikev2">IKEv1 and IKEv2<a class="headerlink" href="#ikev1-and-ikev2" title="Permanent link">¶</a></h2>
+<p>IKEv2 (RFC 7296) is the current version of the protocol and the default for
+new tunnels. IKEv1 is still found on older gateways and some clients. The
+version is selected per tunnel with <strong>IKE</strong>; the remote side must use the
+same version.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>IKEv2</th>
+<th>IKEv1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Messages to bring up a tunnel</td>
+<td>4 (IKE_SA_INIT, IKE_AUTH)</td>
+<td>9 in main mode, 6 in aggressive mode</td>
+</tr>
+<tr>
+<td>Phase 1 modes</td>
+<td>None</td>
+<td><strong>Main (ID protection)</strong> or <strong>Aggressive</strong></td>
+</tr>
+<tr>
+<td>Phase 1 with AES-GCM or CHACHA20POLY1305</td>
+<td>Yes</td>
+<td>No (not defined for IKEv1)</td>
+</tr>
+<tr>
+<td>Phase 2 with CHACHA20POLY1305</td>
+<td>Yes</td>
+<td>No (not defined for IKEv1)</td>
+</tr>
+<tr>
+<td>Phase 2 selectors per site-to-site tunnel</td>
+<td>Several, IPv4 and IPv6 mixed</td>
+<td>One</td>
+</tr>
+<tr>
+<td>User sign-in on dial-up tunnels</td>
+<td>EAP (EAP-MSCHAPv2 for local users, relayed to RADIUS)</td>
+<td>XAuth (local, LDAP and RADIUS users)</td>
+</tr>
+<tr>
+<td>Address changes of a client (MOBIKE)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Renewing the IKE SA</td>
+<td>Rekeying without a new authentication</td>
+<td>Always a new authentication</td>
+</tr>
+<tr>
+<td>Dead peer detection timing</td>
+<td>Per firewall (see <a href="#limitations">Limitations</a>)</td>
+<td>Per tunnel</td>
+</tr>
+<tr>
+<td>Client profiles offered</td>
+<td>Windows, Apple devices</td>
+<td>Apple devices</td>
+</tr>
+</tbody>
+</table>
+<h3 id="which-version-to-use">Which version to use<a class="headerlink" href="#which-version-to-use" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>New site-to-site tunnels:</strong> IKEv2. It needs fewer messages, carries
+  IPv4 and IPv6 selectors in one tunnel, offers the authenticated encryption
+  algorithms in phase 1 and rekeys without interrupting the traffic.</li>
+<li><strong>Remote gateways that support only IKEv1:</strong> IKEv1 in main mode, with one
+  phase 2 selector. If the remote side has several networks, use
+  <code>0.0.0.0/0</code> on both sides when it accepts it, or a summary network.</li>
+<li><strong>Remote access with the clients built into Windows, Apple devices and
+  Android:</strong> IKEv2 with EAP.</li>
+<li><strong>Clients that offer only the IKEv1 VPN type with a group key and a user
+  password</strong> (for example the IKEv1 type of Apple devices): IKEv1 with
+  XAuth.</li>
+<li><strong>Users of an LDAP directory:</strong> IKEv1 with XAuth, or IKEv2 with EAP
+  through a RADIUS server in front of the directory. EAP-MSCHAPv2 needs a
+  password hash that an LDAP directory does not give out.</li>
+</ul>
+<h3 id="aggressive-mode">Aggressive mode<a class="headerlink" href="#aggressive-mode" title="Permanent link">¶</a></h3>
+<p>IKEv1 aggressive mode needs only three messages for phase 1 and lets the
+responder pick the tunnel by the identity in the first message, which main
+mode with a pre-shared key cannot do for peers with changing addresses. The
+price is that the identities are sent unencrypted, and the responder's answer
+contains a hash of the pre-shared key that an eavesdropper can attack offline.
+Use aggressive mode only when the remote side requires it, and then with a
+long, random pre-shared key. IKEv2 and IKEv1 main mode do not have this
+weakness.</p>
+<h3 id="xauth-and-eap">XAuth and EAP<a class="headerlink" href="#xauth-and-eap" title="Permanent link">¶</a></h3>
+<p>Both add a user sign-in to the authentication of the gateways:</p>
+<ul>
+<li><strong>XAuth</strong> (IKEv1) runs after phase 1. The firewall asks the client for
+  user name and password and checks them itself, against local users and
+  the LDAP and RADIUS servers of the tunnel's user group.</li>
+<li><strong>EAP</strong> (IKEv2) is part of IKE_AUTH. The firewall authenticates itself to
+  the client with its certificate or pre-shared key; the client then signs in
+  with EAP-MSCHAPv2. For local users the firewall checks the password; when
+  the user group has RADIUS servers, the EAP exchange is relayed to the
+  RADIUS server.</li>
+</ul>
+<p>See <a href="remote-access/#how-users-sign-in">Remote access</a> for the details.</p>
+<h2 id="algorithms-and-proposals">Algorithms and proposals<a class="headerlink" href="#algorithms-and-proposals" title="Permanent link">¶</a></h2>
+<p>A <strong>proposal</strong> is a combination of algorithms that a gateway is willing to
+use. Each side offers a list; the responder picks the first combination that
+it also has. In the editor every proposal is one row (<strong>Add proposal</strong>), and
+the <strong>Diffie-Hellman Groups</strong> are offered with every row. Each phase takes up
+to 10 proposals.</p>
+<h3 id="phase-1">Phase 1<a class="headerlink" href="#phase-1" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Offered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encryption</td>
+<td>DES, 3DES, AES128, AES192, AES256, AES128GCM, AES256GCM, CHACHA20POLY1305</td>
+</tr>
+<tr>
+<td>Authentication (integrity)</td>
+<td>MD5, SHA1, SHA256, SHA384, SHA512</td>
+</tr>
+<tr>
+<td>Pseudo-random function, with AES-GCM and CHACHA20POLY1305</td>
+<td>PRFSHA1, PRFSHA256, PRFSHA384, PRFSHA512</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>AES128-SHA256, AES256-SHA256, AES128GCM-PRFSHA256, AES256GCM-PRFSHA384, CHACHA20POLY1305-PRFSHA256</td>
+</tr>
+<tr>
+<td>Recommended button</td>
+<td>AES256-SHA256 with Diffie-Hellman group 20</td>
+</tr>
+</tbody>
+</table>
+<p>AES-GCM and CHACHA20POLY1305 are authenticated encryption: they protect
+integrity themselves, so the row names a pseudo-random function (used to
+derive keys) instead of an integrity algorithm. They are available with IKEv2
+only.</p>
+<h3 id="phase-2">Phase 2<a class="headerlink" href="#phase-2" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Offered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encryption</td>
+<td>AES128, AES192, AES256, AES128GCM, AES256GCM, CHACHA20POLY1305 (IKEv2 only)</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>NULL, SHA1, SHA256, SHA384, SHA512; none with AES-GCM and CHACHA20POLY1305</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>AES128-SHA1, AES256-SHA1, AES128-SHA256, AES256-SHA256, AES128GCM, AES256GCM, CHACHA20POLY1305</td>
+</tr>
+</tbody>
+</table>
+<p>NULL authentication leaves the traffic without integrity protection; offer
+it only to match a peer that requires it.</p>
+<h3 id="diffie-hellman-groups">Diffie-Hellman groups<a class="headerlink" href="#diffie-hellman-groups" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Groups</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (768 bit), 2 (1024), 5 (1536)</td>
+<td>Classic modular groups, for old peers only</td>
+</tr>
+<tr>
+<td>14 (2048), 15 (3072), 16 (4096), 17 (6144), 18 (8192)</td>
+<td>Classic modular groups</td>
+</tr>
+<tr>
+<td>19 (P-256), 20 (P-384), 21 (P-521)</td>
+<td>Elliptic curves (NIST)</td>
+</tr>
+<tr>
+<td>27, 28, 29, 30</td>
+<td>Elliptic curves (Brainpool 224, 256, 384, 512 bit)</td>
+</tr>
+<tr>
+<td>31 (Curve25519), 32 (Curve448)</td>
+<td>Elliptic curves (Montgomery)</td>
+</tr>
+</tbody>
+</table>
+<p>Phase 1 defaults to groups 20 and 21; phase 2 with PFS to group 20.</p>
+<h3 id="choosing-proposals">Choosing proposals<a class="headerlink" href="#choosing-proposals" title="Permanent link">¶</a></h3>
+<p>Offer few, strong proposals that the remote side also has. One common row
+on each side is enough, for example AES256-SHA256 with group 20, or
+AES256GCM-PRFSHA384 with group 20 for IKEv2. More rows only lengthen the
+proposal and hide which combination is really used; the
+<a href="monitoring/#ipsec-monitor">IPsec Monitor</a> shows the negotiated proposal.
+DES, 3DES, MD5, SHA1 in phase 1 and the groups 1, 2 and 5 are there for
+old peers and should be replaced as soon as the peer allows it.</p>
+<h2 id="ipv4-and-ipv6">IPv4 and IPv6<a class="headerlink" href="#ipv4-and-ipv6" title="Permanent link">¶</a></h2>
+<p>Two settings decide the IP version:</p>
+<ul>
+<li><strong>IP Version</strong> in the Network section is the version of the <strong>outer</strong>
+  addresses: the gateways' public addresses that IKE and ESP use.</li>
+<li>The <strong>phase 2 selectors</strong> (site to site) and the <strong>client address ranges</strong>
+  (remote access) decide the version of the traffic <strong>inside</strong> the tunnel.</li>
+</ul>
+<p>Both are independent. A tunnel between two IPv4 addresses can carry IPv6
+networks and the other way round. With IKEv2, one site-to-site tunnel can
+carry both: add one selector for each version. A dial-up tunnel gives each
+client an IPv4 address, an IPv6 address or both, from its client address
+ranges.</p>
+<p>When an IP version is turned off for the whole firewall (<strong>System &gt;
+Settings</strong>, IP versions), selectors and client address ranges of that
+version are not negotiated.</p>
+<h2 id="ipsec-and-the-rest-of-the-firewall">IPsec and the rest of the firewall<a class="headerlink" href="#ipsec-and-the-rest-of-the-firewall" title="Permanent link">¶</a></h2>
+<h3 id="firewall-policies">Firewall policies<a class="headerlink" href="#firewall-policies" title="Permanent link">¶</a></h3>
+<p>A tunnel is an interface in the policy editor. Nothing passes a tunnel
+without a <a href="../../firewall-policy/">firewall policy</a>: traffic from the LAN
+into the tunnel needs a policy with the tunnel as <strong>outgoing interface</strong>,
+traffic from the remote side a policy with the tunnel as <strong>incoming
+interface</strong>. Each direction that is allowed needs its own policy, so the two
+sites can be given different rights.</p>
+<p>For a dial-up tunnel, the policies also decide <strong>who may connect</strong>: a user is
+admitted only when an enabled accept policy with the tunnel as incoming
+interface lists the user or one of the user's groups, or lists no users at
+all. See <a href="remote-access/#5-allow-the-users-traffic">Remote access</a>.</p>
+<p>Security profiles, logging, traffic shaping and schedules work on tunnel
+policies as on any other policy. Leave NAT off in policies between the LAN
+and a site-to-site tunnel, so that both sites see each other's real
+addresses.</p>
+<h3 id="routing">Routing<a class="headerlink" href="#routing" title="Permanent link">¶</a></h3>
+<p>A route-based tunnel carries only what is routed to its tunnel interface.
+Add a <a href="../../routing/#create-a-static-route">static route</a> for each remote
+network, with the tunnel as interface; no gateway address is needed.
+<a href="../../routing/#policy-routes">Policy routes</a> are evaluated before the
+routing table: a policy route that sends LAN traffic to a WAN link also
+catches traffic for the remote site, unless a <strong>Stop Policy Routing</strong> route
+for the remote networks is placed above it.</p>
+<p>A dial-up tunnel adds a host route to each connected client's tunnel address
+(<strong>Add Route</strong>, on by default), so replies and connections to the client are
+routed into the tunnel.</p>
+<h3 id="local-in">Local-In<a class="headerlink" href="#local-in" title="Permanent link">¶</a></h3>
+<p>IKE (UDP 500 and 4500) and ESP to the firewall are opened automatically for
+every enabled tunnel, on the tunnel's outgoing interface: from the remote
+gateway's address for a tunnel with a static remote gateway, from any
+address for dynamic DNS and dial-up tunnels. When a dial-up tunnel gives the
+firewall as DNS server, DNS from its client address ranges is opened as
+well. The entries are listed read-only under <em>Implicit - Other</em> in the
+<a href="../../local-in-policy/#implicit-services">Local-In Policy</a> list. No
+Local-In policy needs to be created for IPsec.</p>
+<p>A custom Local-In DENY policy above the implicit entries, or a
+<a href="../../local-in-policy/#geo-blocking">Geo Blocking</a> profile on the WAN
+interface, also blocks IKE and ESP from the affected addresses.</p>
+<h3 id="sd-wan">SD-WAN<a class="headerlink" href="#sd-wan" title="Permanent link">¶</a></h3>
+<p>A tunnel uses one <strong>outgoing interface</strong>, which can be a member of an
+<a href="../../sd-wan/">SD-WAN</a> zone such as port2 (WAN). The tunnel is bound to
+that interface's address; it does not move to another member when the link
+fails.</p>
+<p>Firewall policies are matched from the top. Place the tunnel policies above
+a general policy from the LAN to the SD-WAN zone: traffic to the remote site
+is then accepted by the tunnel policy and follows the static route into the
+tunnel, instead of being steered to an internet link by the SD-WAN rules.
+The SD-WAN steering leaves only private address ranges and the networks of
+interfaces that are not members to the routing table; remote networks with
+public addresses behind a tunnel are not among them.</p>
 <h2 id="the-tunnel-list">The tunnel list<a class="headerlink" href="#the-tunnel-list" title="Permanent link">¶</a></h2>
+<p><strong>VPN &gt; IPsec Tunnels</strong> lists all tunnels, grouped by type: custom
+(site-to-site) tunnels and dial-up tunnels.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/tunnels-list.png" data-title="VPN &gt; IPsec Tunnels" data-desc-position="bottom"><img alt="VPN &gt; IPsec Tunnels" src="../../../assets/screenshots/ipsec/tunnels-list.png"></a></p>
-<p>The list groups the tunnels by type (custom site-to-site tunnels and dial-up
-tunnels).</p>
 <table>
 <thead>
 <tr>
@@ -3243,471 +3633,81 @@ tunnels).</p>
 <p>Select a tunnel to edit, clone or delete it, or to bring it up or down. A
 tunnel that policies or routes refer to cannot be deleted until those
 references are removed.</p>
-<h2 id="create-a-site-to-site-tunnel">Create a site-to-site tunnel<a class="headerlink" href="#create-a-site-to-site-tunnel" title="Permanent link">¶</a></h2>
-<p>The steps use the demo configuration: the head office firewall
-(WAN address 203.0.113.2, networks 192.0.2.0/24) and a branch office gateway
-at 203.0.113.50 with the network 198.51.100.128/25.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/diagrams/ipsec/site-to-site.svg" data-title="Site-to-site topology: head office and branch office connected by the route-based IPsec tunnel Branch-Office" data-desc-position="bottom"><img alt="Site-to-site topology: head office and branch office connected by the route-based IPsec tunnel Branch-Office" src="../../../assets/diagrams/ipsec/site-to-site.svg"></a></p>
-<p>The tunnel runs between the WAN addresses 203.0.113.2 and 203.0.113.50
-across the internet. On the head office firewall it is the interface
-<em>Branch-Office</em>: a static route sends traffic for 198.51.100.128/25 into
-it, and policies allow the traffic between <em>Internal</em> and <em>Branch-Office</em>.
-The second WAN (198.51.100.2) is not used by this tunnel.</p>
-<h3 id="1-network">1. Network<a class="headerlink" href="#1-network" title="Permanent link">¶</a></h3>
-<p>Go to <strong>VPN &gt; IPsec Tunnels</strong>, click <strong>Create New</strong> and fill in the general
-settings and the <strong>Network</strong> section.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/s2s-network.png" data-title="Site-to-site tunnel Branch-Office: general and network settings" data-desc-position="bottom"><img alt="Site-to-site tunnel Branch-Office: general and network settings" src="../../../assets/screenshots/ipsec/s2s-network.png"></a></p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Name</td>
-<td>Up to 15 characters; also the name of the tunnel interface. Example: <em>Branch-Office</em>.</td>
-</tr>
-<tr>
-<td>Comments</td>
-<td>Free text.</td>
-</tr>
-<tr>
-<td>Status</td>
-<td>Enabled or disabled.</td>
-</tr>
-<tr>
-<td>IP Version</td>
-<td>IP version of the tunnel endpoints (the outside addresses). The traffic inside the tunnel can be IPv4, IPv6 or both, as set by the phase 2 selectors.</td>
-</tr>
-<tr>
-<td>Remote Gateway</td>
-<td><strong>Static IP Address</strong>, <strong>Dialup User</strong> (remote access) or <strong>Dynamic DNS</strong> (the peer is found by its host name).</td>
-</tr>
-<tr>
-<td>IP Address</td>
-<td>Address of the remote gateway, for example 203.0.113.50 (static remote gateway).</td>
-</tr>
-<tr>
-<td>Interface</td>
-<td>Outgoing interface: IKE and ESP to the remote gateway leave and arrive here.</td>
-</tr>
-<tr>
-<td>Local Gateway</td>
-<td><strong>Interface Address</strong>, or <strong>Specify</strong> another address of the outgoing interface.</td>
-</tr>
-<tr>
-<td>NAT Traversal</td>
-<td><strong>Enable</strong> (encapsulate in UDP when a NAT device is detected) or <strong>Forced</strong> (always encapsulate).</td>
-</tr>
-<tr>
-<td>Dead Peer Detection</td>
-<td><strong>Disable</strong>, <strong>On Idle</strong> or <strong>On Demand</strong>, with <strong>DPD Retry Count</strong> and <strong>DPD Retry Interval (s)</strong>.</td>
-</tr>
-<tr>
-<td>Advanced options</td>
-<td><strong>IKE Fragmentation</strong> and <strong>MOBIKE</strong> (IKEv2).</td>
-</tr>
-</tbody>
-</table>
-<h3 id="2-authentication-and-phase-1">2. Authentication and phase 1<a class="headerlink" href="#2-authentication-and-phase-1" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/s2s-authentication.png" data-title="Authentication and phase 1 proposal" data-desc-position="bottom"><img alt="Authentication and phase 1 proposal" src="../../../assets/screenshots/ipsec/s2s-authentication.png"></a></p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Method</td>
-<td><strong>Pre-shared Key</strong> or <strong>Signature</strong> (certificate from <strong>System &gt; Certificates</strong>).</td>
-</tr>
-<tr>
-<td>Pre-shared Key</td>
-<td>The shared secret. It is never shown again after saving; leave the field empty to keep the stored key.</td>
-</tr>
-<tr>
-<td>IKE</td>
-<td><strong>Version 1</strong> or <strong>Version 2</strong> (default). IKEv1 adds the choice of main or aggressive mode.</td>
-</tr>
-<tr>
-<td>Accepted Peer ID</td>
-<td>IKE identity the peer must present (IP address, name, user@name or key ID). Empty accepts any identity.</td>
-</tr>
-<tr>
-<td>Encryption - Authentication</td>
-<td>Phase 1 proposals, one per row. <strong>Add proposal</strong> adds a row; the <strong>Recommended</strong> button sets AES256-SHA256 with DH group 20. Default: AES128-SHA256, AES256-SHA256, AES128GCM-PRFSHA256, AES256GCM-PRFSHA384, CHACHA20POLY1305-PRFSHA256.</td>
-</tr>
-<tr>
-<td>Diffie-Hellman Groups</td>
-<td>Groups offered in phase 1. Default: 20 and 21.</td>
-</tr>
-<tr>
-<td>Key Lifetime</td>
-<td>Lifetime of the phase 1 security association in seconds. Default: 86400.</td>
-</tr>
-<tr>
-<td>Local ID</td>
-<td>Identity this firewall sends; empty uses the interface address.</td>
-</tr>
-<tr>
-<td>Advanced options</td>
-<td><strong>Rekey</strong> and <strong>Reauthenticate</strong>.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="3-phase-2-selectors">3. Phase 2 selectors<a class="headerlink" href="#3-phase-2-selectors" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/s2s-phase2.png" data-title="Phase 2 selectors of Branch-Office" data-desc-position="bottom"><img alt="Phase 2 selectors of Branch-Office" src="../../../assets/screenshots/ipsec/s2s-phase2.png"></a></p>
-<p>Each selector names a local and a remote network. Click <strong>Create New</strong> to add
-a selector, or the pencil icon to edit one.</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Name</td>
-<td>Name of the selector; defaults to the tunnel name.</td>
-</tr>
-<tr>
-<td>Local Address / Remote Address</td>
-<td>An IPv4 or IPv6 subnet, a range (a-b) or a host. <code>0.0.0.0/0</code> or <code>::/0</code> stands for everything. Add one selector per IP version to carry both.</td>
-</tr>
-<tr>
-<td>Phase 2 Proposal</td>
-<td>Encryption and authentication algorithms. Default: AES128-SHA1, AES256-SHA1, AES128-SHA256, AES256-SHA256, AES128GCM, AES256GCM, CHACHA20POLY1305.</td>
-</tr>
-<tr>
-<td>Enable replay detection</td>
-<td>On by default.</td>
-</tr>
-<tr>
-<td>Enable perfect forward secrecy (PFS)</td>
-<td>On by default, with its own <strong>Diffie-Hellman Groups</strong> (default 20).</td>
-</tr>
-<tr>
-<td>Protocol, Local Port, Remote Port</td>
-<td>Limit the selector to a protocol and ports; the default covers all traffic.</td>
-</tr>
-<tr>
-<td>Auto-negotiate</td>
-<td>Bring the phase 2 up without waiting for traffic.</td>
-</tr>
-<tr>
-<td>Autokey Keep Alive</td>
-<td>Keep the phase 2 up when there is no traffic.</td>
-</tr>
-<tr>
-<td>Key Lifetime</td>
-<td>Seconds, kilobytes or both. Default: 43200 seconds.</td>
-</tr>
-</tbody>
-</table>
-<p>All selectors of a tunnel are negotiated together on its tunnel interface, so
-the advanced settings apply to every selector of the tunnel.</p>
-<p>Click <strong>Save</strong>. The tunnel interface is created and appears in
-<strong>Network &gt; Interfaces</strong> under the outgoing interface.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/s2s-route-info.png" data-title="Information panel of a route-based tunnel" data-desc-position="bottom"><img alt="Information panel of a route-based tunnel" src="../../../assets/screenshots/ipsec/s2s-route-info.png"></a></p>
-<h3 id="4-route-the-remote-networks">4. Route the remote networks<a class="headerlink" href="#4-route-the-remote-networks" title="Permanent link">¶</a></h3>
-<p>Go to <strong>Network &gt; Static Routes</strong>, click <strong>Create New</strong> and add a route for
-each remote network with the tunnel as <strong>Interface</strong>, for example
-198.51.100.128/25 through <em>Branch-Office</em>. No gateway address is needed for a
-tunnel interface.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/static-routes.png" data-title="Static route to the branch network" data-desc-position="bottom"><img alt="Static route to the branch network" src="../../../assets/screenshots/ipsec/static-routes.png"></a></p>
-<h3 id="5-allow-the-traffic">5. Allow the traffic<a class="headerlink" href="#5-allow-the-traffic" title="Permanent link">¶</a></h3>
-<p>Create a firewall policy for each direction that is allowed:</p>
-<table>
-<thead>
-<tr>
-<th>Policy</th>
-<th>Incoming interface</th>
-<th>Outgoing interface</th>
-<th>Source</th>
-<th>Destination</th>
-<th>Service</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Head office to branch</td>
-<td>Internal</td>
-<td>Branch-Office</td>
-<td>Office LAN</td>
-<td>Branch LAN</td>
-<td>ALL</td>
-</tr>
-<tr>
-<td>Branch to head office</td>
-<td>Branch-Office</td>
-<td>Internal, port4 (DMZ)</td>
-<td>Branch LAN</td>
-<td>Internal Networks, DMZ Servers</td>
-<td>ALL</td>
-</tr>
-</tbody>
-</table>
-<p>Place the policies above a general internet policy, so that traffic to the
-branch is not handled by the policy to the SD-WAN zone. IKE and ESP to the
-firewall itself are allowed for configured tunnels; no Local-In policy is
-needed for them.</p>
-<h3 id="settings-for-the-remote-gateway">Settings for the remote gateway<a class="headerlink" href="#settings-for-the-remote-gateway" title="Permanent link">¶</a></h3>
-<p>The remote gateway must be configured to match:</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Head office (this firewall)</th>
-<th>Branch office</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>IKE version</td>
-<td>2</td>
-<td>2</td>
-</tr>
-<tr>
-<td>Authentication</td>
-<td>Pre-shared key</td>
-<td>The same pre-shared key</td>
-</tr>
-<tr>
-<td>Gateway address / identity</td>
-<td>203.0.113.2</td>
-<td>203.0.113.50</td>
-</tr>
-<tr>
-<td>Phase 1</td>
-<td>One common proposal, for example AES256-SHA256 with DH group 20</td>
-<td>The same</td>
-</tr>
-<tr>
-<td>Local network</td>
-<td>192.0.2.0/24</td>
-<td>198.51.100.128/25</td>
-</tr>
-<tr>
-<td>Remote network</td>
-<td>198.51.100.128/25</td>
-<td>192.0.2.0/24</td>
-</tr>
-<tr>
-<td>Phase 2</td>
-<td>One common proposal, PFS with DH group 20</td>
-<td>The same</td>
-</tr>
-</tbody>
-</table>
-<h2 id="remote-access">Remote access<a class="headerlink" href="#remote-access" title="Permanent link">¶</a></h2>
-<h3 id="prepare-the-users">Prepare the users<a class="headerlink" href="#prepare-the-users" title="Permanent link">¶</a></h3>
-<p>Remote users authenticate with their user name and password (EAP-MSCHAPv2)
-when the tunnel uses EAP. Prepare a user group under
-<strong>User &amp; Authentication &gt; User Groups</strong>:</p>
+<h2 id="why-it-works">Why it works<a class="headerlink" href="#why-it-works" title="Permanent link">¶</a></h2>
+<h3 id="what-the-firewall-generates">What the firewall generates<a class="headerlink" href="#what-the-firewall-generates" title="Permanent link">¶</a></h3>
+<p>When a tunnel is saved and applied, the firewall:</p>
 <ol>
-<li>Add the users as members, for example the group <em>Staff</em> with <em>alice</em>,
-   <em>bob</em> and <em>carol</em>.</li>
-<li>Set <strong>IPsec IKEv2 EAP</strong> to <strong>Allow</strong>. Local members may then sign in to
-   dial-up tunnels with their password.</li>
-<li>Set the password of members that already had one before the group allowed
-   IKEv2 EAP once more. The firewall stores the additional password hash
-   that EAP-MSCHAPv2 needs when the password is set.</li>
+<li>gives a site-to-site tunnel a request ID (1000 upward, kept for the life
+   of the tunnel) and creates the tunnel interface <code>ipsec&lt;request ID&gt;</code>,
+   assigned and enabled with the tunnel and described with the tunnel name;</li>
+<li>writes one IKE connection per enabled tunnel into the configuration of
+   the IKE daemon, with the tunnel's proposals, identities, lifetimes, DPD
+   and NAT traversal settings;</li>
+<li>puts <strong>all phase 2 selectors of a site-to-site tunnel into one child SA</strong>
+   with lists of traffic selectors. The tunnel interface sends every packet
+   through the newest SA of its request ID; a second child SA with the same
+   request ID would receive traffic meant for the first, and the peer would
+   drop it. This is why the advanced phase 2 settings (proposal, PFS,
+   lifetimes, auto-negotiate) are shared by all selectors of a tunnel, and
+   why an IKEv1 tunnel, which negotiates one address pair per SA, has one
+   selector;</li>
+<li>opens IKE and ESP in Local-In and reloads the policies when tunnel
+   interfaces were added or removed.</li>
 </ol>
-<p>When the group has RADIUS servers, the EAP exchange of their users is
-relayed to the RADIUS server.</p>
-<h3 id="create-a-dial-up-tunnel">Create a dial-up tunnel<a class="headerlink" href="#create-a-dial-up-tunnel" title="Permanent link">¶</a></h3>
-<p>Create a tunnel as for site-to-site and choose <strong>Dialup User</strong> as
-<strong>Remote Gateway</strong>. The Network section then offers the client settings:</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/dialup-network.png" data-title="Dial-up tunnel Remote-Access: network settings" data-desc-position="bottom"><img alt="Dial-up tunnel Remote-Access: network settings" src="../../../assets/screenshots/ipsec/dialup-network.png"></a></p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mode Config</td>
-<td>Clients get an address, DNS servers and the split tunnel networks from the firewall.</td>
-</tr>
-<tr>
-<td>Client Address Range (IPv4 / IPv6)</td>
-<td>A subnet or a start-end range that must not overlap the firewall's networks, for example 192.0.2.240/28 and 2001:db8:0:60::/64. Leave one empty to give no addresses of that version.</td>
-</tr>
-<tr>
-<td>DNS Server</td>
-<td><strong>This Firewall</strong> (its address on the local network, reached through the tunnel), <strong>Specify</strong> up to four addresses, or <strong>None</strong> (clients keep their own DNS).</td>
-</tr>
-<tr>
-<td>Enable Split Tunnel</td>
-<td>On: only the <strong>Accessible Networks</strong> go through the tunnel. Off: all client traffic goes through the tunnel, and internet access then needs a policy from the tunnel to the WAN.</td>
-</tr>
-<tr>
-<td>Accessible Networks</td>
-<td>Networks or address objects the clients reach through the tunnel, one per row. They also become the tunnel's local traffic selectors.</td>
-</tr>
-<tr>
-<td>Advanced options: Add Route</td>
-<td>While a client is connected, a route to its tunnel address is added to the tunnel interface.</td>
-</tr>
-</tbody>
-</table>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/dialup-authentication.png" data-title="Dial-up tunnel: authentication with EAP and user group" data-desc-position="bottom"><img alt="Dial-up tunnel: authentication with EAP and user group" src="../../../assets/screenshots/ipsec/dialup-authentication.png"></a></p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Method</td>
-<td><strong>Pre-shared Key</strong> or <strong>Signature</strong> for the authentication of the firewall.</td>
-</tr>
-<tr>
-<td>IKE</td>
-<td><strong>Version 2</strong> for EAP; <strong>Version 1</strong> uses XAuth for the user sign-in.</td>
-</tr>
-<tr>
-<td>Accepted Peer ID</td>
-<td>Distinguishes several dial-up tunnels on the same address. Leave it empty on a tunnel that is used by Windows clients, which send their IP address.</td>
-</tr>
-<tr>
-<td>EAP</td>
-<td>Users sign in with user name and password (EAP-MSCHAPv2). Off: clients authenticate with the pre-shared key or a certificate only.</td>
-</tr>
-<tr>
-<td>EAP Peer Identification</td>
-<td><strong>Send EAP Identity Request</strong> (default) or <strong>Use IKEv2 IDi Payload</strong>.</td>
-</tr>
-<tr>
-<td>User Group</td>
-<td>The group whose members may connect (required with EAP or XAuth). The hint below it shows how many local members can sign in.</td>
-</tr>
-</tbody>
-</table>
-<p>The phase 2 selector of a dial-up tunnel names everything on both sides
-(<code>0.0.0.0/0</code>): the local side is taken from the accessible networks and the
-remote side is the address each client receives. The selector still holds
-the phase 2 proposal, PFS and lifetimes.</p>
-<h3 id="allow-the-users-traffic">Allow the users' traffic<a class="headerlink" href="#allow-the-users-traffic" title="Permanent link">¶</a></h3>
-<p>Create a policy with the dial-up tunnel as incoming interface:</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Name</td>
-<td>Remote access to LAN</td>
-</tr>
-<tr>
-<td>Incoming interface</td>
-<td>Remote-Access</td>
-</tr>
-<tr>
-<td>Outgoing interface</td>
-<td>Internal, port4 (DMZ)</td>
-</tr>
-<tr>
-<td>Source</td>
-<td>Remote Users (the client address ranges) and the user group <em>Staff</em></td>
-</tr>
-<tr>
-<td>Destination</td>
-<td>Office LAN, DMZ Servers</td>
-</tr>
-<tr>
-<td>Service</td>
-<td>HTTPS, SSH, RDP, Mail</td>
-</tr>
-</tbody>
-</table>
-<p>Users who are in the tunnel's user group but in no such policy are refused
-when they connect.</p>
-<h3 id="client-profiles">Client profiles<a class="headerlink" href="#client-profiles" title="Permanent link">¶</a></h3>
-<p>The information panel of a saved dial-up tunnel offers configuration
-profiles for the VPN clients built into the operating systems: Windows
-(PowerShell script, IKEv2), Apple devices (IKEv2 profile) and Apple devices
-with the IKEv1 client. Enter the name or address the clients dial; the
-pre-shared key is never part of a download and is entered on the device.</p>
-<p>Windows clients need a gateway certificate (authentication method
-<strong>Signature</strong>); Apple devices also work with a pre-shared key.</p>
-<h2 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">¶</a></h2>
-<p><strong>Dashboard &gt; IPsec Monitor</strong> shows the state of every tunnel:</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/ipsec/ipsec-monitor.png" data-title="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" data-desc-position="bottom"><img alt="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" src="../../../assets/screenshots/ipsec/ipsec-monitor.png"></a></p>
-<table>
-<thead>
-<tr>
-<th>Column</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Name</td>
-<td>Tunnel, with an arrow to expand its selectors or connected users</td>
-</tr>
-<tr>
-<td>Remote Gateway</td>
-<td>Address of the peer, or <em>Dialup user</em></td>
-</tr>
-<tr>
-<td>Interface</td>
-<td>Outgoing interface</td>
-</tr>
-<tr>
-<td>Bytes</td>
-<td>Traffic received and sent</td>
-</tr>
-<tr>
-<td>Phase 1 / Phase 2 Selector</td>
-<td>State of the IKE and the IPsec security associations</td>
-</tr>
-</tbody>
-</table>
-<p>Selecting a tunnel offers <strong>Bring Up</strong> or <strong>Bring Down</strong>. A dial-up tunnel
-lists its connected users with their groups, sign-in method, tunnel address,
-public address, traffic and uptime; <strong>Disconnect</strong> ends a user's session.
-The counters at the top summarise tunnel uptime and state. Connected
-remote-access users are also listed in <strong>Dashboard &gt; Firewall User
-Monitor</strong>.</p>
-<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">¶</a></h2>
+<p>Only tunnels whose configuration changed are reset; the others keep running.</p>
+<h3 id="packet-path-of-a-site-to-site-tunnel">Packet path of a site-to-site tunnel<a class="headerlink" href="#packet-path-of-a-site-to-site-tunnel" title="Permanent link">¶</a></h3>
+<p>From the head office LAN to the branch:</p>
 <ol>
-<li><strong>Dashboard &gt; IPsec Monitor</strong>: phase 1 and the phase 2 selectors show
-   <em>up</em>.</li>
-<li><strong>Network &gt; Interfaces</strong>: the tunnel interface shows the status <em>up</em>.</li>
-<li><strong>Policy &amp; Objects &gt; Firewall Policy</strong>: the Bytes / Hits counters of the
-   tunnel policies increase when traffic passes.</li>
-<li><strong>Log &amp; Report &gt; Forward Traffic</strong>: the sessions of the tunnel policies
-   are listed when the policies log their traffic.</li>
+<li>A client in 192.0.2.0/24 sends a packet to 198.51.100.130. Policy routes
+   are checked; the routing table then finds 198.51.100.128/25 on the tunnel
+   interface <em>Branch-Office</em>.</li>
+<li>The firewall policy <em>Head office to branch</em> (incoming <em>Internal</em>,
+   outgoing <em>Branch-Office</em>) accepts the first packet and creates a session.</li>
+<li>The packet is handed to the tunnel interface. If no child SA exists yet,
+   the IKE daemon negotiates one.</li>
+<li>The packet is encrypted with ESP and sent from 203.0.113.2 to
+   203.0.113.50, in UDP 4500 if NAT was detected. This outer packet is
+   traffic of the firewall itself and follows the routing table.</li>
 </ol>
-<p>If phase 1 does not come up, compare the proposals, Diffie-Hellman groups,
-identities and the pre-shared key with the remote gateway. If phase 1 is up
-but no traffic passes, check the phase 2 selectors on both sides, the static
-route and the policies.</p>
+<p>From the branch to the head office, the ESP packet arrives on port2, is
+admitted by the implicit Local-In entry, decrypted, and appears on the
+tunnel interface as an incoming packet. The policy <em>Branch to head office</em>
+(incoming <em>Branch-Office</em>) decides whether it is forwarded.</p>
+<h3 id="packet-path-of-a-dial-up-tunnel">Packet path of a dial-up tunnel<a class="headerlink" href="#packet-path-of-a-dial-up-tunnel" title="Permanent link">¶</a></h3>
+<p>Dial-up tunnels use policy-based SAs. The client proposes its own tunnel
+address as remote selector; the firewall answers with everything
+(<code>0.0.0.0/0</code>, <code>::/0</code>) as local selector and sends the accessible networks
+as configuration attributes, which the client installs as routes. Decrypted
+packets of all dial-up tunnels arrive on one shared system interface; the
+firewall tells the tunnels apart by their client address ranges, which is
+why each dial-up tunnel needs its own, non-overlapping range and why the
+policies see the tunnel as one interface named after it.</p>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <ul>
-<li>Tunnel names are limited to 15 characters.</li>
+<li>Tunnel names have 1 to 15 characters (letters, digits, <code>_</code> and <code>-</code>,
+  starting with a letter); the names <code>con</code> followed by digits are reserved.</li>
+<li>A tunnel uses one outgoing interface and one IP version for its outer
+  addresses.</li>
+<li>All selectors of a site-to-site tunnel share one phase 2 proposal, PFS
+  setting and lifetime; an IKEv1 site-to-site tunnel has one selector.</li>
 <li>Site-to-site tunnels are routed with static routes; <strong>Add Route</strong> applies
-  to dial-up tunnels only.</li>
-<li>A dial-up tunnel admits the members of one user group.</li>
-<li>Users of LDAP servers cannot sign in with EAP-MSCHAPv2, which needs a
-  password hash the directory does not provide; use local users or RADIUS.</li>
-<li>EAP-MSCHAPv2 sign-in of local users needs the password to be set while
-  the user's group allows IKEv2 EAP.</li>
-<li>Windows' built-in client does not support a pre-shared key for the
-  gateway together with EAP; use a gateway certificate.</li>
+  to dial-up tunnels.</li>
+<li>With IKEv2, dead peer detection uses the retransmission timers of the IKE
+  daemon, which apply to all IKEv2 tunnels: the enabled tunnel with the
+  shortest <strong>DPD Retry Count</strong> × <strong>DPD Retry Interval</strong> sets them for all
+  (interval between 2 and 60 seconds).</li>
+<li>NAT traversal can be forced but not switched off.</li>
+</ul>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="site-to-site/">Site-to-site tunnels</a>, <a href="remote-access/">Remote access</a>,
+  <a href="monitoring/">Monitoring &amp; troubleshooting</a></li>
+<li><a href="../../firewall-policy/">Firewall Policy</a>,
+  <a href="../../routing/">Static &amp; Policy Routes</a>,
+  <a href="../../local-in-policy/">Local-In Policy</a>, <a href="../../sd-wan/">SD-WAN</a></li>
+<li><a href="../../system/certificates/">Certificates</a>,
+  <a href="../../users-authentication/users-groups/">Users and groups</a></li>
+<li><a href="../monitors/">VPN monitors and VPN Map</a></li>
 </ul>
 
 
@@ -3761,13 +3761,13 @@ route and the policies.</p>
         
         
           
-          <a href="../wireguard/" class="md-footer__link md-footer__link--next" aria-label="Next: WireGuard">
+          <a href="site-to-site/" class="md-footer__link md-footer__link--next" aria-label="Next: Site-to-site tunnels">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                WireGuard
+                Site-to-site tunnels
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3835,6 +3835,8 @@ route and the policies.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
+  <script src="../../../assets/javascripts/mermaid-11.17.2.min.js"></script>
+  <script src="../../../assets/javascripts/diagram-zoom.js"></script>
   
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       

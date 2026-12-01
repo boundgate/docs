@@ -1,0 +1,4398 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User documentation for Boundgate, an open-source firewall operating system.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.boundgate.org/2026.12/guides/vpn/ipsec/remote-access/">
+      
+      
+        <link rel="prev" href="../site-to-site/">
+      
+      
+        <link rel="next" href="../monitoring/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Remote access - Boundgate documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/boundgate.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .glightbox-clean .gslide-media { -webkit-box-shadow: none; box-shadow: none; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#remote-access" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Boundgate documentation" class="md-header__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Boundgate documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Remote access
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to system preference" type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Boundgate documentation" class="md-nav__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+      
+  <img src="../../../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Boundgate documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/boundgate/core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    boundgate/core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1">
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces &amp; Zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static &amp; Policy Routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sd-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SD-WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../traffic-shaping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic Shaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../load-balancing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load Balancing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2">
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policy &amp; Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policy &amp; Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../firewall-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../central-snat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../local-in-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-In Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VPN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3_1" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPsec
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3_1" id="__nav_3_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IPsec
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../site-to-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Site-to-site tunnels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote access
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#what-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-example-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The example network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-users-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How users sign in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-may-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who may connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#addresses-dns-and-accessible-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Addresses, DNS and accessible networks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-prepare-the-user-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prepare the user group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-create-the-dial-up-tunnel-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Create the dial-up tunnel: Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-phase-1-and-phase-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Phase 1 and phase 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-allow-the-users-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Allow the users' traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#internet-access-through-the-tunnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internet access through the tunnel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-certificate-for-the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A certificate for the firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#client-certificates-instead-of-passwords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client certificates instead of passwords
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-dial-up-tunnels-on-one-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several dial-up tunnels on one address
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#macos-ios-and-ipados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        macOS, iOS and iPadOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#policy-based-sas-on-a-shared-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy-based SAs on a shared interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#admission-after-the-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admission after the sign-in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-eap-mschapv2-needs-the-extra-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why EAP-MSCHAPv2 needs the extra hash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring &amp; troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wireguard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../openvpn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenVPN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VPN Monitors &amp; Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4">
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users &amp; Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users &amp; Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../users-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users &amp; Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../users-authentication/users-groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users and groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../users-authentication/ldap-radius/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDAP and RADIUS servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../users-authentication/user-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../users-authentication/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../captive-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Captive Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wifi-controller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WiFi Controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../security-profiles/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Profiles
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security Profiles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/antivirus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AntiVirus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/web-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/dns-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/application-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Application Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/geo-blocking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geo Blocking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/intrusion-prevention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intrusion Prevention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/file-filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/ssl-inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSL/SSH Inspection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/threat-feeds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Feeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/internet-service-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet Service Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/scan-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan Protection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security-profiles/security-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8">
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/administrators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrators &amp; Admin Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/firmware-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware &amp; Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup &amp; Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/high-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    High Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../system/snmp-lldp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP &amp; LLDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring &amp; Logs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring &amp; Logs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../monitoring-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring &amp; Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../monitoring/dashboards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../monitoring/monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../monitoring/firewall-user-monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewall User Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../monitoring/detected-devices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detected Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../monitoring/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs &amp; Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menu reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../reference/outbound-connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outbound connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://boundgate.org" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#what-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-example-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The example network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-users-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How users sign in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#who-may-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who may connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#addresses-dns-and-accessible-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Addresses, DNS and accessible networks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-prepare-the-user-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prepare the user group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-create-the-dial-up-tunnel-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Create the dial-up tunnel: Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-phase-1-and-phase-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Phase 1 and phase 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-allow-the-users-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Allow the users' traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#internet-access-through-the-tunnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internet access through the tunnel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-certificate-for-the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A certificate for the firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#client-certificates-instead-of-passwords" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client certificates instead of passwords
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-dial-up-tunnels-on-one-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several dial-up tunnels on one address
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Client setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#macos-ios-and-ipados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        macOS, iOS and iPadOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why it works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#policy-based-sas-on-a-shared-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy-based SAs on a shared interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#admission-after-the-sign-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admission after the sign-in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-eap-mschapv2-needs-the-extra-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why EAP-MSCHAPv2 needs the extra hash
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/vpn/ipsec/remote-access.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+    </a>
+  
+  
+
+
+<h1 id="remote-access">Remote access<a class="headerlink" href="#remote-access" title="Permanent link">¶</a></h1>
+<p><strong>Menus:</strong> VPN &gt; IPsec Tunnels; User &amp; Authentication &gt; User Groups;
+Policy &amp; Objects &gt; Firewall Policy; Dashboard &gt; IPsec Monitor; Dashboard &gt;
+Firewall User Monitor</p>
+<h2 id="what-it-is">What it is<a class="headerlink" href="#what-it-is" title="Permanent link">¶</a></h2>
+<p>A remote access tunnel, also called a <strong>dial-up tunnel</strong>, lets users reach
+the internal networks from wherever they are: a notebook in a hotel, a phone
+on a mobile network. The users connect with the VPN client that is built
+into their operating system, sign in with their user name and password or a
+certificate, and receive an address from the firewall for the duration of
+the connection.</p>
+<p>One dial-up tunnel serves any number of users. For the firewall policies it
+is one interface named after the tunnel, and the policies decide, per user
+or user group, which networks and services each user reaches. The concepts
+are explained in the <a href="../">IPsec overview</a>.</p>
+<h2 id="the-example-network">The example network<a class="headerlink" href="#the-example-network" title="Permanent link">¶</a></h2>
+<p>The examples use the demo configuration: the dial-up tunnel <em>Remote-Access</em>
+on the head office firewall, for the members of the group <em>Staff</em>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/diagrams/ipsec/remote-access.svg" data-title="Remote access topology: users on the internet connect to the firewall through the dial-up tunnel Remote-Access and reach the office LAN and the DMZ" data-desc-position="bottom"><img alt="Remote access topology: users on the internet connect to the firewall through the dial-up tunnel Remote-Access and reach the office LAN and the DMZ" src="../../../../assets/diagrams/ipsec/remote-access.svg"></a></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tunnel</td>
+<td><em>Remote-Access</em>, IKEv2, pre-shared key and EAP, outgoing interface port2 (WAN), 203.0.113.2</td>
+</tr>
+<tr>
+<td>Client address ranges</td>
+<td>192.0.2.240/28 and 2001:db8:0:60::/64</td>
+</tr>
+<tr>
+<td>DNS server</td>
+<td>This firewall</td>
+</tr>
+<tr>
+<td>Accessible networks (split tunnel)</td>
+<td>192.0.2.0/25 (Office LAN) and 192.0.2.128/27 (DMZ)</td>
+</tr>
+<tr>
+<td>User group</td>
+<td><em>Staff</em> with the local users <em>alice</em>, <em>bob</em> and <em>carol</em>; IPsec IKEv2 EAP allowed</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td><em>Remote access to LAN</em>: from <em>Remote-Access</em> to the LAN and the DMZ, for the group <em>Staff</em></td>
+</tr>
+<tr>
+<td>Address object</td>
+<td><em>Remote Users</em>: the client address ranges of the VPN tunnels</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
+<h3 id="how-users-sign-in">How users sign in<a class="headerlink" href="#how-users-sign-in" title="Permanent link">¶</a></h3>
+<p>Two authentications take place: the <strong>firewall</strong> proves its identity to the
+client (with a pre-shared key or its certificate), and the <strong>user</strong> or the
+device proves its identity to the firewall. How the user signs in depends on
+the IKE version and the tunnel's settings:</p>
+<table>
+<thead>
+<tr>
+<th>IKE</th>
+<th>Firewall authenticates with</th>
+<th>User or device signs in with</th>
+<th>Users from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IKEv2, <strong>EAP</strong> on</td>
+<td>Pre-shared key or certificate</td>
+<td>User name and password (EAP-MSCHAPv2)</td>
+<td>Local members of the user group; or the RADIUS servers of the group, to which the EAP exchange is relayed</td>
+</tr>
+<tr>
+<td>IKEv2, <strong>EAP</strong> off</td>
+<td>Pre-shared key or certificate</td>
+<td>The same pre-shared key, or a client certificate issued by the <strong>Peer Certificate CA</strong></td>
+<td>No user sign-in; the device is admitted</td>
+</tr>
+<tr>
+<td>IKEv1, <strong>XAUTH</strong> on</td>
+<td>Pre-shared key or certificate</td>
+<td>Group key or certificate, then user name and password (XAuth)</td>
+<td>Local members, and users of the LDAP and RADIUS servers of the user group</td>
+</tr>
+<tr>
+<td>IKEv1, <strong>XAUTH</strong> off</td>
+<td>Pre-shared key or certificate</td>
+<td>The same pre-shared key, or a client certificate</td>
+<td>No user sign-in</td>
+</tr>
+</tbody>
+</table>
+<p>Signing in with EAP looks like this; the admission check at the end applies
+to every tunnel with user sign-in:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Client
+    participant F as Firewall
+    participant R as RADIUS server (optional)
+    C-&gt;&gt;F: IKE_SA_INIT: proposals, Diffie-Hellman, nonce
+    F-&gt;&gt;C: IKE_SA_INIT: chosen proposal, Diffie-Hellman, nonce
+    C-&gt;&gt;F: IKE_AUTH: client identity, configuration request, traffic selectors (no AUTH: EAP wanted)
+    F-&gt;&gt;C: IKE_AUTH: firewall identity and AUTH (key or certificate), EAP identity request
+    C-&gt;&gt;F: EAP identity: user name
+    F-&gt;&gt;C: EAP-MSCHAPv2 challenge
+    C-&gt;&gt;F: EAP-MSCHAPv2 response
+    alt local user
+        F-&gt;&gt;F: check against the stored password hash
+    else group with RADIUS servers
+        F-&gt;&gt;R: EAP relayed in Access-Request
+        R-&gt;&gt;F: Access-Accept with Class (group)
+    end
+    F-&gt;&gt;C: EAP success
+    C-&gt;&gt;F: IKE_AUTH: AUTH from the EAP keys
+    F-&gt;&gt;C: IKE_AUTH: AUTH, address, DNS servers, accessible networks, child SA
+    F-&gt;&gt;F: Admission: user in the tunnel's user group and in an enabled policy from the tunnel?
+    alt admitted
+        F-&gt;&gt;F: user listed in the IPsec Monitor and the Firewall User Monitor
+    else refused
+        F-&gt;&gt;C: delete IKE SA (event "Dial-up user refused")
+    end</code></pre>
+<h3 id="who-may-connect">Who may connect<a class="headerlink" href="#who-may-connect" title="Permanent link">¶</a></h3>
+<p>A user is admitted when all of the following apply:</p>
+<ol>
+<li>the password (or certificate) is correct;</li>
+<li>the user is a member of the tunnel's <strong>User Group</strong>: a local member, or a
+   user that an LDAP or RADIUS row of the group accepts;</li>
+<li>an <strong>enabled accept policy</strong> with the tunnel as incoming interface lists
+   the user or one of the user's groups as source, or lists no users at all.</li>
+</ol>
+<p>Users who pass the first two checks but appear in no such policy are
+disconnected right after the tunnel comes up, and the event <em>Dial-up user
+refused</em> names the reason. Tunnels without user sign-in admit every client
+that authenticates.</p>
+<p>Each user has one connection per tunnel: a new sign-in with the same user
+name replaces the previous one.</p>
+<h3 id="addresses-dns-and-accessible-networks">Addresses, DNS and accessible networks<a class="headerlink" href="#addresses-dns-and-accessible-networks" title="Permanent link">¶</a></h3>
+<p>With <strong>Mode Config</strong> (on by default), the firewall hands each client its
+settings during IKE_AUTH:</p>
+<ul>
+<li>a <strong>tunnel address</strong> from the client address range of each IP version
+  that has one (IPv4, IPv6 or both);</li>
+<li>the <strong>DNS servers</strong>: this firewall, specified servers, or none;</li>
+<li>with <strong>Enable Split Tunnel</strong>, the <strong>accessible networks</strong>: the client sends
+  only traffic for these networks through the tunnel and everything else
+  directly to the internet. Without split tunnel, all of the client's
+  traffic goes through the tunnel.</li>
+</ul>
+<p>The accessible networks are sent per IP version: as the IKEv2
+configuration attributes for internal subnets, and with IKEv1 also as the
+split-include attribute that IKEv1 clients read. Whether a client follows
+them is up to the client; what it may reach is decided by the policies.</p>
+<h2 id="configuration-example">Configuration example<a class="headerlink" href="#configuration-example" title="Permanent link">¶</a></h2>
+<h3 id="1-prepare-the-user-group">1. Prepare the user group<a class="headerlink" href="#1-prepare-the-user-group" title="Permanent link">¶</a></h3>
+<p>Remote users sign in with EAP-MSCHAPv2, which needs an additional hash of
+each local user's password. Prepare the group under <strong>User &amp;
+Authentication &gt; User Groups</strong> (see <a href="../../../users-authentication/users-groups/">Users and
+groups</a>):</p>
+<ol>
+<li>Create or edit the group, for example <em>Staff</em> with the members <em>alice</em>,
+   <em>bob</em> and <em>carol</em>.</li>
+<li>Set <strong>IPsec IKEv2 EAP</strong> to <strong>Allow</strong>.</li>
+<li>Set the password of members that had one before the group allowed IPsec
+   IKEv2 EAP once more (the same password is fine). The firewall stores the
+   additional hash when the password is set; members without it are listed
+   below the switch. See <a href="../../../users-authentication/users-groups/#passwords-for-ipsec-eap">Passwords for IPsec
+   EAP</a>.</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">IKEv2</label><label for="__tabbed_1_2">IKEv1</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ul>
+<li><strong>Local users</strong> sign in with EAP-MSCHAPv2 when the group allows IPsec
+  IKEv2 EAP.</li>
+<li><strong>RADIUS users</strong>: add the RADIUS server as a remote group row of the
+  group, with the Class value the server returns (for example <em>Staff</em>).
+  When the group has RADIUS rows, all sign-ins to the tunnel are relayed
+  to RADIUS; the RADIUS server must accept EAP-MSCHAPv2. Local members
+  of such a group cannot sign in to this tunnel; give them a second
+  tunnel.</li>
+<li><strong>LDAP users</strong> cannot sign in with EAP-MSCHAPv2. Put a RADIUS server
+  in front of the directory, or use IKEv1 with XAuth.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>XAuth checks the password on the firewall: local members and the users
+of the group's LDAP and RADIUS rows can sign in. <strong>IPsec IKEv2 EAP</strong> is
+not needed.</p>
+</div>
+</div>
+</div>
+<h3 id="2-create-the-dial-up-tunnel-network">2. Create the dial-up tunnel: Network<a class="headerlink" href="#2-create-the-dial-up-tunnel-network" title="Permanent link">¶</a></h3>
+<p>Go to <strong>VPN &gt; IPsec Tunnels</strong>, click <strong>Create New</strong>, enter the name (for
+example <em>Remote-Access</em>) and choose <strong>Dialup User</strong> as <strong>Remote Gateway</strong>.
+The Network section then offers the client settings.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/dialup-network.png" data-title="Dial-up tunnel Remote-Access: network settings" data-desc-position="bottom"><img alt="Dial-up tunnel Remote-Access: network settings" src="../../../../assets/screenshots/ipsec/dialup-network.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP Version</td>
+<td>IP version of the outer address the clients connect to.</td>
+</tr>
+<tr>
+<td>Remote Gateway</td>
+<td><strong>Dialup User</strong>.</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>The interface the clients connect to, for example port2 (WAN).</td>
+</tr>
+<tr>
+<td>Local Gateway</td>
+<td><strong>Interface Address</strong>, or <strong>Specify</strong> another address of the interface.</td>
+</tr>
+<tr>
+<td>Mode Config</td>
+<td>Clients get an address, DNS servers and the accessible networks from the firewall. Keep it on: policies identify the tunnel's traffic by its client address ranges.</td>
+</tr>
+<tr>
+<td>Client Address Range (IPv4)</td>
+<td>A subnet or a range <code>start-end</code>, for example 192.0.2.240/28. It must not overlap the firewall's networks or the range of another dial-up tunnel. Leave it empty to give no IPv4 addresses.</td>
+</tr>
+<tr>
+<td>Client Address Range (IPv6)</td>
+<td>The same for IPv6, for example 2001:db8:0:60::/64. At least one of the two ranges is required.</td>
+</tr>
+<tr>
+<td>DNS Server</td>
+<td><strong>This Firewall</strong>: the firewall's address on the internal network, reached through the tunnel; DNS from the client address ranges is allowed in Local-In automatically. <strong>Specify</strong>: up to four <strong>DNS Servers</strong>, one per row. <strong>None</strong>: clients keep their own DNS servers.</td>
+</tr>
+<tr>
+<td>Enable Split Tunnel</td>
+<td>On: only the <strong>Accessible Networks</strong> go through the tunnel. Off: all client traffic goes through the tunnel.</td>
+</tr>
+<tr>
+<td>Accessible Networks</td>
+<td>Address objects of type subnet, range or host, or networks, one per row, for example 192.0.2.0/25 and 192.0.2.128/27.</td>
+</tr>
+<tr>
+<td>NAT Traversal</td>
+<td><strong>Enable</strong> or <strong>Forced</strong>. Most clients are behind NAT; detection is automatic.</td>
+</tr>
+<tr>
+<td>Dead Peer Detection</td>
+<td>Removes the SAs of clients that disappear without signing off. Keep it on.</td>
+</tr>
+<tr>
+<td>DPD Retry Count / DPD Retry Interval (s)</td>
+<td>As for <a href="../site-to-site/#1-create-the-tunnel-network">site-to-site tunnels</a>.</td>
+</tr>
+<tr>
+<td>Add Route</td>
+<td>Advanced. While a client is connected, a host route to its tunnel address points into the tunnel. On by default.</td>
+</tr>
+<tr>
+<td>IKE Fragmentation, MOBIKE</td>
+<td>Advanced. As for site-to-site tunnels; MOBIKE keeps IKEv2 clients connected when they move between networks.</td>
+</tr>
+<tr>
+<td>Device Creation</td>
+<td>Advanced, informational: all users share one interface named after the tunnel.</td>
+</tr>
+</tbody>
+</table>
+<p>With <strong>This Firewall</strong>, the firewall picks the address of an internal
+interface that lies in the accessible networks (otherwise the first internal
+interface), per IP version of the client address ranges.</p>
+<h3 id="3-authentication">3. Authentication<a class="headerlink" href="#3-authentication" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/dialup-authentication.png" data-title="Dial-up tunnel: authentication with EAP and user group" data-desc-position="bottom"><img alt="Dial-up tunnel: authentication with EAP and user group" src="../../../../assets/screenshots/ipsec/dialup-authentication.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>How the firewall authenticates itself: <strong>Pre-shared Key</strong> or <strong>Signature</strong> (certificate).</td>
+</tr>
+<tr>
+<td>Pre-shared Key</td>
+<td>The key the clients enter. Never shown again after saving.</td>
+</tr>
+<tr>
+<td>Certificate</td>
+<td>Signature: the firewall's certificate, issued for the name the clients dial.</td>
+</tr>
+<tr>
+<td>Peer Certificate CA</td>
+<td>Signature: the CA of the client certificates. Not needed when users sign in with EAP.</td>
+</tr>
+<tr>
+<td>IKE</td>
+<td><strong>Version 2</strong> (default) or <strong>Version 1</strong>.</td>
+</tr>
+<tr>
+<td>Accepted Peer ID</td>
+<td>Empty: any client identity. Several dial-up tunnels on the same address and IKE version are told apart by the identity the clients send; see <a href="#several-dial-up-tunnels-on-one-address">Several dial-up tunnels</a>.</td>
+</tr>
+<tr>
+<td>Peer ID Type</td>
+<td>Shown when a peer ID is entered; <strong>Automatic</strong> reads <code>user@name</code> as a name (FQDN).</td>
+</tr>
+<tr>
+<td>User Group</td>
+<td>The group whose members may connect. Required with EAP or XAuth. The hint below it shows how the members sign in, for example <em>Local members (3) sign in with EAP-MSCHAPv2</em>.</td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">IKEv2</label><label for="__tabbed_2_2">IKEv1</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EAP</td>
+<td>On (default): users sign in with user name and password (EAP-MSCHAPv2, relayed to RADIUS when the user group has RADIUS servers). Off: clients authenticate with the pre-shared key or a client certificate only.</td>
+</tr>
+<tr>
+<td>EAP Peer Identification</td>
+<td><strong>Send EAP Identity Request</strong> (default): the firewall asks for the user name in EAP. <strong>Use IKEv2 IDi Payload</strong>: the client's IKE identity is the user name, for clients that do not answer the identity request.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode</td>
+<td><strong>Main (ID protection)</strong> or <strong>Aggressive</strong>. Clients that send a group name as identity together with a pre-shared key, such as the IKEv1 VPN type of Apple devices, use aggressive mode.</td>
+</tr>
+<tr>
+<td>XAUTH</td>
+<td><strong>Disabled</strong>, <strong>PAP Server</strong>, <strong>CHAP Server</strong> or <strong>Auto Server</strong>. All three server types ask the client for user name and password, which the firewall checks.</td>
+</tr>
+</tbody>
+</table>
+<p>For a group name, enter it as <strong>Accepted Peer ID</strong> with <strong>Peer ID Type</strong>
+<strong>Key ID</strong>.</p>
+</div>
+</div>
+</div>
+<p>For the example, the tunnel <em>Remote-Access</em> uses a pre-shared key, IKE
+version 2, EAP with <strong>Send EAP Identity Request</strong>, and the user group
+<em>Staff</em>.</p>
+<h3 id="4-phase-1-and-phase-2">4. Phase 1 and phase 2<a class="headerlink" href="#4-phase-1-and-phase-2" title="Permanent link">¶</a></h3>
+<p>The <strong>Phase 1 Proposal</strong> section is the same as for site-to-site tunnels.
+Keep proposals that the clients support; the defaults cover the clients built
+into current operating systems. The Windows profile takes the first proposal
+that Windows supports: in phase 1 AES or AES-GCM with SHA1, SHA256 or SHA384,
+in phase 2 AES with SHA1 or SHA256, or AES-GCM, and Diffie-Hellman group 2,
+14, 19 or 20 in both. If the tunnel has none, the script says so.</p>
+<p>The phase 2 selector of a dial-up tunnel is created with <code>0.0.0.0/0</code> on both
+sides and holds the phase 2 proposal, PFS and lifetimes. Its addresses are
+not used: the local side of each client's SA covers everything, and the
+remote side is the address the client received. With IKEv1, CHACHA20POLY1305
+is not offered in phase 2.</p>
+<p>Click <strong>Save</strong>.</p>
+<h3 id="5-allow-the-users-traffic">5. Allow the users' traffic<a class="headerlink" href="#5-allow-the-users-traffic" title="Permanent link">¶</a></h3>
+<p>Create a policy with the dial-up tunnel as incoming interface in <strong>Policy &amp;
+Objects &gt; Firewall Policy</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Remote access to LAN</td>
+</tr>
+<tr>
+<td>Incoming interface</td>
+<td>Remote-Access</td>
+</tr>
+<tr>
+<td>Outgoing interface</td>
+<td>Internal, port4 (DMZ)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Address <em>Remote Users</em> (the client address ranges) and the user group <em>Staff</em></td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>Office LAN, DMZ Servers</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>HTTPS, SSH, RDP, Mail</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>Different groups can get different policies from the same tunnel, for
+example a policy for the group <em>Engineering</em> to further servers. A user who
+is in the tunnel's user group but in no policy from the tunnel is refused
+when connecting.</p>
+<h3 id="internet-access-through-the-tunnel">Internet access through the tunnel<a class="headerlink" href="#internet-access-through-the-tunnel" title="Permanent link">¶</a></h3>
+<p>With <strong>Enable Split Tunnel</strong> off, the clients send all their traffic through
+the tunnel. Allow internet access with a second policy:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incoming interface</td>
+<td>Remote-Access</td>
+</tr>
+<tr>
+<td>Outgoing interface</td>
+<td>SD-WAN</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Remote Users, group <em>Staff</em></td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>all</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>ALL, or the services users may use</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<p>Security profiles on this policy inspect the users' web traffic as for users
+in the office.</p>
+<h3 id="a-certificate-for-the-firewall">A certificate for the firewall<a class="headerlink" href="#a-certificate-for-the-firewall" title="Permanent link">¶</a></h3>
+<p>The VPN clients of Windows and Android verify the firewall by its
+certificate; they cannot combine a pre-shared key with EAP. For them:</p>
+<ol>
+<li>Create a certificate for the name the clients dial, for example
+   <code>vpn.example.com</code>, with this name as DNS entry of the subject alternative
+   names, in <strong>System &gt; Certificates</strong> (see
+   <a href="../../../system/certificates/">Certificates</a>). A certificate from a
+   public CA is trusted by the devices already; a certificate from an own CA
+   needs that CA installed on every device.</li>
+<li>In the tunnel, set <strong>Method</strong> to <strong>Signature</strong> and select the
+   <strong>Certificate</strong>. Keep <strong>EAP</strong> on.</li>
+<li>Publish the name in DNS with the firewall's public address.</li>
+</ol>
+<p>Apple devices and the strongSwan client also work with a certificate, so
+one tunnel with <strong>Signature</strong> and EAP serves all of these clients.</p>
+<h3 id="client-certificates-instead-of-passwords">Client certificates instead of passwords<a class="headerlink" href="#client-certificates-instead-of-passwords" title="Permanent link">¶</a></h3>
+<p>For managed devices, the device can sign in with a certificate instead of a
+user password:</p>
+<ol>
+<li>Issue a certificate for each device from a CA, and import that CA on the
+   firewall.</li>
+<li>In the tunnel, set <strong>Method</strong> to <strong>Signature</strong>, select the firewall's
+   <strong>Certificate</strong> and, as <strong>Peer Certificate CA</strong>, the CA of the devices.</li>
+<li>Switch <strong>EAP</strong> (IKEv2) or <strong>XAUTH</strong> (IKEv1) off. No user group is needed.</li>
+</ol>
+<p>Every device with a valid certificate of that CA is admitted; the policies
+from the tunnel then apply to the client address ranges. To admit users
+individually, keep EAP on in addition to the certificates.</p>
+<h3 id="several-dial-up-tunnels-on-one-address">Several dial-up tunnels on one address<a class="headerlink" href="#several-dial-up-tunnels-on-one-address" title="Permanent link">¶</a></h3>
+<p>Several dial-up tunnels can use the same interface and IKE version, for
+example one for staff with local users and one for contractors whose
+group uses a RADIUS server. The firewall chooses the tunnel by the identity
+that the client sends, so each tunnel needs its own <strong>Accepted Peer ID</strong>,
+and at most one of them may accept any identity. Saving reports a conflict.
+Keep the tunnel used by Windows clients on "any peer ID": Windows sends its
+IP address as identity.</p>
+<h2 id="client-setup">Client setup<a class="headerlink" href="#client-setup" title="Permanent link">¶</a></h2>
+<h3 id="client-profiles">Client profiles<a class="headerlink" href="#client-profiles" title="Permanent link">¶</a></h3>
+<p>The information panel of a saved dial-up tunnel offers configuration files
+for the VPN clients built into the operating systems. Enter the name or
+address the clients dial, or leave the field empty: the firewall then uses
+the first DNS name of its certificate, else the <strong>Local ID</strong> if it is a name
+or an address, else the interface address.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Needs</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows (PowerShell, IKEv2)</strong></td>
+<td>IKEv2, <strong>Signature</strong></td>
+<td>A PowerShell script that creates the connection with EAP (or the machine certificate when EAP is off), sets the IPsec algorithms from the tunnel's proposals and adds the accessible networks as routes</td>
+</tr>
+<tr>
+<td><strong>Apple (IKEv2 .mobileconfig)</strong></td>
+<td>IKEv2</td>
+<td>A configuration profile with the server, identities, algorithms, EAP and PFS</td>
+</tr>
+<tr>
+<td><strong>Apple (IKEv1)</strong></td>
+<td>IKEv1, <strong>Pre-shared Key</strong>, XAUTH</td>
+<td>A configuration profile with the server, group name (the <strong>Accepted Peer ID</strong>) and XAuth</td>
+</tr>
+</tbody>
+</table>
+<p>The pre-shared key is never part of a download. The Apple profiles contain
+the placeholder <code>ENTER-THE-PRE-SHARED-KEY</code>: replace it with the key before
+installing the profile, or distribute the profile through device management.
+The profiles are not signed.</p>
+<h3 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">¶</a></h3>
+<ul>
+<li>Use IKEv2 with <strong>Signature</strong> and EAP. The CA of the firewall's
+  certificate must be in the computer's trusted root certification
+  authorities, and the certificate must be issued for the name in the
+  connection.</li>
+<li>Run the downloaded script in PowerShell as the user who connects (add
+  <code>-AllUserConnection</code> to the first command, as administrator, for a
+  connection for all users). Connect from the network menu and enter user
+  name and password.</li>
+<li>Windows does not apply the accessible networks sent by the firewall; the
+  script adds them as routes of the connection. Without the script, enable
+  split tunnelling and add the routes on the connection.</li>
+<li>Windows sends its IP address as identity: leave <strong>Accepted Peer ID</strong> empty.</li>
+</ul>
+<h3 id="macos-ios-and-ipados">macOS, iOS and iPadOS<a class="headerlink" href="#macos-ios-and-ipados" title="Permanent link">¶</a></h3>
+<ul>
+<li>Install the IKEv2 profile (after entering the pre-shared key), or create
+  the connection in the VPN settings: type IKEv2, the server name, as
+  <strong>Remote ID</strong> the firewall's <strong>Local ID</strong> (or the server name), as
+  <strong>Local ID</strong> the tunnel's <strong>Accepted Peer ID</strong> (or empty), user
+  authentication by user name.</li>
+<li>A pre-shared key and EAP work together; with <strong>Signature</strong> the
+  firewall's certificate must be trusted by the device.</li>
+<li>For the IKEv1 VPN type (group name, shared secret and user password), use
+  an IKEv1 tunnel in <strong>Aggressive</strong> mode with XAUTH and the group name as
+  <strong>Accepted Peer ID</strong> of type <strong>Key ID</strong>.</li>
+</ul>
+<h3 id="android">Android<a class="headerlink" href="#android" title="Permanent link">¶</a></h3>
+<ul>
+<li>The built-in VPN client offers IKEv2 with user name and password (EAP
+  MSCHAPv2) and IKEv2 with a client certificate. Both verify the firewall
+  by its certificate: use <strong>Signature</strong>, install the CA of the firewall's
+  certificate on the device if it is not a public CA, and enter the name
+  in the certificate as server identifier.</li>
+<li>The strongSwan app works in the same way: profile type IKEv2 EAP (user
+  name and password) or IKEv2 certificate, with the server name of the
+  firewall's certificate.</li>
+</ul>
+<h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">¶</a></h2>
+<p>When a user has connected:</p>
+<ul>
+<li><strong>Dashboard &gt; IPsec Monitor</strong> shows <em>Remote-Access</em> with the number of
+  connected users; expanding it lists each user with groups, sign-in method
+  (for example <em>EAP · Local</em>), tunnel address, public address, traffic and
+  uptime. <strong>Disconnect</strong> ends a user's session.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/ipsec-monitor.png" data-title="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" data-desc-position="bottom"><img alt="Dashboard &gt; IPsec Monitor with a site-to-site tunnel and a connected user" src="../../../../assets/screenshots/ipsec/ipsec-monitor.png"></a></p>
+<ul>
+<li><strong>Dashboard &gt; Firewall User Monitor</strong> lists the user with the tunnel
+  address, so policies with users or groups as source match the user's
+  traffic and logs name the user.</li>
+<li><strong>Log &amp; Report &gt; Events</strong>, type VPN Events, shows <em>Dial-up user connected</em>
+  with the tunnel, user and public address.</li>
+<li>The client shows its tunnel address (for example 192.0.2.241), the
+  firewall as DNS server, and routes for 192.0.2.0/25 and 192.0.2.128/27.</li>
+</ul>
+<h2 id="why-it-works">Why it works<a class="headerlink" href="#why-it-works" title="Permanent link">¶</a></h2>
+<h3 id="policy-based-sas-on-a-shared-interface">Policy-based SAs on a shared interface<a class="headerlink" href="#policy-based-sas-on-a-shared-interface" title="Permanent link">¶</a></h3>
+<p>A dial-up tunnel does not get its own tunnel interface. Each client's child
+SA is policy-based: its selectors are everything on the firewall's side and
+the client's tunnel address on the remote side. The firewall offers
+everything (<code>0.0.0.0/0</code>, <code>::/0</code> for the IP versions that have a client
+address range) because many clients propose everything and some reject a
+narrower answer; IKEv1 cannot narrow selectors at all. The accessible
+networks therefore travel as configuration attributes, and the policies of
+the tunnel interface decide what passes.</p>
+<p>Decrypted packets of all dial-up tunnels arrive on one system interface. The
+firewall assigns them to a tunnel by their source address in the tunnel's
+client address ranges, which is why the ranges must not overlap and why the
+policies refer to the tunnel by name. Replies are routed to the client's
+tunnel address: <strong>Add Route</strong> installs a host route into the tunnel while the
+client is connected.</p>
+<h3 id="admission-after-the-sign-in">Admission after the sign-in<a class="headerlink" href="#admission-after-the-sign-in" title="Permanent link">¶</a></h3>
+<p>The password check is done by the IKE daemon (EAP-MSCHAPv2 against the
+stored hash, relayed EAP for RADIUS) or, for XAuth, by the firewall's user
+authentication. When the client's SA comes up, the firewall checks the
+user against the tunnel's user group and the policies. Admitted users are
+entered in the firewall's user identity table with their tunnel addresses,
+which is how policies with users and groups as source and the logs know
+them. When the SA goes down, the entries are removed.</p>
+<h3 id="why-eap-mschapv2-needs-the-extra-hash">Why EAP-MSCHAPv2 needs the extra hash<a class="headerlink" href="#why-eap-mschapv2-needs-the-extra-hash" title="Permanent link">¶</a></h3>
+<p>EAP-MSCHAPv2 is a challenge-response method: the password is never sent, and
+the firewall must compute the expected response from the NT hash of the
+password. The firewall's normal password storage cannot be converted into
+it, so the NT hash is stored in addition, only for local users in a group
+that allows IPsec IKEv2 EAP, and deleted again when the group stops allowing
+it. An LDAP directory does not return either the password or this hash,
+which is why directory users sign in through RADIUS or with XAuth, where the
+firewall receives the password itself.</p>
+<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Dashboard &gt; IPsec Monitor</strong>: the user is listed under <em>Remote-Access</em>.</li>
+<li><strong>Dashboard &gt; Firewall User Monitor</strong>: the user appears with the tunnel
+   address, the source <em>IPsec</em> and the method <em>EAP (Local)</em>.</li>
+<li><strong>Policy &amp; Objects &gt; Firewall Policy</strong>: the counters of <em>Remote access to
+   LAN</em> increase; with logging on, <strong>Log &amp; Report &gt; Forward Traffic</strong> lists
+   the sessions with the user name.</li>
+<li>On the client: resolve an internal name through the firewall's DNS, and
+   open a service in the LAN.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The client reports an authentication failure before asking for the password</td>
+<td>The client does not accept the firewall's authentication</td>
+<td>Windows and Android need <strong>Signature</strong>; the certificate's name must match the server name in the client; the CA must be trusted on the device</td>
+</tr>
+<tr>
+<td>The password is refused</td>
+<td>Wrong password, user not in the group, or EAP hash missing</td>
+<td>User &amp; Authentication: the user is in the group, enabled, not expired; <em>EAP password missing</em> (set the password again); for RADIUS, the server's log</td>
+</tr>
+<tr>
+<td>The client connects and is disconnected at once</td>
+<td>Admission refused</td>
+<td><strong>Log &amp; Report &gt; Events</strong>, <em>Dial-up user refused</em>: the reason names the missing group membership or policy</td>
+</tr>
+<tr>
+<td>A user of an LDAP directory cannot sign in with IKEv2</td>
+<td>EAP-MSCHAPv2 cannot be checked against LDAP</td>
+<td>Use RADIUS in front of the directory, or IKEv1 with XAuth</td>
+</tr>
+<tr>
+<td>Clients land in the wrong tunnel or fail with <em>no matching tunnel</em></td>
+<td>Several dial-up tunnels on one address</td>
+<td><strong>Accepted Peer ID</strong> of the tunnels and the identity the clients send</td>
+</tr>
+<tr>
+<td>Connected, but internal names do not resolve</td>
+<td>DNS server not reachable or not sent</td>
+<td><strong>DNS Server</strong> setting; with <strong>Specify</strong>, a policy from the tunnel to the DNS server</td>
+</tr>
+<tr>
+<td>Connected, but no internal network reachable</td>
+<td>Policy or client routes</td>
+<td>The policy from <em>Remote-Access</em> (source addresses, user group, destination, service); the accessible networks on the client; Windows: the routes of the connection</td>
+</tr>
+<tr>
+<td>Connected, but no internet access</td>
+<td>Split tunnel off without an internet policy</td>
+<td>Policy from <em>Remote-Access</em> to the SD-WAN zone with NAT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
+<ul>
+<li>A dial-up tunnel admits the members of one user group; further groups
+  can be distinguished by the policies.</li>
+<li>A tunnel's IKEv2 EAP sign-ins are either checked locally or relayed to
+  RADIUS: a user group with RADIUS rows relays all sign-ins.</li>
+<li>Users of LDAP servers cannot sign in with EAP-MSCHAPv2.</li>
+<li>EAP-MSCHAPv2 sign-in of local users needs the password to have been set
+  while the user's group allows IPsec IKEv2 EAP.</li>
+<li>The selectors of a dial-up SA always cover everything on the firewall's
+  side; the accessible networks are sent to the clients as configuration
+  attributes.</li>
+<li>The client profiles are not signed and never contain the pre-shared key.</li>
+</ul>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../">IPsec overview</a>, <a href="../site-to-site/">Site-to-site tunnels</a>,
+  <a href="../monitoring/">Monitoring &amp; troubleshooting</a></li>
+<li><a href="../../../users-authentication/users-groups/">Users and groups</a>,
+  <a href="../../../users-authentication/ldap-radius/">LDAP and RADIUS servers</a>,
+  <a href="../../../users-authentication/user-identity/">User identity</a></li>
+<li><a href="../../../firewall-policy/">Firewall Policy</a>,
+  <a href="../../../system/certificates/">Certificates</a></li>
+<li><a href="../../../../monitoring/firewall-user-monitor/">Firewall User Monitor</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../site-to-site/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Site-to-site tunnels">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Site-to-site tunnels
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../monitoring/" class="md-footer__link md-footer__link--next" aria-label="Next: Monitoring &amp; troubleshooting">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Monitoring &amp; troubleshooting
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Documentation text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://boundgate.org" target="_blank" rel="noopener" title="Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pkg.boundgate.org" target="_blank" rel="noopener" title="Package repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="m369.4 128-34.3-48H113l-34.3 48zM0 148.5c0-13.3 4.2-26.3 11.9-37.2l49-68.5C72.9 26 92.3 16 112.9 16H335c20.7 0 40.1 10 52.1 26.8l48.9 68.5c7.8 10.9 11.9 23.9 11.9 37.2L448 416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64z"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/boundgate/core" target="_blank" rel="noopener" title="Source" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+  <script src="../../../../assets/javascripts/mermaid-11.17.2.min.js"></script>
+  <script src="../../../../assets/javascripts/diagram-zoom.js"></script>
+  
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
