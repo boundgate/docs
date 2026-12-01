@@ -1684,7 +1684,7 @@ hold one or more of the following:</p>
 </tr>
 <tr>
 <td><a href="../sd-wan/">SD-WAN zone</a></td>
-<td>Traffic on any SD-WAN member, for example <em>virtual-wan-link</em></td>
+<td>Traffic on any SD-WAN member, for example the factory zone <em>SD-WAN</em></td>
 </tr>
 <tr>
 <td>IPsec tunnel</td>
@@ -2057,7 +2057,7 @@ IPv6. Both are on by default.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
 <p>The examples use the objects of the demo configuration: the zone
 <em>Internal</em> (LAN and voice VLAN), the zone <em>Untrusted</em> (guest VLAN), the DMZ
-port, the SD-WAN zone <em>virtual-wan-link</em> with the members <em>ISP-A</em> and
+port, the factory SD-WAN zone <em>SD-WAN</em> with the members <em>ISP-A</em> and
 <em>ISP-B</em>, and the IPsec tunnel <em>Branch-Office</em>.</p>
 <h3 id="internet-access-for-the-office">Internet access for the office<a class="headerlink" href="#internet-access-for-the-office" title="Permanent link">&para;</a></h3>
 <table>
@@ -2078,7 +2078,7 @@ port, the SD-WAN zone <em>virtual-wan-link</em> with the members <em>ISP-A</em> 
 </tr>
 <tr>
 <td>Outgoing interface</td>
-<td>virtual-wan-link</td>
+<td>SD-WAN</td>
 </tr>
 <tr>
 <td>Source</td>
@@ -2103,7 +2103,7 @@ port, the SD-WAN zone <em>virtual-wan-link</em> with the members <em>ISP-A</em> 
 </tbody>
 </table>
 <p>Source NAT to the address of the outgoing WAN interface comes from a Central
-SNAT rule with the outgoing interface <em>virtual-wan-link</em>.</p>
+SNAT rule with the outgoing interface <em>SD-WAN</em>.</p>
 <h3 id="publishing-a-web-server-in-the-dmz">Publishing a web server in the DMZ<a class="headerlink" href="#publishing-a-web-server-in-the-dmz" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Under <strong>Policy &amp; Objects &gt; DNAT &amp; Virtual IPs</strong>, create a virtual IP that
@@ -2127,7 +2127,7 @@ SNAT rule with the outgoing interface <em>virtual-wan-link</em>.</p>
 </tr>
 <tr>
 <td>Incoming interface</td>
-<td>virtual-wan-link</td>
+<td>SD-WAN</td>
 </tr>
 <tr>
 <td>Outgoing interface</td>
@@ -2155,7 +2155,7 @@ SNAT rule with the outgoing interface <em>virtual-wan-link</em>.</p>
 before the policy is checked.</p>
 <h3 id="keeping-guests-away-from-internal-networks">Keeping guests away from internal networks<a class="headerlink" href="#keeping-guests-away-from-internal-networks" title="Permanent link">&para;</a></h3>
 <p>Two policies for the <em>Untrusted</em> zone: <em>Guest internet</em> accepts the services
-of the group <em>Web Access</em> and DNS to <em>virtual-wan-link</em>, and <em>Block guests
+of the group <em>Web Access</em> and DNS to <em>SD-WAN</em>, and <em>Block guests
 to internal</em> denies everything to <em>Internal</em> and the DMZ with <strong>Log
 Violation Traffic</strong> on. Without the DENY policy the Implicit Deny drops the
 same traffic; the explicit policy documents the intent and keeps its own

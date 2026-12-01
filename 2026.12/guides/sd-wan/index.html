@@ -1161,8 +1161,8 @@ link and selects a link for each new session according to rules. Sessions are
 moved away from a link that fails.</p>
 <h2 id="sd-wan-zones-and-members">SD-WAN zones and members<a class="headerlink" href="#sd-wan-zones-and-members" title="Permanent link">&para;</a></h2>
 <p>A member is an interface with its gateway (IPv4 and/or IPv6), with cost,
-priority, weight, volume ratio and spillover settings. A default zone always
-exists.</p>
+priority, weight, volume ratio and spillover settings. The default zone
+<em>SD-WAN</em> (name <code>sdwan</code>) always exists; it can not be renamed or deleted.</p>
 <ul>
 <li><a href="../firewall-policy/">Firewall policies</a> and <a href="../central-snat/">Central SNAT</a>
   use the zone as an interface. A member interface cannot be used directly in
