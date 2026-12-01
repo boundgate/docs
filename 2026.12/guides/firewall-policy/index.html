@@ -821,7 +821,7 @@
   <span class="md-ellipsis">
     
   
-    Central SNAT
+    NAT
   
 
     
@@ -1750,11 +1750,17 @@ applies to every policy that uses it:</p>
 <p>Objects can also be created from inside the policy editor; the picker offers
 a <strong>Create</strong> entry for the object type being selected.</p>
 <h3 id="nat">NAT<a class="headerlink" href="#nat" title="Permanent link">&para;</a></h3>
-<p>In the default Central SNAT mode a policy carries no NAT settings. Source NAT
-for accepted traffic comes from the rules in
-<a href="../central-snat/">Central SNAT</a>, and published servers are configured as
-destination NAT under <strong>Policy &amp; Objects &gt; DNAT &amp; Virtual IPs</strong>. The policy
-for a published server uses the server's internal address as destination.</p>
+<p>In the default policy-based NAT mode each ACCEPT policy carries its own
+source NAT settings: the <strong>NAT</strong> switch (on for a new policy) translates the
+source address to the address of the outgoing interface or to an IP pool. A
+published server is a virtual IP under <strong>Policy &amp; Objects &gt; Virtual IPs</strong>,
+used as the destination of the policy that allows the traffic to it.</p>
+<p>In the optional Central SNAT mode a policy carries no NAT settings apart
+from NAT46 / NAT64. Source NAT for accepted traffic comes from the rules in
+<strong>Policy &amp; Objects &gt; Central SNAT</strong>, virtual IPs under <strong>Policy &amp; Objects &gt;
+DNAT &amp; Virtual IPs</strong> apply on their own, and the policy for a published
+server uses the server's internal address as destination. See
+<a href="../central-snat/">NAT</a> for both modes and how to switch between them.</p>
 <h3 id="security-profiles-and-logging">Security profiles and logging<a class="headerlink" href="#security-profiles-and-logging" title="Permanent link">&para;</a></h3>
 <p>An ACCEPT policy can attach <a href="../security-profiles/">security profiles</a>
 (AntiVirus, Web Filter, DNS Filter, Application Control, IPS, File Filter,
@@ -1808,6 +1814,10 @@ or security events only, a DENY policy logs the traffic it blocks.</p>
 <tr>
 <td>Security Profiles</td>
 <td>Attached profiles and the inspection mode</td>
+</tr>
+<tr>
+<td>NAT / IP Pool</td>
+<td>Policy-based NAT: whether the policy translates, and its IP pools. Central SNAT mode: the matching Central SNAT rules (optional column)</td>
 </tr>
 <tr>
 <td>Log</td>
@@ -1886,8 +1896,10 @@ conditions on single columns. <strong>Export</strong> saves the list as CSV or J
    the picker.</li>
 <li>Under <strong>Source &amp; Destination</strong>, choose the <strong>IP version</strong> and select the
    <strong>Source</strong>, <strong>Destination</strong> and <strong>Service</strong> objects.</li>
-<li>For an ACCEPT policy, choose the inspection mode and the security
-   profiles under <strong>Security Profiles</strong>.</li>
+<li>For an ACCEPT policy, choose the inspection mode and check the NAT
+   settings under <strong>Firewall/Network Options</strong> (in policy-based NAT mode NAT
+   is on for a new policy), then choose the security profiles under
+   <strong>Security Profiles</strong>.</li>
 <li>Under <strong>Logging Options</strong>, choose what to log.</li>
 <li>Click <strong>Save</strong>. The policy is applied immediately.</li>
 </ol>
@@ -1970,11 +1982,23 @@ conditions on single columns. <strong>Export</strong> saves the list as CSV or J
 </tr>
 <tr>
 <td>NAT</td>
-<td>In Central SNAT mode, a note links to the Central SNAT rules that translate this policy's traffic.</td>
+<td>Policy-based NAT: translates the source address of the accepted traffic; on for a new policy. Central SNAT mode: a note links to the Central SNAT rules that translate this policy's traffic.</td>
+</tr>
+<tr>
+<td>NAT type</td>
+<td>Policy-based NAT, with NAT on: <strong>NAT</strong> (same IP version), <strong>NAT46</strong> or <strong>NAT64</strong>.</td>
+</tr>
+<tr>
+<td>IP pool configuration</td>
+<td>Policy-based NAT, with NAT on: <strong>Use Outgoing Interface Address</strong> or <strong>Use Dynamic IP Pool</strong> (one IPv4 and / or one IPv6 pool).</td>
+</tr>
+<tr>
+<td>Source port translation</td>
+<td>Policy-based NAT, with NAT on: <strong>Always</strong>, <strong>When port conflicts</strong> (default) or <strong>Never</strong>.</td>
 </tr>
 <tr>
 <td>NAT46 / NAT64</td>
-<td>Translation between IPv4 and IPv6 for this policy: <strong>Off</strong> (default), <strong>NAT46</strong> or <strong>NAT64</strong>.</td>
+<td>Central SNAT mode: translation between IPv4 and IPv6 for this policy, <strong>Off</strong> (default), <strong>NAT46</strong> or <strong>NAT64</strong>.</td>
 </tr>
 </tbody>
 </table>
@@ -2058,7 +2082,8 @@ IPv6. Both are on by default.</p>
 <p>The examples use the objects of the demo configuration: the zone
 <em>Internal</em> (LAN and voice VLAN), the zone <em>Untrusted</em> (guest VLAN), the DMZ
 port, the factory SD-WAN zone <em>SD-WAN</em> with the members <em>ISP-A</em> and
-<em>ISP-B</em>, and the IPsec tunnel <em>Branch-Office</em>.</p>
+<em>ISP-B</em>, and the IPsec tunnel <em>Branch-Office</em>. The demo configuration runs
+in Central SNAT mode; the examples give the settings for both NAT modes.</p>
 <h3 id="internet-access-for-the-office">Internet access for the office<a class="headerlink" href="#internet-access-for-the-office" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2100,17 +2125,24 @@ port, the factory SD-WAN zone <em>SD-WAN</em> with the members <em>ISP-A</em> an
 <td>Log traffic</td>
 <td>All sessions</td>
 </tr>
+<tr>
+<td>NAT (policy-based NAT)</td>
+<td>On, <strong>Use Outgoing Interface Address</strong></td>
+</tr>
 </tbody>
 </table>
-<p>Source NAT to the address of the outgoing WAN interface comes from a Central
-SNAT rule with the outgoing interface <em>SD-WAN</em>.</p>
+<p>In policy-based NAT mode the policy translates the source to the address of
+the outgoing WAN interface. In Central SNAT mode the policy has no NAT
+setting; a Central SNAT rule with the outgoing interface <em>SD-WAN</em> does the
+same translation.</p>
 <h3 id="publishing-a-web-server-in-the-dmz">Publishing a web server in the DMZ<a class="headerlink" href="#publishing-a-web-server-in-the-dmz" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Under <strong>Policy &amp; Objects &gt; DNAT &amp; Virtual IPs</strong>, create a virtual IP that
-   maps the public address 203.0.113.4 on the WAN interface to the web
-   server 192.0.2.130.</li>
-<li>Create an address object <em>Web Server</em> for 192.0.2.130 and
-   2001:db8:0:20::130.</li>
+<li>Under <strong>Policy &amp; Objects &gt; Virtual IPs</strong> (<strong>DNAT &amp; Virtual IPs</strong> in
+   Central SNAT mode), create a virtual IP <em>Web-Server-VIP</em> that maps the
+   public address 203.0.113.4 on the WAN interface to the web server
+   192.0.2.130.</li>
+<li>In Central SNAT mode, create an address object <em>Web Server</em> for
+   192.0.2.130 and 2001:db8:0:20::130.</li>
 <li>Create the policy:</li>
 </ol>
 <table>
@@ -2139,7 +2171,7 @@ SNAT rule with the outgoing interface <em>SD-WAN</em>.</p>
 </tr>
 <tr>
 <td>Destination</td>
-<td>Web Server</td>
+<td>Policy-based NAT: Web-Server-VIP. Central SNAT mode: Web Server</td>
 </tr>
 <tr>
 <td>Service</td>
@@ -2151,8 +2183,11 @@ SNAT rule with the outgoing interface <em>SD-WAN</em>.</p>
 </tr>
 </tbody>
 </table>
-<p>The destination is the server's internal address: destination NAT happens
-before the policy is checked.</p>
+<p>In policy-based NAT mode the virtual IP is applied by the policy that uses
+it as destination. Switch NAT off on this policy unless the server should
+see the firewall's address as the source. In Central SNAT mode the
+virtual IP applies on its own before the policy is checked, so the
+destination is the server's internal address.</p>
 <h3 id="keeping-guests-away-from-internal-networks">Keeping guests away from internal networks<a class="headerlink" href="#keeping-guests-away-from-internal-networks" title="Permanent link">&para;</a></h3>
 <p>Two policies for the <em>Untrusted</em> zone: <em>Guest internet</em> accepts the services
 of the group <em>Web Access</em> and DNS to <em>SD-WAN</em>, and <em>Block guests
@@ -2244,13 +2279,13 @@ office</em> (Branch-Office → Internal and port4 (DMZ)). See
         
         
           
-          <a href="../central-snat/" class="md-footer__link md-footer__link--next" aria-label="Next: Central SNAT">
+          <a href="../central-snat/" class="md-footer__link md-footer__link--next" aria-label="Next: NAT">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Central SNAT
+                NAT
               </div>
             </div>
             <div class="md-footer__button md-icon">

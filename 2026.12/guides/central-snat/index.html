@@ -27,7 +27,7 @@
     
     
       
-        <title>Central SNAT - Boundgate documentation</title>
+        <title>NAT - Boundgate documentation</title>
       
     
     
@@ -74,7 +74,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#central-snat" class="md-skip">
+        <a href="#nat" class="md-skip">
           Skip to content
         </a>
       
@@ -113,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Central SNAT
+              NAT
             
           </span>
         </div>
@@ -506,7 +506,7 @@
   <span class="md-ellipsis">
     
   
-    Central SNAT
+    NAT
   
 
     
@@ -524,7 +524,7 @@
   <span class="md-ellipsis">
     
   
-    Central SNAT
+    NAT
   
 
     
@@ -561,10 +561,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#policy-based-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy-based NAT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#central-snat-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Central SNAT rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-the-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching the mode
       
     </span>
   </a>
@@ -1119,10 +1141,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#policy-based-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy-based NAT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#central-snat-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
         Central SNAT rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-the-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching the mode
       
     </span>
   </a>
@@ -1176,11 +1220,13 @@
   
 
 
-<h1 id="central-snat">Central SNAT<a class="headerlink" href="#central-snat" title="Permanent link">&para;</a></h1>
-<p><strong>Menus:</strong> System &gt; Settings (NAT mode); Policy &amp; Objects &gt; Central SNAT,
-IP Pools, DNAT &amp; Virtual IPs</p>
+<h1 id="nat">NAT<a class="headerlink" href="#nat" title="Permanent link">&para;</a></h1>
+<p><strong>Menus:</strong> System &gt; Settings (NAT mode); Policy &amp; Objects &gt; Firewall Policy,
+IP Pools, Virtual IPs; in Central SNAT mode also Policy &amp; Objects &gt; Central
+SNAT and DNAT &amp; Virtual IPs</p>
 <p>Boundgate supports two ways of configuring source NAT (SNAT). The mode is
-selected with the <strong>Central SNAT</strong> switch in the system operation settings.</p>
+selected with the <strong>Central SNAT</strong> switch in the system operation settings.
+Policy-based NAT is the default: the switch is off on a new installation.</p>
 <h2 id="nat-modes">NAT modes<a class="headerlink" href="#nat-modes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1192,23 +1238,90 @@ selected with the <strong>Central SNAT</strong> switch in the system operation s
 </thead>
 <tbody>
 <tr>
-<td>Central SNAT (default)</td>
+<td>Policy-based NAT (default)</td>
+<td>NAT settings on each <a href="../firewall-policy/">firewall policy</a></td>
+<td>Apply only when a policy uses the virtual IP as destination</td>
+</tr>
+<tr>
+<td>Central SNAT</td>
 <td>An ordered Central SNAT table, independent of firewall policies</td>
 <td>Apply on their own</td>
 </tr>
+</tbody>
+</table>
+<table>
+<thead>
 <tr>
-<td>Policy-based</td>
-<td>A NAT setting on each <a href="../firewall-policy/">firewall policy</a></td>
-<td>Apply only when a policy uses the virtual IP as destination</td>
+<th></th>
+<th>Policy-based NAT</th>
+<th>Central SNAT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policy editor</td>
+<td>NAT switch, NAT type, IP pool configuration and source port translation on ACCEPT policies</td>
+<td>A note links to the Central SNAT rules; NAT46 / NAT64 is the only NAT setting of a policy</td>
+</tr>
+<tr>
+<td>Policy list</td>
+<td><strong>NAT</strong> and <strong>IP Pool</strong> columns</td>
+<td>Optional <strong>NAT</strong> column with the matching Central SNAT rules</td>
+</tr>
+<tr>
+<td>Policy &amp; Objects menu</td>
+<td><strong>Virtual IPs</strong>; no Central SNAT entry</td>
+<td><strong>Central SNAT</strong> and <strong>DNAT &amp; Virtual IPs</strong></td>
+</tr>
+<tr>
+<td>Destination of a policy for a published server</td>
+<td>The virtual IP</td>
+<td>The server's internal address</td>
+</tr>
+<tr>
+<td>IP pools used by</td>
+<td>Firewall policies</td>
+<td>Central SNAT rules</td>
 </tr>
 </tbody>
 </table>
-<p>Central SNAT cannot be switched on while policies still use virtual IPs or IP
-pools; the affected policies are listed. Switching it off is always possible;
-the Central SNAT table is kept but not used.</p>
+<h2 id="policy-based-nat">Policy-based NAT<a class="headerlink" href="#policy-based-nat" title="Permanent link">&para;</a></h2>
+<p>Each ACCEPT policy carries its own source NAT settings under
+<strong>Firewall/Network Options</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NAT</td>
+<td>Translates the source address of the traffic the policy accepts. On for a new policy.</td>
+</tr>
+<tr>
+<td>NAT type</td>
+<td><strong>NAT</strong> (same IP version, NAT44 / NAT66), <strong>NAT46</strong> or <strong>NAT64</strong>.</td>
+</tr>
+<tr>
+<td>IP pool configuration</td>
+<td><strong>Use Outgoing Interface Address</strong> or <strong>Use Dynamic IP Pool</strong>. With a dynamic pool, one IPv4 and / or one IPv6 <a href="#ip-pools">IP pool</a> is selected.</td>
+</tr>
+<tr>
+<td>Source port translation</td>
+<td><strong>Always</strong> (random source port), <strong>When port conflicts</strong> (default) or <strong>Never</strong> (keep the source port).</td>
+</tr>
+</tbody>
+</table>
+<p>A virtual IP does nothing on its own in this mode. It is applied by the
+policies that use it as destination: such a policy matches the traffic to
+the public address and forwards it to the mapped address.</p>
 <h2 id="central-snat-rules">Central SNAT rules<a class="headerlink" href="#central-snat-rules" title="Permanent link">&para;</a></h2>
-<p>Rules are evaluated in order. Each rule matches incoming and outgoing
-interface, IP version, source, destination and service, and translates to:</p>
+<p>In Central SNAT mode, source NAT for accepted traffic comes from the rules
+under <strong>Policy &amp; Objects &gt; Central SNAT</strong>. Rules are evaluated in order. Each
+rule matches incoming and outgoing interface, IP version, source,
+destination and service, and translates to:</p>
 <ul>
 <li>the address of the outgoing interface,</li>
 <li>a specific IP address,</li>
@@ -1216,10 +1329,29 @@ interface, IP version, source, destination and service, and translates to:</p>
 <li>no translation (<strong>No NAT</strong>).</li>
 </ul>
 <p>Options: static port, logging.</p>
+<p>Traffic accepted by a policy that no Central SNAT rule matches leaves the
+firewall untranslated. Every enabled virtual IP applies on its own, and
+policies for a published server use the server's internal address as
+destination.</p>
+<h2 id="switching-the-mode">Switching the mode<a class="headerlink" href="#switching-the-mode" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>System &gt; Settings</strong>, section <strong>System Operation Settings</strong>.</li>
+<li>Switch <strong>Central SNAT</strong> on (Central SNAT mode) or off (policy-based NAT).</li>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+<p>Central SNAT cannot be switched on while policies still use virtual IPs or IP
+pools; the affected policies are listed. Switching it off is always possible:
+the Central SNAT table is kept but not used, and the Central SNAT page shows
+that the mode is off with a link to the setting. Policies created in Central
+SNAT mode have NAT switched off; switch it on for the policies whose traffic
+needs source NAT.</p>
+<p>A configuration that was running in Central SNAT mode keeps it after an
+upgrade.</p>
 <h2 id="ip-pools">IP pools<a class="headerlink" href="#ip-pools" title="Permanent link">&para;</a></h2>
 <p><strong>Policy &amp; Objects &gt; IP Pools</strong> defines address pools for source NAT:
 Overload, One-to-One and Fixed Port Range for IPv4; Overload and One-to-One
-(prefix translation) for IPv6.</p>
+(prefix translation) for IPv6. Pools are used by firewall policies in
+policy-based NAT mode and by Central SNAT rules in Central SNAT mode.</p>
 <h2 id="ipv6-translation">IPv6 translation<a class="headerlink" href="#ipv6-translation" title="Permanent link">&para;</a></h2>
 <p>NAT66, prefix translation, NAT64 (with DNS64) and NAT46 are supported. NAT64
 and NAT46 require shared forwarding to be switched off; the policy editor shows

@@ -573,7 +573,7 @@
   <span class="md-ellipsis">
     
   
-    Central SNAT
+    NAT
   
 
     
@@ -1152,23 +1152,18 @@
 
 <h1 id="boundgate-documentation">Boundgate documentation<a class="headerlink" href="#boundgate-documentation" title="Permanent link">&para;</a></h1>
 <p>Boundgate is a firewall operating system based on OPNsense. It organises the
-firewall around ordered policies between interfaces, a central source NAT
-table, security profiles attached to policies and a log view per session,
-while keeping the configuration format and packages of its upstream platform.</p>
-<div class="admonition info">
-<p class="admonition-title">Status</p>
-<p>No Boundgate release has been published yet. This documentation describes
-the 2026.12 series (platform 26.7) and is written ahead of the first
-release. Pages marked <em>coming soon</em> will be completed with that release.</p>
-</div>
+firewall around ordered policies between interfaces, with source NAT set on
+each policy (or, in the optional Central SNAT mode, in one central table),
+security profiles attached to policies and a log view per session, while
+keeping the configuration format and packages of its upstream platform.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="getting-started/install/">Install</a>: installer images and requirements.</li>
 <li><a href="guides/firewall-policy/">Firewall Policy</a>: how traffic through the
   firewall is allowed, denied and logged.</li>
-<li><a href="guides/central-snat/">Central SNAT</a> and
-  <a href="guides/local-in-policy/">Local-In Policy</a>: source NAT and traffic to the
-  firewall itself.</li>
+<li><a href="guides/central-snat/">NAT</a> and
+  <a href="guides/local-in-policy/">Local-In Policy</a>: NAT modes, source and
+  destination NAT, and traffic to the firewall itself.</li>
 <li><a href="monitoring-logs/">Monitoring &amp; Logs</a>: sessions, events and dashboards.</li>
 </ul>
 <h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
