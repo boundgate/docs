@@ -1,9 +1,9 @@
 site_name: Boundgate documentation
 site_url: https://docs.boundgate.org/
 site_description: User documentation for Boundgate, an open-source firewall operating system.
-repo_url: https://github.com/boundgate/docs
-repo_name: boundgate/docs
-edit_uri: edit/main/docs/
+repo_url: https://github.com/boundgate/core
+repo_name: boundgate/core
+edit_uri: https://github.com/boundgate/docs/edit/main/docs/
 copyright: >-
   Documentation text licensed under
   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
@@ -57,6 +57,16 @@ extra:
     provider: mike
     default: latest
   generator: false
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://boundgate.org
+      name: Website
+    - icon: fontawesome/solid/box
+      link: https://pkg.boundgate.org
+      name: Package repository
+    - icon: fontawesome/brands/github
+      link: https://github.com/boundgate/core
+      name: Source
 
 markdown_extensions:
   - admonition
@@ -98,3 +108,4 @@ nav:
   - Monitoring & Logs: monitoring-logs.md
   - Release notes: release-notes/index.md
   - About: about.md
+  - Website: https://boundgate.org
