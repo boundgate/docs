@@ -15,7 +15,10 @@ the phase 2 selectors, traffic and uptime, and for dial-up tunnels the
 connected users. The columns, summary cards and actions are described in
 [VPN monitors and VPN Map](../monitors.md#ipsec-monitor).
 
-![Dashboard > IPsec Monitor with a site-to-site tunnel and a connected user](../../../assets/screenshots/ipsec/ipsec-monitor.png)
+<figure markdown="span">
+  ![Dashboard > IPsec Monitor with a site-to-site tunnel and a connected user](../../../assets/screenshots/ipsec/ipsec-monitor.png)
+  <figcaption markdown="span">**Dashboard > IPsec Monitor**: *Branch-Office* up, and *Remote-Access* expanded with the connected user *alice*</figcaption>
+</figure>
 
 For troubleshooting, three parts of the monitor are the most useful:
 

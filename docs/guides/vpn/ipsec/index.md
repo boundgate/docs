@@ -360,7 +360,10 @@ public addresses behind a tunnel are not among them.
 **VPN > IPsec Tunnels** lists all tunnels, grouped by type: custom
 (site-to-site) tunnels and dial-up tunnels.
 
-![VPN > IPsec Tunnels](../../../assets/screenshots/ipsec/tunnels-list.png)
+<figure markdown="span">
+  ![VPN > IPsec Tunnels: the tunnel list](../../../assets/screenshots/ipsec/tunnels-list.png)
+  <figcaption markdown="span">**VPN > IPsec Tunnels**: the site-to-site tunnel *Branch-Office* (group Custom) and the dial-up tunnel *Remote-Access* with one connected user</figcaption>
+</figure>
 
 | Column | Content |
 |---|---|

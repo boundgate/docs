@@ -162,7 +162,10 @@ Go to **VPN > IPsec Tunnels**, click **Create New**, enter the name (for
 example *Remote-Access*) and choose **Dialup User** as **Remote Gateway**.
 The Network section then offers the client settings.
 
-![Dial-up tunnel Remote-Access: network settings](../../../assets/screenshots/ipsec/dialup-network.png)
+<figure markdown="span">
+  ![Tunnel editor of Remote-Access: Network section](../../../assets/screenshots/ipsec/dialup-network.png)
+  <figcaption markdown="span">**VPN > IPsec Tunnels**, editor of the dial-up tunnel *Remote-Access*: the **Network** section with client address ranges, DNS and accessible networks</figcaption>
+</figure>
 
 | Field | Description |
 |---|---|
@@ -189,7 +192,10 @@ interface), per IP version of the client address ranges.
 
 ### 3. Authentication
 
-![Dial-up tunnel: authentication with EAP and user group](../../../assets/screenshots/ipsec/dialup-authentication.png)
+<figure markdown="span">
+  ![Tunnel editor of Remote-Access: Authentication section](../../../assets/screenshots/ipsec/dialup-authentication.png)
+  <figcaption markdown="span">Editor of *Remote-Access*, continued: the **Authentication** section with EAP and the user group *Staff*</figcaption>
+</figure>
 
 | Field | Description |
 |---|---|
@@ -389,7 +395,10 @@ When a user has connected:
   (for example *EAP · Local*), tunnel address, public address, traffic and
   uptime. **Disconnect** ends a user's session.
 
-![Dashboard > IPsec Monitor with a site-to-site tunnel and a connected user](../../../assets/screenshots/ipsec/ipsec-monitor.png)
+<figure markdown="span">
+  ![Dashboard > IPsec Monitor with a site-to-site tunnel and a connected user](../../../assets/screenshots/ipsec/ipsec-monitor.png)
+  <figcaption markdown="span">**Dashboard > IPsec Monitor**: *Branch-Office* up, and *Remote-Access* expanded with the connected user *alice*</figcaption>
+</figure>
 
 - **Dashboard > Firewall User Monitor** lists the user with the tunnel
   address, so policies with users or groups as source match the user's
