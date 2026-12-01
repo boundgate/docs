@@ -1768,10 +1768,10 @@ Geo Blocking, SSL Inspection) and choose flow-based or proxy-based
 inspection. Logging is set per policy: an ACCEPT policy can log all sessions
 or security events only, a DENY policy logs the traffic it blocks.</p>
 <h2 id="the-policy-list">The policy list<a class="headerlink" href="#the-policy-list" title="Permanent link">&para;</a></h2>
-<p><img alt="Firewall Policy list in Interface Pair View" src="../../assets/screenshots/firewall-policy/policy-list.png" /></p>
+<p><img alt="Firewall Policy list grouped by interface pair" src="../../assets/screenshots/firewall-policy/policy-list.png" /></p>
 <p>The list has two views, selected with the view button next to <strong>Export</strong>:</p>
 <ul>
-<li><strong>Interface Pair View</strong> groups the policies under a heading per
+<li><strong>Grouped by Interface Pair</strong> puts the policies under a heading per
   incoming and outgoing interface pair, for example
   <em>Internal → port4 (DMZ)</em>. The number after the heading is the number of
   policies in the group. Within a group, policies keep their global order.</li>
@@ -2208,14 +2208,15 @@ office</em> (Branch-Office → Internal and port4 (DMZ)). See
 <li><strong>Logs:</strong> <strong>Show matching logs</strong> in the context menu or <strong>View matching
   logs</strong> in the editor opens <strong>Log &amp; Report &gt; Forward Traffic</strong> with the
   sessions the policy handled.</li>
-<li><strong>Policy match:</strong> the <strong>Policy match</strong> button above the list opens a tool
-  that finds the policy a given connection would match. Enter the incoming
-  interface, protocol, source, destination and, if needed, ports; the
-  outgoing interface is taken from the routing table unless it is set. The
-  result names the matching policy and lists every policy above it with the
-  reason it did not match. <strong>Show in list</strong> jumps to the policy.</li>
+<li><strong>Policy match:</strong> the <strong>Policy match</strong> button above the list opens the
+  <strong>Policy Test</strong>, which finds the policy a given connection would match.
+  Enter the incoming interface, protocol, source, destination and, if
+  needed, ports; the outgoing interface is taken from the routing table
+  unless it is set. The result names the matching policy and lists every
+  policy above it with the reason it did not match. <strong>Show in list</strong> jumps
+  to the policy.</li>
 </ul>
-<p><img alt="Policy match tool with a connection that only the Implicit Deny matches" src="../../assets/screenshots/firewall-policy/policy-match.png" /></p>
+<p><img alt="Policy Test with a connection that only the Implicit Deny matches" src="../../assets/screenshots/firewall-policy/policy-match.png" /></p>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Policies apply to traffic through the firewall only. Traffic to the
