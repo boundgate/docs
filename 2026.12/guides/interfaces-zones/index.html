@@ -769,6 +769,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ip-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP versions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IP versions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-only-with-ipv4-destinations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 only with IPv4 destinations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-only-preferred-dhcp-option-108" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6-only preferred (DHCP option 108)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#create-a-vlan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1983,6 +2022,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ip-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IP versions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IP versions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-only-with-ipv4-destinations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 only with IPv4 destinations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-only-preferred-dhcp-option-108" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6-only preferred (DHCP option 108)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#create-a-vlan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2324,6 +2402,14 @@ configured as <a href="../local-in-policy/">Local-In Policy</a>.</p>
 <td>Validity of a lease in seconds.</td>
 </tr>
 <tr>
+<td>IPv6-only preferred</td>
+<td>Sends DHCP option 108 (RFC 8925) to clients that ask for it; see <a href="#ipv6-only-preferred-dhcp-option-108">IPv6-only preferred</a>.</td>
+</tr>
+<tr>
+<td>IPv6-only wait time (s)</td>
+<td>How long such a client stays without IPv4 before it asks again, 300 to 86400 seconds (default 1800).</td>
+</tr>
+<tr>
 <td>Client Address Rules</td>
 <td>Fixed addresses for known clients. <strong>Add from Current Leases</strong> creates a rule from a current lease. The implicit last rule assigns addresses from the range to unknown clients.</td>
 </tr>
@@ -2405,6 +2491,61 @@ list and the router advertisement priority, interval, lifetime and MTU.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="ip-versions">IP versions<a class="headerlink" href="#ip-versions" title="Permanent link">&para;</a></h2>
+<p><strong>Menu:</strong> System &gt; Settings, section <strong>System Operation Settings</strong></p>
+<p><img alt="IP versions in System &gt; Settings" src="../../assets/screenshots/interfaces-zones/ip-versions.png" /></p>
+<p>The firewall runs IPv4 and IPv6 side by side. <strong>IP versions</strong> turns one of
+them off for the whole firewall; interfaces listed under <strong>Keep for the
+firewall itself</strong> keep the turned off version for the firewall's own traffic.
+The fields are described in <a href="../system/settings/#ip-versions">Settings</a>.</p>
+<p>The turned off version:</p>
+<ul>
+<li>is dropped before any policy, in both directions. On a kept interface,
+  traffic to and from the firewall itself passes; traffic of that version is
+  never forwarded, also not between two kept interfaces;</li>
+<li>gets no addresses on the interfaces, except on the kept ones. The address
+  settings stay and are configured again when the version is turned back on;</li>
+<li>is not served by DHCP, DHCPv6 or router advertisements. The DHCP settings
+  of the interfaces stay;</li>
+<li>is not negotiated by IPsec tunnels (client address pools and traffic
+  selectors of that version are left out). In WireGuard and OpenVPN tunnels
+  its traffic is dropped;</li>
+<li>is hidden on the configuration pages: sections of that version show a note
+  instead of their settings, and the policy editor offers only what applies;</li>
+<li>can not be used in new address objects, virtual IPs and IP pools. An IPv4
+  pool for NAT64 is still accepted with IPv6 only.</li>
+</ul>
+<p>Existing policies and objects of that version are kept unchanged and apply
+again when the version is turned back on.</p>
+<p>A change is refused when it would end the current web session (turning off
+the IP version the session uses, unless the interface it arrives on is kept)
+or leave an interface with administrative access without any access. Every
+change is applied with a 60 second rollback, see
+<a href="../system/settings/#ip-versions">Settings</a>.</p>
+<h3 id="ipv6-only-with-ipv4-destinations">IPv6 only with IPv4 destinations<a class="headerlink" href="#ipv6-only-with-ipv4-destinations" title="Permanent link">&para;</a></h3>
+<p>Clients on IPv6-only networks reach servers that only have IPv4 through NAT64
+and DNS64:</p>
+<ol>
+<li>In <a href="../firewall-policy/">Firewall Policy</a>, create an ACCEPT policy from the
+   internal interfaces to the internet uplink with <strong>NAT64</strong> (NAT46 / NAT64 in
+   Central SNAT mode, NAT type with policy-based NAT). The settings page shows
+   how many NAT64 policies exist.</li>
+<li>In <strong>System &gt; Settings</strong>, select <strong>IPv6 only</strong>, add the internet uplink to
+   <strong>Keep for the firewall itself</strong> (NAT64 leaves through its IPv4 address) and
+   switch <strong>DNS64</strong> on. Add the management interface as well while
+   administrators still connect over IPv4.</li>
+<li>The clients use the firewall as DNS server (the default of the DHCPv6 and
+   router advertisement settings).</li>
+</ol>
+<h3 id="ipv6-only-preferred-dhcp-option-108">IPv6-only preferred (DHCP option 108)<a class="headerlink" href="#ipv6-only-preferred-dhcp-option-108" title="Permanent link">&para;</a></h3>
+<p><strong>IPv6-only preferred</strong> in the DHCP Server section of an interface is a
+middle ground for networks that still have IPv4 clients. The firewall sends
+DHCP option 108 to clients that ask for it. Devices that can work with IPv6
+alone, translating their remaining IPv4 traffic themselves (464XLAT), then
+give up their IPv4 address and use IPv6 with NAT64; all other devices still
+get an IPv4 address from the same DHCP server. The network needs IPv6, a
+NAT64 policy and DNS64. The option is independent of the IP versions setting
+and is available while IPv4 is on.</p>
 <h2 id="create-a-vlan">Create a VLAN<a class="headerlink" href="#create-a-vlan" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Go to <strong>Network &gt; Interfaces</strong> and choose <strong>Create New &gt; VLAN</strong>.</li>
