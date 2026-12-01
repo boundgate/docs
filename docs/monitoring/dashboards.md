@@ -110,4 +110,4 @@ it the page says that there is no log database yet.
 
 - [Monitors](monitors.md)
 - [Logs and reports](logs.md)
-- VPN monitors and map
+- [VPN monitors and VPN Map](../guides/vpn/monitors.md)

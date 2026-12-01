@@ -50,7 +50,7 @@ the source *IPsec* and the method *EAP (Local)*.
 The selected identifications end at once: their next request asks for a
 sign-in again (captive portal), and user-based policies no longer match their
 addresses. For VPN users, the tunnel session is ended on the VPN's own monitor
-(VPN monitors and map).
+([VPN monitors and VPN Map](../guides/vpn/monitors.md)).
 
 Deauthenticate needs Read/Write on User & Authentication in the
 administrator's profile; administrators with Read see the list only.

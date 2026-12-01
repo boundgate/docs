@@ -13,7 +13,7 @@ Other monitors have their own pages:
 - [Firewall User Monitor](firewall-user-monitor.md) and
   [Detected Devices](detected-devices.md);
 - IPsec, OpenVPN and WireGuard monitors and the VPN map:
-  VPN monitors and map.
+  [VPN monitors and VPN Map](../guides/vpn/monitors.md).
 
 Lists on the monitors share the same tools: a search field, column choice,
 grouping views and **Export** as CSV.

@@ -100,6 +100,7 @@ nav:
           - IPsec: guides/vpn/ipsec.md
           - WireGuard: guides/vpn/wireguard.md
           - OpenVPN: guides/vpn/openvpn.md
+          - VPN Monitors & Map: guides/vpn/monitors.md
       - Users & Authentication: guides/users-authentication.md
       - Captive Portal: guides/captive-portal.md
       - Security Profiles:
