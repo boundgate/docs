@@ -83,7 +83,7 @@ hold one or more of the following:
 For an interface or a tunnel, the outgoing interface is the one the routing
 table selects for the destination. When the outgoing interface is an SD-WAN
 zone, accepted traffic is sent through the SD-WAN members as the
-[SD-WAN rules](sd-wan.md#the-sd-wan-rules-tab) decide;
+[SD-WAN rules](sd-wan.md#sd-wan-rules) decide;
 [policy routes](routing.md#policy-routes) are evaluated before them. Put policies whose traffic must take
 another path, such as a VPN tunnel, above a general policy to the SD-WAN
 zone.
