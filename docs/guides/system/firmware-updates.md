@@ -77,7 +77,7 @@ update scheduler keeps current, with its status, version, last and next
 update and source; **Update now** updates selected items. The schedule, the
 notifications and the keys of sources that need an account are on **Update
 Settings > Security & data updates** and **Sources and keys**. Both are
-described in Security updates.
+described in [Security updates](../security-profiles/security-updates.md).
 
 ## Update Settings
 
