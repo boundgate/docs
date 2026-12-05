@@ -89,3 +89,26 @@ jobs:
           git fetch origin gh-pages --depth=1 || true
           mike deploy --push --update-aliases "$version" "$DOCS_ALIAS"
           mike set-default --push "$DOCS_ALIAS"
+      - name: Sitemap index and robots.txt at the site root
+        run: |
+          git fetch origin gh-pages --depth=1
+          git worktree add /tmp/pages origin/gh-pages
+          cd /tmp/pages
+          python3 - <<'PY'
+          import json
+          versions = [v["version"] for v in json.load(open("versions.json"))]
+          base = "https://docs.boundgate.org"
+          with open("sitemap.xml", "w") as f:
+              f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+              f.write('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+              for v in versions:
+                  f.write("  <sitemap><loc>%s/%s/sitemap.xml</loc></sitemap>\n" % (base, v))
+              f.write("</sitemapindex>\n")
+          with open("robots.txt", "w") as f:
+              f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % base)
+          PY
+          git add sitemap.xml robots.txt
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Sitemap index and robots.txt"
+            git push origin HEAD:gh-pages
+          fi
