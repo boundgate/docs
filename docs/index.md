@@ -1,7 +1,7 @@
 # Boundgate documentation
 
-Boundgate is a firewall operating system based on OPNsense. It organises the
-firewall around ordered policies between interfaces, with source NAT set on
+Boundgate is a free and open-source NGFW (next-generation firewall) based on
+OPNsense. It organises the firewall around ordered policies between interfaces, with source NAT set on
 each policy (or, in the optional Central SNAT mode, in one central table),
 security profiles attached to policies and a log view per session, while
 keeping the configuration format and packages of its upstream platform.

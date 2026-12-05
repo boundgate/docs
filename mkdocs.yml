@@ -1,8 +1,8 @@
 site_name: Boundgate documentation
 site_url: https://docs.boundgate.org/
 site_description: >-
-  Documentation for Boundgate, the free and open source next-generation
-  firewall: installation, firewall policies, security profiles, SD-WAN, VPN
+  Documentation for Boundgate, the free and open-source NGFW (next-generation
+  firewall): installation, firewall policies, security profiles, SD-WAN, VPN
   and administration.
 repo_url: https://github.com/boundgate/core
 repo_name: boundgate/core
