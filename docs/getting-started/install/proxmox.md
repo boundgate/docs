@@ -123,7 +123,7 @@ addresses, followed by the console menu.
 From a computer or virtual machine on the LAN bridge, open `https://`
 followed by the LAN address shown on the console and sign in as `root`:
 with the password `boundgate` (disk import) or the password set in the
-installer (ISO install). The setup wizard opens; see
+installer (ISO install). The [setup wizard](../setup-wizard.md) opens; see also
 [After the installation](index.md#after-the-installation).
 
 ## Limits

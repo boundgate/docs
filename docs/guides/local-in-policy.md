@@ -36,9 +36,11 @@ workstation followed by a DENY policy for everyone else. A service that is
 not ticked in the Administrative Access stays closed whatever the policies
 say.
 
-The Administrative Access is enforced while **Enable Local-In policy** is on
-(Settings tab). While it is off, the page shows that the policies are not
-enforced, and traffic to the firewall is handled by the system's own rules.
+Local-In policy is always active; there is no setting to switch it off and
+no separate anti-lockout rule. Management access comes only from the
+Administrative Access of each interface. On a new installation the LAN
+interface has HTTPS, HTTP, SSH and PING ticked for IPv4 and IPv6, so the
+firewall can be managed from the LAN from the first sign-in.
 
 ### Evaluation order
 
@@ -58,8 +60,6 @@ decides ends the evaluation:
    firewall offers (see [Implicit services](#implicit-services)).
 8. **Implicit Deny**.
 
-Steps 1 and 2 apply also while the Local-In policies are switched off.
-
 ### Implicit services
 
 The firewall opens the services it needs for its own configuration. They are
@@ -68,7 +68,7 @@ column), service, port and protocol:
 
 | Group | Entries |
 |---|---|
-| Implicit - Admin | The Administrative Access of each interface (one row per service and IP version); a row *Anti-lockout: admin ports not ticked* where a management port is blocked because it is not ticked in the interface's Administrative Access |
+| Implicit - Admin | The Administrative Access of each interface (one row per service and IP version). A management service that is not ticked on an interface has no row and is closed there. |
 | Implicit - Network provided | DHCP and DHCPv6 (server on interfaces with a DHCP server, client on interfaces that get their address by DHCP), DNS and NTP where the firewall serves them, IPv6 neighbour and router discovery |
 | Implicit - Other | System protections, DHCP relay, DNS over TLS / HTTPS listeners of **Network > DNS Servers**, VPN listeners (IKE and ESP of IPsec tunnels, OpenVPN servers, WireGuard interfaces), certificate validation for ACME HTTP-01 while a certificate is requested, high availability (CARP, state synchronisation), traffic redirected to local services |
 | Implicit - Default | The implicit deny |
@@ -133,10 +133,6 @@ firewall was changed, a banner offers **Use ADMIN-HTTPS / ADMIN-SSH**: the
 built-in services *ADMIN-HTTPS*, *ADMIN-HTTP*, *ADMIN-SSH* and *ADMIN-SNMP*
 always follow the configured management ports.
 
-The **Takeover report** band lists how the firewall rules of an earlier
-configuration were converted to Local-In and firewall policies when the
-product was installed.
-
 ## Create a Local-In policy
 
 1. Go to **Policy & Objects > Local-In Policy**.
@@ -182,7 +178,6 @@ firewall. **Save** applies them with the same rollback timer.
 
 | Field | Description |
 |---|---|
-| Enable Local-In policy | Switches the Local-In policies and the enforcement of the Administrative Access on. Before switching it on, a warning shows that traffic no policy, Administrative Access entry or system service accepts will be blocked. |
 | Implicit deny | **System** or **Strict**, see [Implicit deny](#implicit-deny). |
 | Log implicit deny | Logs traffic blocked by the implicit deny. Keep it on when scan protection is used: the detection reads these log entries. |
 
@@ -190,7 +185,7 @@ firewall. **Save** applies them with the same rollback timer.
 
 Geo Blocking on this tab blocks connections to the firewall from the
 countries of a profile: VPN listeners, administrative access and every other
-service, before the Local-In policies and also while they are switched off.
+service, before the Local-In policies.
 The profile itself is defined under **Security Profiles > Geo Blocking**.
 
 | Field | Description |

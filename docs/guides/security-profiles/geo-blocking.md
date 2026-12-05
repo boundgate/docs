@@ -63,8 +63,7 @@ address only.
 ### Traffic to the firewall
 
 The Local-In setting is evaluated before the Local-In policies and the
-firewall policies, and it works also while the Local-In policies are
-switched off. It covers everything addressed to the firewall on the selected
+firewall policies. It covers everything addressed to the firewall on the selected
 interfaces: IPsec, OpenVPN and WireGuard listeners, the web interface, SSH,
 DNS, NTP and ping. A VPN client in a blocked country is dropped before it can
 authenticate. Optionally, connections the firewall opens itself towards

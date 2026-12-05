@@ -1,7 +1,12 @@
 # Backup and restore
 
-**Menus:** User menu (header) > Configuration > Backup / Restore; User menu >
-Configuration > Revisions
+**Menu:** User menu > Configuration > Backup, Restore and Revisions
+
+Backup & Restore and Revisions have no entry in the sidebar. They are
+opened from the user menu: click your user name at the top right of the
+page and choose **Configuration**, then **Backup**, **Restore** or
+**Revisions**. **Backup** and **Restore** open the tabs of the same page,
+**Backup & Restore**.
 
 The whole configuration of the firewall is one XML file: interfaces, policies,
 objects, VPNs, users, certificates with their keys, and the settings of every
@@ -18,7 +23,7 @@ Backup, restore and revisions are available to administrators with the
 
 Every saved change creates a revision with the time, the administrator, the
 address it came from and the page or API endpoint that made it. The number of
-revisions kept is set by **Backup Count**. Revisions stay on the firewall: a
+revisions kept is set under **Revision settings** on the Revisions page. Revisions stay on the firewall: a
 failed disk or a factory reset removes them, so download backups as well.
 
 ### What a backup contains
@@ -26,7 +31,7 @@ failed disk or a factory reset removes them, so download backups as well.
 The backup file contains the complete configuration, including password
 hashes, private keys of certificates, pre-shared keys and API key hashes.
 Encrypt the file or store it as securely as the firewall itself. Optionally it
-also contains the history data of the system graphs (RRD data).
+also contains the history data of the monitoring graphs (RRD data).
 
 Logs, the traffic log database and downloaded security data are not part of
 the configuration; the firewall downloads the security data again after a
@@ -34,70 +39,79 @@ restore.
 
 ## Download a backup
 
-1. Open the user menu (your user name at the top right) and choose
-   **Configuration > Backup / Restore**.
-2. Under **Download**, choose the options:
+1. Open the user menu and choose **Configuration > Backup**.
+2. Under **Backup System Configuration**, choose the options:
 
    | Field | Description |
    |---|---|
-   | Do not backup RRD data | Leave the graph history out; the file is much smaller. |
-   | Encrypt this configuration file | Encrypt the file with a **Password**, entered twice. The same password is needed to restore it. |
+   | Encryption | Encrypts the file with a **Password** (AES-256), entered twice in **Password** and **Confirm password**. The password is needed to restore the file; it cannot be recovered. |
+   | Include monitoring graph data | Adds the history of the system monitoring graphs (RRD data). The file gets larger. |
 
-3. Click **Download configuration**. The file name contains the host name and
-   the time.
+3. Click **Download**. The file name contains the host name and the time.
 
 The firmware update dialog also offers a backup download before an update;
 see [Firmware and updates](firmware-updates.md#updates).
 
-### Backup Count
+### Remote Backup
 
-**Backup Count** sets how many earlier configurations the local history keeps.
-The page shows the space the history uses; larger values use more disk space.
+When a backup provider package is installed, the **Remote Backup** tab
+holds its settings, for example the destination and the schedule.
+**Save and test** saves them and runs a backup; the page reports how many
+files the destination holds.
 
 ## Restore a backup
 
 Restoring replaces configuration on the running firewall. Plan a maintenance
-window: services restart, and with **All** the firewall should be rebooted.
+window: services restart, and after a restore of the whole configuration the
+firewall should be rebooted.
 
-1. Open **Configuration > Backup / Restore**.
-2. Under **Restore**, select the **Restore areas**: **All (recommended)**, or
-   only some areas, for example *Firewall Policies*, *Certificates and
-   Authorities* or *IPsec*. Restoring single areas copies only those parts of
-   the file into the running configuration.
-3. Choose the options:
+1. Open the user menu and choose **Configuration > Restore**.
+2. Under **Restore System Configuration**, choose the **File** with
+   **Upload**. For an encrypted file, enter its **Password**.
+3. Choose what to restore: **Whole configuration** (recommended) or
+   **Selected areas**, then pick the **Areas**, for example *Firewall
+   Policies*, *Certificates and Authorities* or *IPsec*. Only these parts of
+   the file replace the current configuration; objects they refer to
+   (interfaces, addresses, certificates) are not restored with them.
+4. Choose the options:
 
    | Field | Description |
    |---|---|
-   | Reboot after a successful restore | Restart the firewall when the restore is done. Recommended for a full restore. |
-   | Exclude console settings from import | Keep this firewall's serial console settings. Useful when the file comes from other hardware. |
-   | Flush (full) local configuration history | Delete the local revisions after the restore. |
-   | Configuration file is encrypted | The file was downloaded encrypted; enter its password. |
+   | Keep console settings | Keeps this firewall's console settings (serial or video console, speed) instead of the ones in the file. Useful when the file comes from other hardware. |
+   | Clear revision history | Removes the configuration revisions of this firewall after the restore. |
+   | Reboot after restore | Restarts the firewall so every service runs with the restored configuration. |
 
-4. Select the file and click **Restore configuration**.
+5. Click **Restore** and confirm.
 
-A full restore on other hardware needs the interface names of the
-configuration (for example the ports and VLAN parents) to exist on the new
-hardware; otherwise assign the interfaces on the console after the restore.
+When the interfaces of the file do not match the ports of this firewall, the
+page says so: assign them on **Network > Interfaces** before rebooting.
 Plugins listed in the configuration but missing on the new firewall are
 offered for installation on
 [Firmware & Updates > Firmware > Plugins](firmware-updates.md#plugins).
 
 ## Compare and undo changes (Revisions)
 
-Open the user menu and choose **Configuration > Revisions**.
+Open the user menu and choose **Configuration > Revisions**. The list shows
+the **Running configuration** at the top and the earlier revisions with
+**Revision** number, **Date**, **Administrator** (with the address),
+**Description** (the page or API endpoint that made the change) and
+**Size**.
 
-1. Select two revisions in **Backups (compare)**. Each entry shows the time,
-   the administrator with the address, and what made the change (a page or an
-   API endpoint).
-2. **Changes between selected versions** shows the difference between the two
-   files, removed lines in red and added lines in green.
-3. The buttons under the selection act on the first selected revision:
-   **Revert** makes it the running configuration again, **Remove** deletes it
-   from the history, and **Download** saves it as a file.
+| Button | Action |
+|---|---|
+| Details | The changes made by the selected revision, compared with the revision before it. |
+| Diff | Compares two selected revisions, or one revision with the running configuration; removed lines in red, added lines in green. |
+| Revert | Makes the selected revision the running configuration. **Reboot now to apply it to every service** is ticked by default. |
+| Download | Saves the selected revision as a file. |
+| Delete | Removes the selected revisions from the history. |
 
 Reverting restores the whole configuration of that revision; changes made
-after it are undone. The revert itself becomes a new revision, so it can be
-undone the same way.
+after it are undone. The configuration that was running stays available as
+a revision, so the revert can be undone the same way.
+
+The gear button of the list opens **Revision settings**: **Revisions kept**
+is the number of earlier configurations kept on the firewall (the oldest
+are removed first), and **Disk space used** shows the space they take.
 
 ## Example
 
@@ -106,7 +120,7 @@ Before changing the policies of the demo firewall:
 1. Download a backup with **Encrypt this configuration file** and a password.
 2. Make the change, for example a new firewall policy.
 3. Open **Revisions**: the latest entry names your user, your address and the
-   policy API endpoint. Compare it with the previous one to see the new
+   policy API endpoint. Select it and click **Details** to see the new
    policy in the configuration.
 4. To undo, select the previous revision and click **Revert**.
 
@@ -120,7 +134,7 @@ Before changing the policies of the demo firewall:
 
 ## Limitations
 
-- A restore of single areas does not reboot or reassign interfaces; restore
+- A restore of selected areas does not reassign interfaces; restore
   *Interfaces* together with the objects that use them.
 - Revisions are local to the firewall and are lost with its disk.
 - Downloaded security data (signatures, lists, databases) is not part of the
@@ -130,5 +144,3 @@ Before changing the policies of the demo firewall:
 
 - [Firmware and updates](firmware-updates.md)
 - [Administrators and admin profiles](administrators.md)
-- [High Availability](high-availability.md): configuration synchronisation to
-  a second firewall

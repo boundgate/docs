@@ -110,7 +110,8 @@ followed by the console menu.
 From a computer or virtual machine on the LAN bridge, open `https://`
 followed by the LAN address shown on the console and sign in as `root` with
 the password `boundgate` (or the password set in the installer). The setup
-wizard opens; see [After the installation](index.md#after-the-installation).
+wizard opens (see [Setup wizard](../setup-wizard.md) and
+[After the installation](index.md#after-the-installation)).
 
 ## Limits
 

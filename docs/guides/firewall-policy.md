@@ -31,6 +31,10 @@ A connection that matches no policy is dropped by the **Implicit Deny** entry
 at the end of the list. Replies belonging to an accepted connection are
 passed automatically and need no policy of their own.
 
+A new installation starts with no forward policies, only the Implicit Deny,
+and the policy engine is always on: no traffic passes through the firewall
+until a policy accepts it.
+
 ### How a new connection is evaluated
 
 ```mermaid

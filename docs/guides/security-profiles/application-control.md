@@ -221,7 +221,7 @@ overrides take precedence over categories.
 ## Verification
 
 - **Status:** the profile list shows the instance state. An instance is
-  shared with the IPS and certificate inspection profiles of the same
+  shared with the IPS and SSL/SSH inspection profiles of the same
   policies; see **Security Profiles > Intrusion Prevention**, tab
   **Inspection Instances**.
 - **Events:** **Log & Report > Security** (view *Application Control*) lists
@@ -264,6 +264,6 @@ overrides take precedence over categories.
 
 - [Security Profiles](index.md)
 - [Intrusion Prevention](intrusion-prevention.md)
-- [SSL/SSH and certificate inspection](ssl-inspection.md)
+- [SSL/SSH Inspection](ssl-inspection.md)
 - [Internet Service Database](internet-service-database.md)
 - [Firewall Policy](../firewall-policy.md)

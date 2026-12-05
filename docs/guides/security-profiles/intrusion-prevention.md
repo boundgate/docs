@@ -74,7 +74,8 @@ the proxy.
 Inspection runs in separate engine processes called **inspection
 instances**. The firewall starts one instance for every combination of
 flow-based profiles that policies use together: the IPS profile, the
-certificate inspection profile, the application control profile and the
+SSL/SSH inspection profile (certificate inspection), the application control
+profile and the
 flow-based web filter, AntiVirus and File Filter profiles of the same policy.
 Two policies with the same combination share an instance; a policy with a
 different combination gets its own.
@@ -316,7 +317,8 @@ signatures for false positives, then change the actions to **Block**.
   chosen per profile.
 - Encrypted content (HTTPS, other TLS) is not visible to flow-based
   inspection. Server names and, up to TLS 1.2, certificates are: combine the
-  IPS profile with a certificate inspection profile, or use a proxy-based
+  IPS profile with an SSL/SSH inspection profile that uses certificate
+  inspection, or use a proxy-based
   policy with full SSL inspection to inspect decrypted web traffic.
 - Blocked connections receive no block page, except decrypted web requests
   in a proxy-based policy.
@@ -330,7 +332,7 @@ signatures for false positives, then change the actions to **Block**.
 ## Related
 
 - [Security Profiles](index.md)
-- [SSL/SSH and certificate inspection](ssl-inspection.md)
+- [SSL/SSH Inspection](ssl-inspection.md)
 - [Application Control](application-control.md)
 - [Firewall Policy](../firewall-policy.md)
 - [Security updates](security-updates.md)

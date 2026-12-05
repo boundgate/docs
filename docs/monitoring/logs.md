@@ -158,23 +158,61 @@ narrowed to an interface, a policy or a user.
 
 ## Settings
 
-**Log & Report > Settings** controls what is recorded.
+**Log & Report > Settings** controls what is recorded, how long it is kept
+and which servers receive the log messages. **Show advanced options**
+reveals the fields marked *advanced*. **Apply** saves the page; changes to
+the remote syslog servers apply right away.
 
 ![Log & Report > Settings](../assets/screenshots/monitoring/log-settings.png)
 
+### Session Logging
+
 | Field | Description |
 |---|---|
-| Enable session logging | Record one entry per session. Policies need logging turned on to record the start of their sessions. |
-| Keep logs (days) | Records older than this are removed every hour. Default 30, up to 3650. |
-| Maximum database size (MB) | When the database grows beyond this size, the oldest records are removed first. Default 1024. |
-| Flow export port | Advanced mode. Local UDP port of the internal session end records (default 2056); change it only when another service uses the port. |
-| Log local traffic | Also record sessions to and from the firewall itself (Local Traffic). |
-| Record sessions without start log | Record sessions of rules without logging from their end record only; these records have no policy name. |
-| Collect events | Record the system, router, VPN, SD-WAN, user and HA events (Events). |
-| Record debug events | Advanced mode. Also record routine lines as Debug events. |
-| Use DNS lookups | Add destination host names from the DNS service, and record DNS block list hits as security events. |
-| Use intrusion detection | Record intrusion prevention alerts as security events, and add applications and TLS server names to the sessions. |
-| Resolve countries | Add the country of public addresses, from the GeoIP database. |
+| Session logging | One record per session in Forward Traffic and Local Traffic: the start from the policy log (policy, interfaces, action), the end from the flow export (bytes, packets, duration, NAT). Only policies with logging on record their start. On by default. |
+| Local traffic logging | Also record sessions to and from the firewall itself (Local Traffic). On by default. |
+| Sessions without start log | Also record the sessions of policies without logging, from their end record only; these records have no policy name. On by default. |
+| Event logging | Record the system, router, VPN, SD-WAN, user and HA events (Events). |
+| Debug events | Advanced. Also record the routine lines the events leave out as Debug events; they are shown only when filtering on the type Debug. |
+| Flow export port | Advanced. Local UDP port (on 127.0.0.1) of the internal session end records, default 2056; change it only when another service uses the port. |
+
+### Local Logs
+
+| Field | Description |
+|---|---|
+| Keep session logs (days) | Sessions, security events and events older than this are removed every hour. Default 30, 1 to 3650. |
+| Session log size limit (MB) | When the session log database grows beyond this size, the oldest records are removed first. Default 1024. |
+| Keep system logs (days) | System log files (one per day and service) older than this are removed every night. |
+| System log file size limit (MB) | Advanced. A system log file larger than this is rotated early. Empty: no limit. |
+
+### Remote Syslog Servers
+
+The firewall sends its system log messages to these servers as they are
+written. The list shows each server with its address and port, protocol,
+log types, minimum severity and status; **Add Syslog Server** creates one.
+Without a server, log messages are kept on the firewall only.
+
+| Field | Description |
+|---|---|
+| Status | **Enabled** or **Disabled**. |
+| Name | Description of the server. |
+| Server | IP address or host name. |
+| Protocol | **UDP**, **TCP** or **TLS**. |
+| IP version | **IPv4** or **IPv6**. |
+| Port | Destination port, default 514. |
+| Client certificate | TLS only, optional: a certificate from System > Certificates for servers that require TLS client authentication. |
+| Log types | **All**: every system log message. **Specify**: only the selected types, picked one per row: *Traffic*, *Security (intrusion prevention, scan detection)*, *DNS*, *DHCP*, *VPN*, *Administration (audit, logins, configuration, updates)*, *Routing and gateways* and *System (kernel and services)*. |
+| Minimum severity | Messages of this severity and more severe ones are sent: **All (debug and above)** or a level from *Emergency* to *Information*. |
+| Facilities | Only messages of the selected syslog facilities, picked one per row. None selected: all facilities. |
+| RFC 5424 format | Send messages in the RFC 5424 format (structured, with the year and time zone) instead of the BSD format (RFC 3164). |
+
+### Preferences
+
+| Field | Description |
+|---|---|
+| Resolve host names | Add destination host names from the DNS cache and query log of the firewall, and record DNS filter hits as security events. On by default. |
+| Use intrusion prevention data | Record intrusion prevention alerts as security events, and add applications and TLS server names to the sessions, while the engine runs. On by default. |
+| Resolve countries | Add the country of public addresses, from the downloaded geography data. On by default. |
 
 ## Example
 

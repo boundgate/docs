@@ -185,11 +185,15 @@ have no rule yet.
 
 ### Device list
 
+**Menu:** Network > Devices
+
 All reservations and blocked clients of all interfaces are kept in one device
 list, which also holds devices that only need a DNS name. It opens from
-**Devices** under **Related pages** of a DNS zone on **Network > DNS
-Servers**. Each device is edited in a dialog; changes are applied when the
-dialog is saved.
+**Network > Devices**, and from **Devices** under **Related pages** of a DNS
+zone on **Network > DNS Servers**. Devices seen on the network can be added
+from the **Dashboard > DHCP Monitor** page (see
+[Monitor leases](#monitor-leases)). Each device is edited in a dialog;
+changes are applied when the dialog is saved.
 
 | Field | Description |
 |---|---|

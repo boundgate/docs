@@ -25,6 +25,7 @@ Every entry of the web interface's menu, with the guide that describes it.
 | Menu entry | Guide |
 |---|---|
 | Network > Interfaces | [Interfaces & Zones](../guides/interfaces-zones.md) |
+| Network > Devices | [DHCP](../guides/dhcp.md#device-list) |
 | Network > DNS | [DNS](../guides/dns.md) |
 | Network > DNS Servers | [DNS](../guides/dns.md#dns-service-on-interface) |
 | Network > SD-WAN | [SD-WAN](../guides/sd-wan.md) |
@@ -60,7 +61,7 @@ Every entry of the web interface's menu, with the guide that describes it.
 | Security Profiles > Application Control | [Application Control](../guides/security-profiles/application-control.md) |
 | Security Profiles > Geo Blocking | [Geo Blocking](../guides/security-profiles/geo-blocking.md) |
 | Security Profiles > File Filter | [File Filter](../guides/security-profiles/file-filter.md) |
-| Security Profiles > SSL/SSH Inspection | [SSL/SSH and Certificate Inspection](../guides/security-profiles/ssl-inspection.md) |
+| Security Profiles > SSL/SSH Inspection | [SSL/SSH Inspection](../guides/security-profiles/ssl-inspection.md) |
 | Security Profiles > Application Signatures | [Application Control](../guides/security-profiles/application-control.md#application-signatures) |
 | Security Profiles > Web Category Overrides | [Web Filter](../guides/security-profiles/web-filter.md#web-category-overrides) |
 | Security Profiles > Diagnostics | [Security Profiles Diagnostics](../guides/security-profiles/diagnostics.md) |
@@ -100,7 +101,6 @@ Every entry of the web interface's menu, with the guide that describes it.
 | System > Admin Profiles | [Administrators and admin profiles](../guides/system/administrators.md#admin-profiles-and-areas) |
 | System > Firmware & Updates | [Firmware and updates](../guides/system/firmware-updates.md) |
 | System > Settings | [Settings](../guides/system/settings.md) |
-| System > High Availability | [High Availability](../guides/system/high-availability.md) |
 | System > SNMP | [SNMP and LLDP](../guides/system/snmp-lldp.md) |
 | System > Certificates | [Certificates](../guides/system/certificates.md) |
 
@@ -119,8 +119,11 @@ Every entry of the web interface's menu, with the guide that describes it.
 
 | Where | Guide |
 |---|---|
-| User menu > Configuration > Backup / Restore | [Backup and restore](../guides/system/backup-restore.md) |
+| User menu > Configuration > Backup | [Backup and restore](../guides/system/backup-restore.md#download-a-backup) |
+| User menu > Configuration > Restore | [Backup and restore](../guides/system/backup-restore.md#restore-a-backup) |
 | User menu > Configuration > Revisions | [Backup and restore](../guides/system/backup-restore.md#compare-and-undo-changes-revisions) |
+| Top bar > >_ (web console) | [Web console](../guides/system/web-console.md) |
+| First sign-in after installation: setup wizard | [Setup wizard](../getting-started/setup-wizard.md) |
 | Help > Report a problem | [Firmware and updates](../guides/system/firmware-updates.md#report-a-problem) |
 | Network > Interfaces > (interface) > Security mode: Captive Portal | [Captive Portal](../guides/captive-portal.md) |
 | REST API administrators and API Preview | [REST API](../guides/system/api.md) |

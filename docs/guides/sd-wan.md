@@ -259,13 +259,39 @@ A member without a performance SLA shows **not measured** and is treated as
 alive, so it is not removed from the selections when its link fails. Cover
 every member with at least one performance SLA.
 
+### The default performance SLA
+
+A new installation contains the performance SLA **Default_DNS**. It pings
+the DNS servers the firewall itself uses (**Server**: **System DNS**, the
+configured servers and those provided by the internet provider, updated
+when they change) from every SD-WAN member:
+
+| Setting | Value |
+|---|---|
+| IP Version, Protocol | IPv4, Ping |
+| Server | System DNS |
+| Participants | Empty: all SD-WAN members |
+| Check interval | 1000 ms |
+| Probe timeout | 1000 ms |
+| Failed probes before down | 5 |
+| Successful probes before up | 10 |
+| Probe count | 30 |
+| SLA target 1 | Latency 250 ms, jitter 50 ms, packet loss 5 % |
+| Update static route | On |
+
+Until WAN interfaces are added to an SD-WAN zone, the SLA has no members to
+measure. Once they are, every member is monitored without further setup.
+Edit the SLA or add your own when other servers or targets suit the links
+better.
+
 ### Configuration example
 
 Create the performance SLA *Internet* of the example network:
 
 1. On the **Performance SLAs** tab, click **Create New**.
 2. **Name**: Internet; **IP Version**: IPv4; **Protocol**: Ping.
-3. **Server**: 203.0.113.80 and, in a second row, 203.0.113.53.
+3. **Server**: Specify; **Servers**: 203.0.113.80 and, in a second row,
+   203.0.113.53.
 4. **Participants**: leave empty, so that all members are measured.
 5. Under **SLA Target**, click **Add target** twice: target 1 with latency
    50 ms, jitter 10 ms, packet loss 2 %; target 2 with 150 ms, 30 ms, 5 %.
@@ -280,7 +306,8 @@ Create the performance SLA *Internet* of the example network:
 | Name | Up to 35 letters, digits, spaces and `_ . -` (required, unique). |
 | IP Version | **IPv4** or **IPv6**: the members are probed over this IP version. |
 | Protocol | **Ping**, **HTTP**, **HTTPS**, **DNS** or **TCP connect** (see the table above). |
-| Server | One or two servers, as address or host name. The second server is used when the first does not answer. Choose servers that are reachable through every member and answer reliably. |
+| Server | Ping and DNS: **Specify** (default) or **System DNS**, the DNS servers this firewall uses (configured and provided by the internet provider), updated when they change. |
+| Servers | One or two servers, as address or host name. The second server is used when the first does not answer. Choose servers that are reachable through every member and answer reliably. |
 | Port | HTTP, HTTPS, DNS and TCP connect. Empty: 80 (HTTP), 443 (HTTPS), 53 (DNS). Required for TCP connect. |
 | HTTP path | HTTP and HTTPS: the path requested, default `/`. |
 | Expected content | HTTP and HTTPS, optional: text the response must contain, otherwise the probe counts as failed. |

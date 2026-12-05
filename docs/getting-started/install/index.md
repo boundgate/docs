@@ -132,8 +132,8 @@ the checksums themselves come from Boundgate.
 | Installed system | `root` | set in the installer | Console menu, SSH and web interface |
 | Nano image and virtual machine disk | `root` | `boundgate` | Console menu, SSH and web interface |
 
-Change the password `boundgate` at the first sign-in; the setup wizard asks
-for a new one.
+Change the password `boundgate` at the first sign-in; the
+[setup wizard](../setup-wizard.md) asks for a new one.
 
 ## Interface assignment
 
@@ -159,9 +159,15 @@ option **1) Assign interfaces**.
    console. The browser warns about the certificate because the firewall
    uses a self-signed certificate until you install your own; accept it to
    continue.
-3. Sign in as `root`. The **setup wizard** opens: it sets the host name and
-   domain, DNS servers and time zone, the WAN connection type, the LAN
-   address and the `root` password.
+3. Sign in as `root`. The [setup wizard](../setup-wizard.md) opens once:
+   it sets the host name and domain, the `root` password, the WAN
+   connection, the LAN address and DHCP server, DNS servers and time.
+
+A new installation starts with no forward policies, only the Implicit Deny,
+and the policy engine is always on: traffic through the firewall passes only
+once a [firewall policy](../../guides/firewall-policy.md) accepts it.
+Management from the LAN works from the start through the LAN interface's
+Administrative Access.
 
 ## Next steps
 

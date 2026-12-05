@@ -246,8 +246,8 @@ an address by DHCP; the LAN interface has a fixed address, shown next to
 
 Connect a computer to the LAN port, open `https://` followed by the LAN
 address shown on the console, and sign in as `root` with the password set
-in the installer (`boundgate` for the nano image). The setup wizard opens;
-see [After the installation](index.md#after-the-installation).
+in the installer (`boundgate` for the nano image). The [setup wizard](../setup-wizard.md) opens;
+see also [After the installation](index.md#after-the-installation).
 
 If the WAN and LAN ports are swapped compared with the cabling, log in on
 the console as `root` and choose option **1) Assign interfaces**.

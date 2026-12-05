@@ -113,7 +113,7 @@ followed by the console menu.
 From a computer or virtual machine on the LAN port group, open `https://`
 followed by the LAN address shown on the console and sign in as `root`:
 with the password set in the installer (ISO install) or `boundgate`
-(converted disk). The setup wizard opens; see
+(converted disk). The [setup wizard](../setup-wizard.md) opens; see also
 [After the installation](index.md#after-the-installation).
 
 ## Limits

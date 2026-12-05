@@ -184,7 +184,7 @@ recorded. **Turn on** in the banner switches them on (see
 | Geo Blocking | Switch and Geo Blocking profile. Available once a GeoIP database is loaded. See [Geo Blocking](geo-blocking.md). |
 | IPS | Switch and IPS profile. See [Intrusion Prevention](intrusion-prevention.md). |
 | File Filter | Switch and File Filter profile. See [File Filter](file-filter.md). |
-| SSL Inspection | Always set. Flow-based: a certificate inspection profile; proxy-based: an SSL/SSH Inspection profile (*no-inspection*, certificate or deep inspection). See [SSL/SSH Inspection](ssl-inspection.md). |
+| SSL Inspection | Always set. Flow-based: an SSL/SSH Inspection profile with certificate inspection; proxy-based: any SSL/SSH Inspection profile (no inspection, certificate or full inspection). See [SSL/SSH Inspection](ssl-inspection.md). |
 
 The help text under each type changes with the inspection mode and, for IPS
 and Application Control in proxy-based mode, with the selected SSL/SSH
@@ -241,8 +241,8 @@ internet policies:
   sharing monitored; one URL path blocked), DNS Filter *Office* (own block
   list of advertising, tracking and malware domains), Application Control
   *Office* (SSH and FTP monitored, Telnet blocked), IPS *Office* (critical
-  and major client threats blocked) and the certificate inspection profile
-  *Office-TLS* (one server name blocked, one monitored).
+  and major client threats blocked) and the SSL/SSH inspection profile
+  *Office-TLS* (certificate inspection: one server name blocked, one monitored).
 - **Guest internet** (proxy-based): Web Filter *Guest* (gambling, games and
   file sharing blocked, with block pages) and DNS Filter *Office*.
 
@@ -303,7 +303,7 @@ To set up something similar:
 | [Geo Blocking](geo-blocking.md) | Security Profiles > Geo Blocking |
 | [Intrusion Prevention](intrusion-prevention.md) | Security Profiles > Intrusion Prevention |
 | [File Filter](file-filter.md) | Security Profiles > File Filter |
-| [SSL/SSH Inspection](ssl-inspection.md) (with Certificate Inspection) | Security Profiles > SSL/SSH Inspection |
+| [SSL/SSH Inspection](ssl-inspection.md) | Security Profiles > SSL/SSH Inspection |
 | [Diagnostics](diagnostics.md) | Security Profiles > Diagnostics |
 
 Related features used together with the profiles:

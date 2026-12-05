@@ -1,33 +1,36 @@
-# SSL/SSH and Certificate Inspection
+# SSL/SSH Inspection
 
-**Menu:** Security Profiles > SSL/SSH Inspection (proxy-based policies),
-Security Profiles > Certificate Inspection (flow-based policies)
+**Menu:** Security Profiles > SSL/SSH Inspection
 
 Most web traffic is encrypted with TLS. Without help, the firewall sees only
 the addresses, the server name the client announces and, up to TLS 1.2, the
-server's certificate. Inspection profiles decide how much of an encrypted
-connection the other security profiles of a policy can see:
+server's certificate. SSL/SSH inspection profiles decide how much of an
+encrypted connection the other security profiles of a policy can see. Each
+profile has one **inspection method**:
 
-- **Certificate inspection** checks the server name and the certificate
+- **SSL Certificate Inspection** checks the server name and the certificate
   without decrypting anything. Web filtering then works on host names, and
   the profile itself can block or record connections by server name and
   reject bad certificates.
-- **Full SSL inspection** (also called deep inspection) decrypts HTTPS on the
+- **Full SSL Inspection** (also called deep inspection) decrypts HTTPS on the
   firewall, so the web filter sees complete URLs, the AntiVirus and File
   Filter profiles see the files and blocked pages get a block page. The
   clients must trust the firewall's inspection CA.
+- **No Inspection** passes encrypted traffic through unchecked.
 
-The setting is chosen per [firewall policy](../firewall-policy.md) under
-**Security Profiles > SSL/SSH Inspection**. Which profiles the field offers
-depends on the policy's inspection mode:
+All three methods are profiles of the same page. The profile is chosen per
+[firewall policy](../firewall-policy.md) under **Security Profiles >
+SSL/SSH Inspection**. Which profiles the field offers depends on the
+policy's inspection mode:
 
-| Inspection mode | Profiles offered | Page |
-|---|---|---|
-| Flow-based | Certificate inspection profiles | Security Profiles > Certificate Inspection |
-| Proxy-based | SSL/SSH inspection profiles: no inspection, certificate inspection or full SSL inspection | Security Profiles > SSL/SSH Inspection |
+| Inspection mode | Profiles offered |
+|---|---|
+| Flow-based | Profiles with SSL Certificate Inspection |
+| Proxy-based | All profiles: no inspection, certificate inspection or full SSL inspection |
 
 Full SSL inspection decrypts traffic and therefore needs a proxy-based
-policy; it is not offered in flow-based policies.
+policy; it is not offered in flow-based policies. The address of the former
+Certificate Inspection page opens this page.
 
 ## Concepts
 
@@ -92,18 +95,21 @@ name or unknown issuer), the setting **Untrusted SSL certificates** decides:
 - **Allow:** the connection continues, and the client receives a certificate
   that it will not trust either, so the user still sees a warning.
 
-## Configure SSL/SSH inspection (proxy-based policies)
+## Configure SSL/SSH inspection
 
 ### The SSL/SSH Inspection page
 
 ![SSL/SSH inspection profiles with the inspection CA](../../assets/screenshots/ssl-inspection/ssl-list.png)
 
+The list shows each profile with its **Name**, **Comments**, **Inspection
+method** and **Ref.** (the number of firewall policies that use it).
+
 The **Inspection CA** card shows the CA used by default, its expiry date
 (**Valid until**) and its **SHA-256 fingerprint**. **Download** saves the CA
-certificate for installation on the clients. On a new firewall the card
+certificate for installation on the clients. When no CA exists, the card
 shows **Generate CA certificate** instead; full SSL inspection is not
 possible until a CA exists. The **Inspection engine** card shows whether the
-proxy is running.
+proxy for proxy-based policies is running.
 
 The predefined profiles are:
 
@@ -114,37 +120,80 @@ The predefined profiles are:
 | custom-deep-inspection | Full SSL Inspection | Yes |
 | no-inspection | No Inspection | No |
 
-Read-only profiles can be viewed and cloned. The full inspection profiles
-start with the categories *Banking*, *Finance* and *Software Updates* and a
-list of well-known services that pin their certificates as exemptions.
+Read-only profiles can be viewed and cloned. *certificate-inspection* blocks
+malicious and expired certificates and has no server name lists. The full
+inspection profiles start with the categories *Banking*, *Finance* and
+*Software Updates* and a list of well-known services that pin their
+certificates as exemptions.
 
 ### Create an SSL/SSH inspection profile
 
-1. If the **Inspection CA** card shows **Generate CA certificate**, click it
-   (or select your own CA in the profile).
-2. Click **Create New**, or select *custom-deep-inspection* and choose
-   **Clone**.
-3. Enter a **Name** and choose the **Inspection method**.
-4. For **Full SSL Inspection**, choose the **CA certificate**, the handling
+1. For full SSL inspection: if the **Inspection CA** card shows **Generate
+   CA certificate**, click it (or select your own CA in the profile).
+2. Click **Create New**, or select a profile and choose **Clone**.
+3. Enter a **Name** and choose the **Inspection method**. The editor shows
+   only the fields of that method.
+4. For **SSL Certificate Inspection**, set the certificate checks, the
+   **Server Name Filter** lists and, under **Advanced**, **When the
+   inspection is unavailable**.
+5. For **Full SSL Inspection**, choose the **CA certificate**, the handling
    of **Untrusted SSL certificates** and the **SSL Inspection Exemptions**.
-5. Click **OK**.
-6. Open the policy in **Policy & Objects > Firewall Policy**, set the
-   **Inspection mode** to **Proxy-based**, switch on **SSL/SSH Inspection**
-   under **Security Profiles** and select the profile.
-7. Install the CA certificate on the clients (see below).
+6. Click **OK**. Changes are applied right away.
+7. Open the policy in **Policy & Objects > Firewall Policy**, switch on
+   **SSL/SSH Inspection** under **Security Profiles** and select the
+   profile. Full SSL inspection needs the **Inspection mode** **Proxy-based**.
+8. For full SSL inspection, install the CA certificate on the clients (see
+   below).
 
 ![SSL/SSH inspection profile with full SSL inspection](../../assets/screenshots/ssl-inspection/ssl-edit.png)
+
+#### General and SSL Inspection Options
 
 | Field | Description |
 |---|---|
 | Name | Up to 35 letters, digits, dots, dashes and underscores; unique. |
 | Comments | Free text shown in the list. |
-| Inspection method | **SSL Certificate Inspection** checks the server name of HTTPS connections without decryption. **Full SSL Inspection** decrypts HTTPS. **No Inspection** passes HTTPS through unchecked. |
+| Inspection method | **SSL Certificate Inspection** (default) checks the server name and certificate of TLS connections without decryption. **Full SSL Inspection** decrypts HTTPS in proxy-based policies. **No Inspection** passes HTTPS through unchecked. |
 | CA certificate | Full SSL inspection: **Inspection CA of this firewall** or another CA with a private key from System > Certificates. Signs the certificates shown to the clients. **Download** saves the selected CA. |
 | Untrusted SSL certificates | Full SSL inspection: **Block** (default) shows an error page; **Allow** passes the connection with a certificate the client will not trust. |
+| Malicious certificates | Certificate inspection: **Allow**, **Monitor** or **Block** (default) servers presenting a certificate on the abuse.ch SSL Certificate Blacklist (botnet and malware servers). |
+| Expired certificates | Certificate inspection: **Allow**, **Monitor** or **Block** (default) servers with a certificate past its validity date. Only visible for TLS 1.2 and older. |
+| Outdated SSL/TLS versions | Certificate inspection: **Allow** (default), **Monitor** or **Block** SSL 2.0, SSL 3.0, TLS 1.0 and TLS 1.1 connections. |
+| Connections without server name | Certificate inspection: **Allow** (default), **Monitor** or **Block** TLS connections that announce no server name, such as connections to bare IP addresses. |
+| QUIC (HTTP/3) | Certificate inspection: **Inspect** (default) checks the server names of QUIC connections too. **Block** drops QUIC, and browsers fall back to TLS over TCP. |
 | Inspected ports | Information: HTTP 80, HTTPS 443. |
-| Web categories | Under **SSL Inspection Exemptions**, full SSL inspection: connections to sites of these web categories (from the web category database) are never decrypted, for example banking and health. |
-| Addresses | Under **SSL Inspection Exemptions**, full SSL inspection: host names or `*.domain` wildcards, one per line, that are never decrypted. Use it for applications that pin their certificates. |
+
+The certificate checks and the server name filter run in the inspection
+instance of flow-based policies, together with the policy's IPS and
+application control profiles.
+
+#### Server Name Filter (certificate inspection)
+
+| Field | Description |
+|---|---|
+| Block | Host names whose connections are blocked, one per row. |
+| Monitor | Host names whose connections are allowed and recorded as events, one per row. |
+
+Host name patterns:
+
+| Pattern | Matches |
+|---|---|
+| `example.com` | The domain and all its subdomains. |
+| `*.example.com` | Only the subdomains. |
+| `ads*.example.com` | Names whose first label starts with *ads*, for example `ads1.example.com`. |
+
+#### SSL Inspection Exemptions
+
+| Field | Description |
+|---|---|
+| Web categories | Full SSL inspection: connections to sites of these web categories (from the web category database) are never decrypted, for example banking and health. |
+| Addresses | Certificate and full SSL inspection: host names or `*.domain` wildcards, one per row. Connections to them are neither decrypted nor checked; with certificate inspection they are also not inspected by the IPS profile of the same policy. Use it for applications that pin their certificates, banking or video conferencing. |
+
+#### Advanced (certificate inspection)
+
+| Field | Description |
+|---|---|
+| When the inspection is unavailable | **Pass traffic (fail open)** (default) or **Block traffic (fail closed)** while the inspection instance of a flow-based policy is stopped, starting or overloaded; see [Intrusion Prevention](intrusion-prevention.md#when-an-instance-is-unavailable). |
 
 ### Install the CA certificate on the clients
 
@@ -172,70 +221,12 @@ Guests and devices you do not manage cannot be given the CA. Use
 certificate inspection for them, or full inspection only with the
 categories and hosts they need exempted.
 
-## Configure certificate inspection (flow-based policies)
-
-### The Certificate Inspection page
-
-![Certificate inspection profiles](../../assets/screenshots/ssl-inspection/cert-list.png)
-
-| Column | Description |
-|---|---|
-| Name | Profile name. |
-| Server names | Number of blocked, monitored and exempt server names. |
-| Certificate checks | Actions of the certificate checks, such as *Malicious: Block* and *Expired: Block*. |
-| Status | State of the inspection instance running the profile, with its port and memory, or *Not used by a policy*. |
-| Comments | Description. |
-| Ref. | Number of firewall policies that use the profile. |
-
-The predefined profile *certificate-inspection* blocks malicious and
-expired certificates and has no server name lists.
-
-### Create a certificate inspection profile
-
-1. Go to **Security Profiles > Certificate Inspection** and click **Create
-   New**, or clone a profile.
-2. Enter a **Name** and set the **Certificate Inspection Options**.
-3. Under **Server Name Filter**, enter the host names to block, monitor or
-   exempt, one per line.
-4. Under **Advanced**, choose **When the inspection is unavailable**.
-5. Click **Save**.
-6. Open a flow-based policy, switch on **SSL/SSH Inspection** under
-   **Security Profiles** and select the profile.
-
-![Certificate inspection profile Office-TLS](../../assets/screenshots/ssl-inspection/cert-edit.png)
-
-| Field | Description |
-|---|---|
-| Name | Up to 35 letters, digits, dots, dashes and underscores; unique. |
-| Comments | Free text shown in the list. |
-| Inspection method | Information: SSL certificate inspection (no decryption). |
-| Malicious certificates | **Allow**, **Monitor** or **Block** (default) servers presenting a certificate on the abuse.ch SSL Certificate Blacklist (botnet and malware servers). |
-| Expired certificates | **Allow**, **Monitor** or **Block** (default) servers with a certificate past its validity date. Only visible for TLS 1.2 and older. |
-| Outdated SSL/TLS versions | **Allow** (default), **Monitor** or **Block** SSL 2.0, SSL 3.0, TLS 1.0 and TLS 1.1 connections. |
-| Connections without server name | **Allow** (default), **Monitor** or **Block** TLS connections that announce no server name, such as connections to bare IP addresses. |
-| QUIC (HTTP/3) | **Inspect** (default): server names of QUIC connections are checked too. **Block**: QUIC is dropped and browsers fall back to TLS over TCP. |
-| Block | Host names whose connections are blocked. |
-| Monitor | Host names whose connections are allowed and recorded as events. |
-| Exempt from inspection | Host names that are neither blocked by these lists nor inspected by the IPS profile of the same policy, for example banking or video conferencing. |
-| When the inspection is unavailable | **Pass traffic (fail open)** (default) or **Block traffic (fail closed)**; see [Intrusion Prevention](intrusion-prevention.md#when-an-instance-is-unavailable). |
-
-Host name patterns:
-
-| Pattern | Matches |
-|---|---|
-| `example.com` | The domain and all its subdomains. |
-| `*.example.com` | Only the subdomains. |
-| `ads*.example.com` | Names whose first label starts with *ads*, for example `ads1.example.com`. |
-
-The profile runs in the inspection instance of the policy, together with
-its IPS and application control profiles.
-
 ## Examples
 
 ### Certificate checks for the office
 
 In the demo configuration, the flow-based policy *LAN to Internet* uses the
-certificate inspection profile *Office-TLS*:
+SSL/SSH inspection profile *Office-TLS* (method SSL Certificate Inspection):
 
 | Setting | Value |
 |---|---|
@@ -284,10 +275,10 @@ Inspection Exemptions > Addresses**, for example `*.sync.example.com`.
 - **Events:** **Log & Report > Security** (view *SSL inspection*) lists
   blocked and monitored server names and certificate checks with the policy
   and profile. The **Security** dashboard counts them.
-- **Status:** a certificate inspection profile shows **Running** with its
-  instance port; the **Inspection Instances** tab of **Security Profiles >
-  Intrusion Prevention** shows all instances. The **Inspection engine** card
-  of the SSL/SSH Inspection page shows the proxy state.
+- **Status:** the **Inspection Instances** tab of **Security Profiles >
+  Intrusion Prevention** shows the instances that run certificate
+  inspection for flow-based policies. The **Inspection engine** card of the
+  SSL/SSH Inspection page shows the proxy state.
 - **Lookup:** **Security Profiles > Diagnostics** shows whether a host name
   is blocked, monitored or exempt in each profile; see
   [Diagnostics](diagnostics.md).

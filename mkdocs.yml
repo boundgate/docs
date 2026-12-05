@@ -62,10 +62,13 @@ extra_css:
   - assets/stylesheets/boundgate.css
 
 # draw.io sources and the diagram template are not part of the site; the
-# exported SVGs are (see README.md, Diagrams)
+# exported SVGs are (see README.md, Diagrams). The High Availability guide is
+# kept in the repository but not published.
 exclude_docs: |
   *.drawio
   /assets/diagrams/_template/
+  /guides/system/high-availability.md
+  /assets/screenshots/system/ha-settings.png
 
 extra:
   version:
@@ -136,6 +139,7 @@ nav:
           - Microsoft Hyper-V: getting-started/install/hyper-v.md
           - VMware ESXi: getting-started/install/vmware-esxi.md
           - KVM / libvirt: getting-started/install/kvm.md
+      - Setup wizard: getting-started/setup-wizard.md
   - Configuration guides:
       - Network:
           - Interfaces & Zones: guides/interfaces-zones.md
@@ -190,8 +194,8 @@ nav:
           - Certificates: guides/system/certificates.md
           - Firmware & Updates: guides/system/firmware-updates.md
           - Backup & Restore: guides/system/backup-restore.md
-          - High Availability: guides/system/high-availability.md
           - SNMP & LLDP: guides/system/snmp-lldp.md
+          - Web console: guides/system/web-console.md
   - Monitoring & Logs:
       - monitoring-logs.md
       - Dashboards: monitoring/dashboards.md
