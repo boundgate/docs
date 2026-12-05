@@ -106,12 +106,33 @@ jobs:
               f.write("</sitemapindex>\n")
           with open("robots.txt", "w") as f:
               f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % base)
+          # site root: a real page (title, description, heading, canonical) instead of the meta-refresh stub
+          # mike writes; visitors are sent on to the default version by script, crawlers follow the canonical
+          with open("index.html", "w") as f:
+              f.write("""<!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Boundgate Documentation</title>
+          <meta name="description" content="Documentation for Boundgate, the free open-source NGFW (next-generation firewall): installation, firewall policies, security profiles, SD-WAN, VPN and more.">
+          <link rel="canonical" href="%(base)s/latest/">
+          <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+          <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+          <script>window.location.replace("latest/" + window.location.search + window.location.hash);</script>
+          </head>
+          <body>
+          <h1>Boundgate Documentation</h1>
+          <p>Open the <a href="latest/">Boundgate documentation</a>.</p>
+          </body>
+          </html>
+          """ % {"base": base})
           PY
           for f in favicon.svg favicon.png favicon.ico apple-touch-icon.png; do
             cp "$GITHUB_WORKSPACE/docs/assets/images/$f" .
           done
-          git add sitemap.xml robots.txt favicon.svg favicon.png favicon.ico apple-touch-icon.png
+          git add index.html sitemap.xml robots.txt favicon.svg favicon.png favicon.ico apple-touch-icon.png
           if ! git diff --cached --quiet; then
-            git commit -q -m "Sitemap index, robots.txt and favicons"
+            git commit -q -m "Site root page, sitemap index, robots.txt and favicons"
             git push origin HEAD:gh-pages
           fi
