@@ -17,6 +17,26 @@
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/latest/getting-started/install/bare-metal/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/getting-started/install/hyper-v/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/getting-started/install/kvm/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/getting-started/install/proxmox/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/getting-started/install/vmware-esxi/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/latest/guides/captive-portal/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>

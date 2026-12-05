@@ -444,9 +444,39 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="getting-started/install/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="getting-started/install/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -460,7 +490,171 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Install
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting-started/install/bare-metal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bare metal (USB / ISO)
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting-started/install/proxmox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox VE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting-started/install/hyper-v/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microsoft Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting-started/install/vmware-esxi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware ESXi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting-started/install/kvm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KVM / libvirt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2902,7 +3096,7 @@ security profiles attached to policies and a log view per session, while
 keeping the configuration format and packages of its upstream platform.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="getting-started/install/">Install</a>: images, installation, first login and the setup wizard.</li>
+<li><a href="getting-started/install/">Install</a>: images, installation on hardware and on Proxmox VE, Hyper-V, VMware ESXi and KVM, first login and the setup wizard.</li>
 <li><a href="guides/firewall-policy/">Firewall Policy</a>: how traffic through the
   firewall is allowed, denied and logged.</li>
 <li><a href="guides/central-snat/">NAT</a> and
@@ -2956,13 +3150,13 @@ the header to switch between series; <code>latest</code> always points to the ne
         
         
           
-          <a href="getting-started/install/" class="md-footer__link md-footer__link--next" aria-label="Next: Install">
+          <a href="getting-started/install/" class="md-footer__link md-footer__link--next" aria-label="Next: Install overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Install
+                Install overview
               </div>
             </div>
             <div class="md-footer__button md-icon">
