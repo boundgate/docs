@@ -1,6 +1,9 @@
 site_name: Boundgate documentation
 site_url: https://docs.boundgate.org/
-site_description: User documentation for Boundgate, an open-source firewall operating system.
+site_description: >-
+  Documentation for Boundgate, the free and open source next-generation
+  firewall: installation, firewall policies, security profiles, SD-WAN, VPN
+  and administration.
 repo_url: https://github.com/boundgate/core
 repo_name: boundgate/core
 edit_uri: https://github.com/boundgate/docs/edit/main/docs/
@@ -113,6 +116,10 @@ plugins:
       caption_position: bottom
       background: white
       shadow: false
+  # every version's canonical URL and sitemap point to the same page under
+  # /latest/, so search engines index one copy of each page
+  - mike:
+      canonical_version: latest
 
 nav:
   - Home: index.md

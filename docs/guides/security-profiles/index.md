@@ -1,3 +1,7 @@
+---
+description: "Security profiles in Boundgate: how web filter, DNS filter, application control, antivirus, intrusion prevention and SSL inspection attach to firewall policies."
+---
+
 # Security Profiles
 
 **Menu:** Security Profiles > Overview

@@ -1,3 +1,7 @@
+---
+description: "SD-WAN in Boundgate: combine internet links into an SD-WAN zone, measure them with performance SLAs and steer traffic with SD-WAN rules."
+---
+
 # SD-WAN
 
 **Menus:** Network > SD-WAN (tabs SD-WAN Zones, SD-WAN Rules, Performance

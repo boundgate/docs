@@ -1,3 +1,7 @@
+---
+description: "WireGuard VPN in Boundgate: remote access for phones and computers with one key pair per device, and site-to-site tunnels between firewalls."
+---
+
 # WireGuard
 
 **Menus:** VPN > WireGuard (tabs Peers and Interfaces); Dashboard > WireGuard Monitor

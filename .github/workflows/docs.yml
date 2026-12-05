@@ -95,14 +95,14 @@ jobs:
           git worktree add /tmp/pages origin/gh-pages
           cd /tmp/pages
           python3 - <<'PY'
-          import json
-          versions = [v["version"] for v in json.load(open("versions.json"))]
+          import os
+          # only the canonical version: its sitemap lists the /latest/ URLs (mike canonical_version)
           base = "https://docs.boundgate.org"
+          alias = os.environ["DOCS_ALIAS"]
           with open("sitemap.xml", "w") as f:
               f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
               f.write('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-              for v in versions:
-                  f.write("  <sitemap><loc>%s/%s/sitemap.xml</loc></sitemap>\n" % (base, v))
+              f.write("  <sitemap><loc>%s/%s/sitemap.xml</loc></sitemap>\n" % (base, alias))
               f.write("</sitemapindex>\n")
           with open("robots.txt", "w") as f:
               f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % base)

@@ -1,3 +1,7 @@
+---
+description: "Create firewall policies in Boundgate: incoming and outgoing interface, addresses, services, action, security profiles, NAT and logging, evaluated in order."
+---
+
 # Firewall Policy
 
 **Menu:** Policy & Objects > Firewall Policy

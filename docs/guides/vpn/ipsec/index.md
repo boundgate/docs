@@ -1,3 +1,7 @@
+---
+description: "IPsec VPN in Boundgate: site-to-site tunnels between networks and remote access for users, with the IPsec monitor for tunnel status."
+---
+
 # IPsec overview
 
 **Menus:** VPN > IPsec Tunnels; Dashboard > IPsec Monitor
