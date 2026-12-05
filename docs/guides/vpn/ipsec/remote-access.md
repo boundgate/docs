@@ -163,8 +163,8 @@ example *Remote-Access*) and choose **Dialup User** as **Remote Gateway**.
 The Network section then offers the client settings.
 
 <figure markdown="span">
-  ![Tunnel editor of Remote-Access: Network section](../../../assets/screenshots/ipsec/dialup-network.png)
-  <figcaption markdown="span">**VPN > IPsec Tunnels**, editor of the dial-up tunnel *Remote-Access*: the **Network** section with client address ranges, DNS and accessible networks</figcaption>
+  ![Edit VPN Tunnel: Remote-Access with the Network section and the side panel with the client profiles](../../../assets/screenshots/ipsec/dialup-network.png)
+  <figcaption markdown="span">**VPN > IPsec Tunnels**, editor of the dial-up tunnel *Remote-Access*: general settings and **Network** section with client address ranges, DNS and accessible networks; the side panel offers the [client profiles](#client-profiles)</figcaption>
 </figure>
 
 | Field | Description |

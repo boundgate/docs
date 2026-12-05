@@ -74,8 +74,8 @@ Go to **VPN > IPsec Tunnels**, click **Create New** and fill in the general
 settings and the **Network** section.
 
 <figure markdown="span">
-  ![Tunnel editor of Branch-Office: general settings and Network section](../../../assets/screenshots/ipsec/s2s-network.png)
-  <figcaption markdown="span">**VPN > IPsec Tunnels**, editor of *Branch-Office*: general settings and the **Network** section</figcaption>
+  ![Edit VPN Tunnel: Branch-Office with the general settings, the Network section and the side panel](../../../assets/screenshots/ipsec/s2s-network.png)
+  <figcaption markdown="span">**VPN > IPsec Tunnels**, editor of the saved tunnel *Branch-Office*: general settings and **Network** section; the side panel names what a route-based tunnel still needs and links to **Interfaces**, **Static Routes** and **Firewall Policy**</figcaption>
 </figure>
 
 | Field | Description |
@@ -230,6 +230,11 @@ Click **Save**.
 **Result:** the tunnel is listed in **VPN > IPsec Tunnels**, and its tunnel
 interface *Branch-Office* appears in **Network > Interfaces** under port2
 (WAN). No traffic uses it yet.
+
+<figure markdown="span">
+  ![VPN > IPsec Tunnels with the saved tunnel Branch-Office](../../../assets/screenshots/ipsec/tunnels-list.png)
+  <figcaption markdown="span">**VPN > IPsec Tunnels** after saving: *Branch-Office* in the group Custom, bound to port2 (WAN). The status shows *Up* once steps 4 to 6 are done and traffic flows</figcaption>
+</figure>
 
 **Next steps:**
 
