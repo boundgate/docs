@@ -2798,6 +2798,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#factory-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory reset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3480,6 +3491,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#factory-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Factory reset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3696,6 +3718,49 @@ a revision, so the revert can be undone the same way.</p>
 <p>The gear button of the list opens <strong>Revision settings</strong>: <strong>Revisions kept</strong>
 is the number of earlier configurations kept on the firewall (the oldest
 are removed first), and <strong>Disk space used</strong> shows the space they take.</p>
+<h2 id="factory-reset">Factory reset<a class="headerlink" href="#factory-reset" title="Permanent link">¶</a></h2>
+<p>The <strong>Factory reset</strong> box at the bottom of the <strong>Restore</strong> tab returns the
+firewall to its factory settings and restarts it. A reset cannot be undone:
+download a backup first, with <strong>Download backup</strong> in the box or on the
+<strong>Backup</strong> tab.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reset everything</td>
+<td>The firewall restarts with the factory configuration, as after a new installation: the LAN interface has the factory LAN address with the DHCP server on, WAN gets its address by DHCP, other interfaces are unassigned. Sign in as <code>root</code> with the password <code>boundgate</code>; the <a href="../../../getting-started/setup-wizard/">setup wizard</a> opens on the first sign-in. All policies, objects, users and administrators, VPNs, certificates, configuration revisions and logs are erased.</td>
+</tr>
+<tr>
+<td>Reset but keep network access</td>
+<td>The firewall keeps what it needs to stay reachable and resets everything else. Kept: interfaces with their addresses, VLAN, aggregate and bridge devices, virtual IP addresses, static routes and gateways, the host name and DNS servers, local administrators (passwords, SSH keys, API keys, admin profiles, trusted hosts), the web GUI and SSH settings with the GUI certificate, the Administrative Access of each interface, Local-In policies with the address objects they use, and the lockout settings. Reset: firewall policies, other objects, users, VPNs and their tunnel interfaces, SD-WAN, DHCP, security profiles, other certificates and remote administrators. The new configuration replaces the revisions; the setup wizard is not shown again.</td>
+</tr>
+</tbody>
+</table>
+<p>After <strong>Reset but keep network access</strong> the firewall has no firewall
+policies: traffic through it is denied by the Implicit Deny until new
+<a href="../../firewall-policy/">firewall policies</a> accept it. Management access
+keeps working over the kept interfaces.</p>
+<ol>
+<li>Open the user menu and choose <strong>Configuration &gt; Restore</strong>.</li>
+<li>In the <strong>Factory reset</strong> box, click <strong>Download backup</strong> and keep the file.</li>
+<li>Choose <strong>Reset everything</strong> or <strong>Reset but keep network access</strong> and
+   click <strong>Factory reset</strong>.</li>
+<li>The confirmation names what happens. Type the host name of the firewall
+   and click <strong>Reset and restart</strong>.</li>
+</ol>
+<p>With <strong>Reset but keep network access</strong> the page reloads once the firewall is
+back. After <strong>Reset everything</strong>, connect a computer to the LAN port and open
+<code>https://</code> followed by the LAN address shown in the box and on the console.</p>
+<p>The reset is available to administrators with the <strong>super_admin</strong> profile,
+also through the API (<code>POST /api/policy_config/backup/factory_reset</code> with
+<code>mode</code> set to <code>full</code> or <code>keep</code> and <code>hostname</code> set to the host name of the
+firewall). <strong>Log &amp; Report &gt; Events</strong> lists the reset as a system event with
+the administrator and address; <strong>Reset everything</strong> also erases the logs.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">¶</a></h2>
 <p>Before changing the policies of the demo firewall:</p>
 <ol>
@@ -3713,6 +3778,8 @@ are removed first), and <strong>Disk space used</strong> shows the space they ta
    password can read.</li>
 <li>After a restore, <strong>Log &amp; Report &gt; Events</strong> lists the configuration change.</li>
 <li><strong>Revisions</strong> lists the restore as the newest revision.</li>
+<li>After <strong>Reset but keep network access</strong>, the firewall answers on the same
+   addresses, <strong>Revisions</strong> holds one revision and the policy list is empty.</li>
 </ol>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <ul>
