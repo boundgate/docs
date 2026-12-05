@@ -198,7 +198,9 @@ nav:
           - Administrators & Admin Profiles: guides/system/administrators.md
           - REST API: guides/system/api.md
           - Settings: guides/system/settings.md
-          - Certificates: guides/system/certificates.md
+          - Certificates:
+              - guides/system/certificates/index.md
+              - Post-quantum cryptography: guides/system/certificates/post-quantum.md
           - Firmware & Updates: guides/system/firmware-updates.md
           - Backup & Restore: guides/system/backup-restore.md
           - SNMP & LLDP: guides/system/snmp-lldp.md

@@ -39,9 +39,10 @@ and links to related pages.
 |---|---|
 | HTTPS port | Port of the web interface (default 443). After **Apply** the web interface restarts on the new port and the page moves there. The service ADMIN-HTTPS of the Local-In policies follows the port. |
 | Redirect HTTP to HTTPS | Answer HTTP on port 80 with a redirect to the HTTPS port. |
-| HTTPS server certificate | Certificate of the web interface, from [Certificates](certificates.md). |
+| HTTPS server certificate | Certificate of the web interface, from [Certificates](certificates/index.md). |
 | SSH port | Port of the SSH service (default 22). The service ADMIN-SSH follows it. |
 | Idle timeout | Minutes (1 to 1440) of inactivity before a web interface session ends. Default 240. |
+| Post-quantum Key Exchange | On (default): the web interface, the REST API and SSH offer the hybrid key exchange (X25519 with ML-KEM-768) to clients that support it; other clients use the classical key exchange. Off: classical only. Apply restarts the web interface and SSH. See [Post-quantum cryptography](certificates/post-quantum.md). |
 
 Which interfaces and addresses reach the web interface and SSH is decided by
 the administrative access of the interfaces and the
@@ -82,7 +83,7 @@ The mail server for alerts the firewall sends, such as service check alerts.
 ## ACME / Let's Encrypt
 
 Settings for certificates requested from Let's Encrypt on
-[Certificates](certificates.md#request-a-certificate-from-lets-encrypt).
+[Certificates](certificates/index.md#request-a-certificate-from-lets-encrypt).
 The section is shown when the ACME client is installed.
 
 | Field | Description |
@@ -195,6 +196,6 @@ the demo network, and serve time to the office network:
 ## Related guides
 
 - [Administrators and admin profiles](administrators.md)
-- [Certificates](certificates.md)
+- [Certificates](certificates/index.md)
 - [NAT](../central-snat.md)
 - [Local-In Policy](../local-in-policy.md)

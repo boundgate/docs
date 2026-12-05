@@ -265,6 +265,15 @@ it only to match a peer that requires it.
 
 Phase 1 defaults to groups 20 and 21; phase 2 with PFS to group 20.
 
+### Post-quantum key exchange
+
+With IKE version 2, **Post-quantum Key Exchange** adds ML-KEM-768 or
+ML-KEM-1024 as an additional key exchange (RFC 9370) next to the
+Diffie-Hellman groups, in phase 1 and, with PFS, in every phase 2 rekeying.
+The default, **ML-KEM-768 hybrid, classical fallback**, uses it with peers that
+support it and the Diffie-Hellman group alone with all others. See
+[Post-quantum cryptography](../../system/certificates/post-quantum.md).
+
 ### Choosing proposals
 
 Offer few, strong proposals that the remote side also has. One common row
@@ -459,6 +468,7 @@ policies see the tunnel as one interface named after it.
 - [Firewall Policy](../../firewall-policy.md),
   [Static & Policy Routes](../../routing.md),
   [Local-In Policy](../../local-in-policy.md), [SD-WAN](../../sd-wan.md)
-- [Certificates](../../system/certificates.md),
+- [Certificates](../../system/certificates/index.md),
+  [Post-quantum cryptography](../../system/certificates/post-quantum.md),
   [Users and groups](../../users-authentication/users-groups.md)
 - [VPN monitors and VPN Map](../monitors.md)

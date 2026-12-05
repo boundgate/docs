@@ -291,7 +291,7 @@ certificate; they cannot combine a pre-shared key with EAP. For them:
 1. Create a certificate for the name the clients dial, for example
    `vpn.example.com`, with this name as DNS entry of the subject alternative
    names, in **System > Certificates** (see
-   [Certificates](../../system/certificates.md)). A certificate from a
+   [Certificates](../../system/certificates/index.md)). A certificate from a
    public CA is trusted by the devices already; a certificate from an own CA
    needs that CA installed on every device.
 2. In the tunnel, set **Method** to **Signature** and select the
@@ -495,5 +495,5 @@ firewall receives the password itself.
   [LDAP and RADIUS servers](../../users-authentication/ldap-radius.md),
   [User identity](../../users-authentication/user-identity.md)
 - [Firewall Policy](../../firewall-policy.md),
-  [Certificates](../../system/certificates.md)
+  [Certificates](../../system/certificates/index.md)
 - [Firewall User Monitor](../../../monitoring/firewall-user-monitor.md)

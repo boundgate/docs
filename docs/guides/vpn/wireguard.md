@@ -54,9 +54,13 @@ generated on the firewall, which then keeps the device's private key so that
 the configuration can be shown as a QR code or downloaded at any time, or be
 made on the device, in which case only its public key is entered here.
 
-An optional **pre-shared key** per peer adds a second, symmetric secret to the
-handshake. It is stored on the firewall and is part of the device
-configuration, but is never shown on its own.
+A **pre-shared key** per peer adds a second, symmetric secret to the
+handshake and protects recorded traffic against a future quantum computer
+(see [Post-quantum cryptography](../system/certificates/post-quantum.md)).
+New remote access devices get one by default. It is stored on the firewall and
+is part of the device configuration, but is never shown on its own. Peers with
+a pre-shared key carry a **PSK** label in the peer list and the WireGuard
+Monitor.
 
 ### Allowed networks in three levels
 
@@ -290,7 +294,7 @@ uses the same editor with device defaults.
 | Key pair | **Generate on this firewall**: the firewall creates the device's key pair and keeps the private key (QR code and download possible). **Enter public key**: the device made its own keys; enter its public key. **Keep** (existing peers): leave the keys as they are. Choosing **Generate** on an existing peer replaces its keys; the old key stops working at once. |
 | Public Key | The peer's public key (44 characters, base64). |
 | Private Key | *Stored on this firewall*, with **Show QR**, or *Not stored (the device keeps it)*. Never shown in clear. |
-| Pre-shared Key | **None**, **Keep stored**, **Generate** or **Enter**. Never shown again after saving. |
+| Pre-shared Key | **None**, **Keep stored**, **Generate** or **Enter**. New remote access devices start with **Generate**; site-to-site peers with **None** (use **Enter** with the same key on both sides). Never shown again after saving. |
 
 ### Addresses
 
@@ -358,8 +362,9 @@ information:
    picture). B creates a site-to-site peer for A.
 4. Import B's pairing code on A the same way.
 
-Each firewall keeps its own private key. A pre-shared key is optional; if one
-is used, enter the same key on both peers.
+Each firewall keeps its own private key. A pre-shared key is optional and
+recommended for post-quantum resistance; if one is used, enter the same key on
+both peers.
 
 ### Configure a site-to-site peer manually
 
@@ -480,6 +485,7 @@ device's allowed IPs (**This Device Gets**).
 
 - [VPN monitors and VPN Map](monitors.md)
 - [IPsec](ipsec/index.md) and [OpenVPN](openvpn.md)
+- [Post-quantum cryptography](../system/certificates/post-quantum.md)
 - [Firewall Policy](../firewall-policy.md)
 - [Users & Authentication](../users-authentication.md)
 - [SD-WAN](../sd-wan.md)

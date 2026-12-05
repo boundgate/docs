@@ -135,4 +135,4 @@ in the issue form: the page links to the private security advisory form.
 
 - [Backup and restore](backup-restore.md)
 - Security updates
-- [Certificates](certificates.md)
+- [Certificates](certificates/index.md)

@@ -102,7 +102,7 @@ Every entry of the web interface's menu, with the guide that describes it.
 | System > Firmware & Updates | [Firmware and updates](../guides/system/firmware-updates.md) |
 | System > Settings | [Settings](../guides/system/settings.md) |
 | System > SNMP | [SNMP and LLDP](../guides/system/snmp-lldp.md) |
-| System > Certificates | [Certificates](../guides/system/certificates.md) |
+| System > Certificates | [Certificates](../guides/system/certificates/index.md) |
 
 ## Log & Report
 

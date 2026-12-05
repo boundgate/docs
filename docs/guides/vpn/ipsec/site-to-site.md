@@ -326,7 +326,7 @@ With **Method** **Signature**, both gateways authenticate with certificates
 instead of a shared secret:
 
 1. Create or import this firewall's certificate in **System > Certificates**
-   (see [Certificates](../../system/certificates.md)), and import the CA that
+   (see [Certificates](../../system/certificates/index.md)), and import the CA that
    issued the remote gateway's certificate.
 2. In the tunnel, set **Method** to **Signature**, select the **Certificate**
    and the **Peer Certificate CA**.
@@ -481,5 +481,5 @@ traversal); a 1,500-byte packet from the LAN does not fit unchanged into a
 - [Static & Policy Routes](../../routing.md),
   [Firewall Policy](../../firewall-policy.md),
   [Interfaces & Zones](../../interfaces-zones.md)
-- [Certificates](../../system/certificates.md)
+- [Certificates](../../system/certificates/index.md)
 - [Network Diagnostics](../../diagnostics.md)

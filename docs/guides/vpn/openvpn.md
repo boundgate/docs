@@ -123,6 +123,7 @@ Go to **VPN > OpenVPN**, click **Create New** on the Instances tab.
 | Port | Server: port to listen on. A new server starts with UDP 443 when no other OpenVPN server uses it, otherwise 1194 or the next free port. Client: port of the server when the remote server entries have none. |
 | Server Certificate | Server: the certificate the server presents. Site-to-site peers need a certificate of the same certificate authority. |
 | Idle logout (seconds) | Remote access: the client ends the tunnel after this time without traffic. 0: never. Default 300. |
+| TLS Key Exchange | **Hybrid ML-KEM, classical fallback** (default): TLS 1.3 with the post-quantum hybrid group X25519MLKEM768 for peers that support it, X25519 or ECDHE for all others. **Classical only**: no hybrid groups. See [Post-quantum cryptography](../system/certificates/post-quantum.md). |
 
 Advanced options (remote access):
 
@@ -370,6 +371,7 @@ port (protocol and port must match the client configuration).
 
 - [VPN monitors and VPN Map](monitors.md)
 - [IPsec](ipsec/index.md) and [WireGuard](wireguard.md)
+- [Post-quantum cryptography](../system/certificates/post-quantum.md)
 - [Firewall Policy](../firewall-policy.md)
 - [Users & Authentication](../users-authentication.md)
 - [SD-WAN](../sd-wan.md)

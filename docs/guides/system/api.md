@@ -84,7 +84,7 @@ Authorization: Basic <base64 of KEY:SECRET>
 ```
 
 Add `-k` (or the CA of the firewall's certificate) while the web interface
-uses a self-signed certificate; see [Certificates](certificates.md).
+uses a self-signed certificate; see [Certificates](certificates/index.md).
 
 ### Finding the endpoint for a task
 
