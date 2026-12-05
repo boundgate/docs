@@ -178,6 +178,7 @@ nav:
           - SSIDs: guides/wifi-controller/ssids.md
           - AP profiles and channel planning: guides/wifi-controller/ap-profiles.md
           - Managed APs and WiFi Clients: guides/wifi-controller/managed-aps-clients.md
+          - Updating access point firmware: guides/wifi-controller/firmware.md
           - Troubleshooting: guides/wifi-controller/troubleshooting.md
       - Security Profiles:
           - guides/security-profiles/index.md

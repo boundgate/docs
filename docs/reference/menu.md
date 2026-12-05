@@ -99,7 +99,7 @@ Every entry of the web interface's menu, with the guide that describes it.
 |---|---|
 | System > Administrators | [Administrators and admin profiles](../guides/system/administrators.md) |
 | System > Admin Profiles | [Administrators and admin profiles](../guides/system/administrators.md#admin-profiles-and-areas) |
-| System > Firmware & Updates | [Firmware and updates](../guides/system/firmware-updates.md) |
+| System > Firmware & Updates | [Firmware and updates](../guides/system/firmware-updates.md), [Updating access point firmware](../guides/wifi-controller/firmware.md) |
 | System > Settings | [Settings](../guides/system/settings.md) |
 | System > SNMP | [SNMP and LLDP](../guides/system/snmp-lldp.md) |
 | System > Certificates | [Certificates](../guides/system/certificates.md) |

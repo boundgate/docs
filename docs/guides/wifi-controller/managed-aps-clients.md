@@ -23,13 +23,14 @@ clients per radio, its AP profile, model and firmware.*
 | Radios | Per radio: band, current channel and clients. A planning icon marks a channel assigned by the channel planning. |
 | Clients | Number of clients; links to WiFi Clients. |
 | AP profile | The profile with the radio settings. |
-| Model, Firmware | Board name and OpenWrt release, read from the access point. |
+| Model, Firmware | Board name and OpenWrt release, read from the access point. The firmware column marks an available update, a running upgrade and a failed upgrade; see [Updating access point firmware](firmware.md). |
 
 The views **By status**, **By AP profile** and **List** group the list. The
 toolbar has **Refresh**, **Optimise channels**, **Channel planning** (see
-[AP profiles and channel planning](ap-profiles.md#channel-planning)) and
-**Push configuration**, which sends the configuration to every access point
-again. **Create New** opens the [Add access point](adopting.md) panel.
+[AP profiles and channel planning](ap-profiles.md#channel-planning)),
+**Firmware** (the release of each access point and the upgrades, see
+[Updating access point firmware](firmware.md)) and **Push configuration**,
+which sends the configuration to every access point again. **Create New** opens the [Add access point](adopting.md) panel.
 
 ### Editing an access point
 

@@ -1,12 +1,14 @@
 # Firmware and updates
 
-**Menus:** System > Firmware & Updates (Overview, Firmware, Security Updates,
-Update Settings); Help > Report a problem
+**Menus:** System > Firmware & Updates (Overview, Firmware, Access Points,
+Security Updates, Update Settings); Help > Report a problem
 
 The firewall updates two kinds of content:
 
 - **Firmware**: the operating system, the product and its plugins. Firmware
   is updated only when an administrator starts it, after a confirmation.
+- **Access point firmware**: the OpenWrt release of the access points
+  managed by the WiFi controller, on the **Access Points** tab.
 - **Security and data updates**: signatures, lists and databases used by the
   security profiles, addresses and reports. They are downloaded by the update
   scheduler, each at its own interval, without interrupting traffic.
@@ -20,6 +22,7 @@ The **Overview** tab summarises both:
 |---|---|
 | Firmware | Installed version, the result of the last update check (*Up to date*, *n update(s) available*, *Upgrade to x available*, *Reboot required*), build, operating system, architecture, last check and the number of installed plugins. **Check for updates** and **Firmware details** lead to the Firmware tab. |
 | Security Updates | Number of items, how many are up to date, need attention, failed or are not in use; the time of the last full update, the next scheduled update and the schedule. |
+| Access points | Shown when the WiFi controller manages access points: how many have an OpenWrt update, **Upgrade all** and a link to the Access Points tab. |
 | Needs attention | The items whose last update failed or whose data is outdated, with the message. |
 
 **Update all now** downloads every signature, list and database at once.
@@ -69,6 +72,16 @@ restore on new hardware), the page offers **Install missing plugins** or
 Lists the installed packages for reference. **Reinstall** reinstalls a package
 from the repository, **Lock** keeps a package at its version during updates,
 **Unlock** releases it. These actions are meant for troubleshooting.
+
+## Access Points
+
+The **Access Points** tab lists the access points managed by the WiFi
+controller with their installed and available OpenWrt release, the status and
+the last check. **Check now** checks them at once (otherwise daily),
+**Upgrade** upgrades one access point and **Upgrade all** upgrades all with an
+available update, one after the other. **Settings** sets the release series and
+automatic upgrades in a maintenance window. See
+[Updating access point firmware](../wifi-controller/firmware.md).
 
 ## Security Updates
 
@@ -128,7 +141,9 @@ in the issue form: the page links to the private security advisory form.
 
 ## Limitations
 
-- Firmware updates are never started by the scheduler.
+- Firmware updates of the firewall are never started by the scheduler.
+  Access point upgrades run on a schedule only when a maintenance window is
+  set.
 - Plugins and packages are installed from the configured mirror only.
 
 ## Related guides
