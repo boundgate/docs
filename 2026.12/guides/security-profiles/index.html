@@ -315,6 +315,8 @@
       
         
       
+        
+      
     
     
     
@@ -577,6 +579,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2423,14 +2453,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../system/high-availability/" class="md-nav__link">
+      <a href="../system/snmp-lldp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    High Availability
+    SNMP &amp; LLDP
   
 
     
@@ -2451,14 +2481,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../system/snmp-lldp/" class="md-nav__link">
+      <a href="../system/web-console/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SNMP &amp; LLDP
+    Web console
   
 
     
@@ -3397,7 +3427,7 @@ recorded. <strong>Turn on</strong> in the banner switches them on (see
 </tr>
 <tr>
 <td>SSL Inspection</td>
-<td>Always set. Flow-based: a certificate inspection profile; proxy-based: an SSL/SSH Inspection profile (<em>no-inspection</em>, certificate or deep inspection). See <a href="ssl-inspection/">SSL/SSH Inspection</a>.</td>
+<td>Always set. Flow-based: an SSL/SSH Inspection profile with certificate inspection; proxy-based: any SSL/SSH Inspection profile (no inspection, certificate or full inspection). See <a href="ssl-inspection/">SSL/SSH Inspection</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -3448,8 +3478,8 @@ internet policies:</p>
   sharing monitored; one URL path blocked), DNS Filter <em>Office</em> (own block
   list of advertising, tracking and malware domains), Application Control
   <em>Office</em> (SSH and FTP monitored, Telnet blocked), IPS <em>Office</em> (critical
-  and major client threats blocked) and the certificate inspection profile
-  <em>Office-TLS</em> (one server name blocked, one monitored).</li>
+  and major client threats blocked) and the SSL/SSH inspection profile
+  <em>Office-TLS</em> (certificate inspection: one server name blocked, one monitored).</li>
 <li><strong>Guest internet</strong> (proxy-based): Web Filter <em>Guest</em> (gambling, games and
   file sharing blocked, with block pages) and DNS Filter <em>Office</em>.</li>
 </ul>
@@ -3538,7 +3568,7 @@ engine.</p>
 <td>Security Profiles &gt; File Filter</td>
 </tr>
 <tr>
-<td><a href="ssl-inspection/">SSL/SSH Inspection</a> (with Certificate Inspection)</td>
+<td><a href="ssl-inspection/">SSL/SSH Inspection</a></td>
 <td>Security Profiles &gt; SSL/SSH Inspection</td>
 </tr>
 <tr>

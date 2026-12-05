@@ -7,13 +7,13 @@
       
       
       
-        <link rel="canonical" href="https://docs.boundgate.org/latest/guides/system/high-availability/">
+        <link rel="canonical" href="https://docs.boundgate.org/latest/guides/system/web-console/">
       
       
-        <link rel="prev" href="../backup-restore/">
+        <link rel="prev" href="../snmp-lldp/">
       
       
-        <link rel="next" href="../snmp-lldp/">
+        <link rel="next" href="../../../monitoring-logs/">
       
       
         
@@ -24,7 +24,7 @@
     
     
       
-        <title>High Availability - Boundgate documentation</title>
+        <title>Web console - Boundgate documentation</title>
       
     
     
@@ -88,7 +88,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#high-availability" class="md-skip">
+        <a href="#web-console" class="md-skip">
           Skip to content
         </a>
       
@@ -127,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              High Availability
+              Web console
             
           </span>
         </div>
@@ -312,6 +312,8 @@
   
     
     
+      
+        
       
         
       
@@ -577,6 +579,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2420,6 +2450,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../snmp-lldp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP &amp; LLDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -2439,7 +2497,7 @@
   <span class="md-ellipsis">
     
   
-    High Availability
+    Web console
   
 
     
@@ -2457,7 +2515,7 @@
   <span class="md-ellipsis">
     
   
-    High Availability
+    Web console
   
 
     
@@ -2483,110 +2541,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#concepts" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Concepts
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Concepts">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#roles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Roles
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#synchronisation-link" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Synchronisation link
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configure-the-primary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configure the primary
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Configure the primary">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#general-settings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        General Settings
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#configuration-synchronization-settings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration Synchronization Settings
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#services-to-synchronize" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Services to synchronize
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configure-the-backup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configure the backup
+        How it works
       
     </span>
   </a>
@@ -2594,43 +2552,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#synchronise" class="md-nav__link">
+  <a href="#access-rights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Synchronise
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
+        Access rights
       
     </span>
   </a>
@@ -2652,34 +2577,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../snmp-lldp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    SNMP &amp; LLDP
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -3170,110 +3067,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#concepts" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Concepts
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Concepts">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#roles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Roles
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#synchronisation-link" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Synchronisation link
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configure-the-primary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configure the primary
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Configure the primary">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#general-settings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        General Settings
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#configuration-synchronization-settings" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration Synchronization Settings
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#services-to-synchronize" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Services to synchronize
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configure-the-backup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configure the backup
+        How it works
       
     </span>
   </a>
@@ -3281,43 +3078,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#synchronise" class="md-nav__link">
+  <a href="#access-rights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Synchronise
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Example
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
+        Access rights
       
     </span>
   </a>
@@ -3352,7 +3116,7 @@
 
 
   
-    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/system/high-availability.md" title="Edit this page" class="md-content__button md-icon" rel="edit" data-umami-event="docs-edit">
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/system/web-console.md" title="Edit this page" class="md-content__button md-icon" rel="edit" data-umami-event="docs-edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
     </a>
@@ -3360,191 +3124,43 @@
   
 
 
-<h1 id="high-availability">High Availability<a class="headerlink" href="#high-availability" title="Permanent link">¶</a></h1>
-<p><strong>Menus:</strong> System &gt; High Availability &gt; Settings; System &gt; High
-Availability &gt; Status</p>
-<p>Two firewalls can work as a pair: a <strong>primary</strong> that carries the traffic and a
-<strong>backup</strong> that takes over when the primary fails. The High Availability pages
-keep the pair consistent:</p>
+<h1 id="web-console">Web console<a class="headerlink" href="#web-console" title="Permanent link">¶</a></h1>
+<p><strong>Opened with:</strong> the <strong>&gt;_</strong> button in the top bar of the web interface</p>
+<p>The web console opens a console session of the firewall in the browser. It
+shows the same console menu as SSH and the serial or video console, running
+as <code>root</code>: interface assignment, setting interface addresses, reboot, ping,
+the shell and the other console functions. No SSH client is needed and SSH
+can stay closed on every interface.</p>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
+<p>Each <strong>&gt;_</strong> click opens a console window on top of the current page. The
+window can be moved, resized, minimised to a tab at the bottom of the page,
+maximised and renamed. Its toolbar offers <strong>Copy selection</strong>, <strong>Clear
+console</strong>, <strong>Save output</strong> (the output, including the scrollback, as a text file) and
+<strong>Close</strong>. Several windows can be open at the same time; the firewall runs
+up to three console sessions in total.</p>
+<p>Behind each window the firewall starts a terminal server (ttyd) for this one
+session. It listens only on a local socket, and the web server passes the
+session to it through a random address that is valid once. The session
+ends when:</p>
 <ul>
-<li><strong>State synchronisation</strong> copies the session table from one firewall to the
-  other over a dedicated interface, so that established connections continue
-  after a takeover.</li>
-<li><strong>Configuration synchronisation</strong> copies the selected parts of the
-  primary's configuration to the backup, so that changes are made once, on the
-  primary.</li>
+<li>the window is closed or the browser leaves the page,</li>
+<li>the browser does not connect within 30 seconds of opening,</li>
+<li>there is no keyboard input for the idle timeout (15 minutes by default).</li>
 </ul>
-<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">¶</a></h2>
-<h3 id="roles">Roles<a class="headerlink" href="#roles" title="Permanent link">¶</a></h3>
-<p>Configuration is always made on the primary and pushed to the backup. The
-backup's own <strong>Synchronize Config</strong> field stays empty; changes made on the
-backup are overwritten by the next synchronisation of the same sections.</p>
-<h3 id="synchronisation-link">Synchronisation link<a class="headerlink" href="#synchronisation-link" title="Permanent link">¶</a></h3>
-<p>Use a dedicated interface between the two firewalls for state
-synchronisation, for example a direct cable on a spare port with its own small
-network. State messages are not authenticated: a shared or untrusted network
-could be used to insert sessions.</p>
-<h3 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">¶</a></h3>
-<ul>
-<li>Both firewalls run the same version (the Status page warns when they
-  differ).</li>
-<li>Both have the same interface layout, so that synchronised configuration
-  refers to the same ports.</li>
-<li>The web interface of the backup is reachable from the primary on the same
-  port and protocol, with an administrator account for the synchronisation.</li>
-</ul>
-<h2 id="configure-the-primary">Configure the primary<a class="headerlink" href="#configure-the-primary" title="Permanent link">¶</a></h2>
-<p>Go to <strong>System &gt; High Availability &gt; Settings</strong> on the primary.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/screenshots/system/ha-settings.png" data-title="System &gt; High Availability &gt; Settings" data-desc-position="bottom"><img alt="System &gt; High Availability &gt; Settings" src="../../../assets/screenshots/system/ha-settings.png"></a></p>
-<h3 id="general-settings">General Settings<a class="headerlink" href="#general-settings" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Disable preempt</td>
-<td>Advanced mode. A firewall that comes up while another is already master stays backup. Needs a reboot to take effect.</td>
-</tr>
-<tr>
-<td>Disconnect dialup interfaces</td>
-<td>While this firewall is backup, its PPP interfaces are disconnected; they reconnect when it becomes master.</td>
-</tr>
-<tr>
-<td>Synchronize all states via</td>
-<td>Interface for the state synchronisation. Choose the dedicated link. <em>Disabled</em> turns state synchronisation off.</td>
-</tr>
-<tr>
-<td>Sync compatibility</td>
-<td>Format of the state messages: <em>Series 26.7 or above</em> (default), or an older format when the peer runs an older release. Both firewalls must use the same format.</td>
-</tr>
-<tr>
-<td>Synchronize Peer IP</td>
-<td>Address of the peer on the synchronisation link. Empty: the messages are sent as multicast.</td>
-</tr>
-<tr>
-<td>Defer pfsync</td>
-<td>Advanced mode. The first packet of a session is held until the peer has confirmed the session. Adds a small delay and allows both firewalls to forward traffic at the same time.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="configuration-synchronization-settings">Configuration Synchronization Settings<a class="headerlink" href="#configuration-synchronization-settings" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Synchronize Config</td>
-<td>Address of the backup firewall that receives the configuration. Empty on the backup.</td>
-</tr>
-<tr>
-<td>Verify peer</td>
-<td>Check the TLS certificate of the backup's web interface. On a direct link this is usually not needed.</td>
-</tr>
-<tr>
-<td>Remote System Username</td>
-<td>An administrator of the backup's web interface.</td>
-</tr>
-<tr>
-<td>Remote System Password</td>
-<td>Its password.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="services-to-synchronize">Services to synchronize<a class="headerlink" href="#services-to-synchronize" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Services</td>
-<td>The configuration sections that are copied, for example <em>Firewall Policies</em>, <em>Local-In Policies</em>, <em>Central SNAT</em>, <em>Virtual IPs and IP Pools</em>, <em>IPsec</em>, <em>WireGuard</em>, <em>OpenVPN</em>, <em>Certificates and Authorities</em>, <em>Users and Groups</em>, <em>Intrusion Prevention and Certificate Inspection profiles</em>, <em>Threat Feeds and Geography</em> and <em>Security and Data Updates</em>. <strong>Select All</strong> and <strong>Clear All</strong> change the whole selection.</td>
-</tr>
-</tbody>
-</table>
-<p>Interface settings, the host name and the HA settings themselves are not
-synchronised: each firewall keeps its own.</p>
-<p>Click <strong>Apply</strong>.</p>
-<h2 id="configure-the-backup">Configure the backup<a class="headerlink" href="#configure-the-backup" title="Permanent link">¶</a></h2>
-<p>On the backup, open the same page and set <strong>Synchronize all states via</strong>,
-<strong>Sync compatibility</strong> and <strong>Synchronize Peer IP</strong> to match the primary.
-Leave <strong>Synchronize Config</strong> empty.</p>
-<h2 id="synchronise">Synchronise<a class="headerlink" href="#synchronise" title="Permanent link">¶</a></h2>
-<p>Go to <strong>System &gt; High Availability &gt; Status</strong> on the primary.</p>
-<table>
-<thead>
-<tr>
-<th>Element</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Backup firewall versions</td>
-<td>Firmware, base and kernel versions of the backup. A notice asks to update first when they differ from the primary.</td>
-</tr>
-<tr>
-<td>Synchronize and reconfigure all</td>
-<td>Copies the selected sections to the backup and applies them there.</td>
-</tr>
-<tr>
-<td>Synchronize and restart all services</td>
-<td>Copies the sections and restarts all synchronised services on the backup.</td>
-</tr>
-<tr>
-<td>Service list</td>
-<td>The services of the backup with their status; each can be started, stopped, or synchronised and restarted on its own.</td>
-</tr>
-</tbody>
-</table>
-<p>When the backup cannot be reached or the credentials are wrong, the page says
-<em>The backup firewall is not accessible (check user credentials)</em>.</p>
-<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">¶</a></h2>
-<p>Two firewalls with a direct link on port5, network 198.51.100.240/30 (primary
-.241, backup .242):</p>
-<ol>
-<li>On both: configure port5 with its address and allow the web interface on
-   it (administrative access HTTPS).</li>
-<li>On the primary: <strong>Synchronize all states via</strong> <em>port5</em>, <strong>Synchronize Peer
-   IP</strong> 198.51.100.242, <strong>Synchronize Config</strong> 198.51.100.242, the
-   credentials of an administrator of the backup, <strong>Services</strong>: Select All.
-   Apply.</li>
-<li>On the backup: <strong>Synchronize all states via</strong> <em>port5</em>, <strong>Synchronize Peer
-   IP</strong> 198.51.100.241. Apply.</li>
-<li>On the primary: <strong>Status &gt; Synchronize and reconfigure all</strong>.</li>
-</ol>
-<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">¶</a></h2>
-<ol>
-<li><strong>System &gt; High Availability &gt; Status</strong> on the primary lists the backup's
-   versions and services without an error.</li>
-<li>Create a test object on the primary, synchronise, and check that it
-   appears on the backup.</li>
-<li><strong>Log &amp; Report &gt; Events</strong> (HA Events) lists state changes of the pair and
-   failures of the state synchronisation.</li>
-</ol>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
-<ul>
-<li>Synchronisation runs from the primary to the backup only.</li>
-<li>Only the selected sections are copied; interface and HA settings stay per
-  firewall.</li>
-<li>Both firewalls must run the same version.</li>
-</ul>
+<p>Opening and closing a session is recorded in the audit log with the
+administrator's name and source address.</p>
+<h2 id="access-rights">Access rights<a class="headerlink" href="#access-rights" title="Permanent link">¶</a></h2>
+<p>The web console gives a full <code>root</code> console. It is therefore available only
+to administrators with the <strong>super_admin</strong> profile, whatever the areas of
+other admin profiles allow; for other administrators the <strong>&gt;_</strong> button is
+not shown. The connection uses the same HTTPS session as the web interface,
+so it is reachable wherever the web interface is: through the HTTPS
+Administrative Access of an interface and the
+<a href="../../local-in-policy/">Local-In policies</a>.</p>
 <h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../backup-restore/">Backup and restore</a></li>
-<li><a href="../administrators/">Administrators and admin profiles</a></li>
-<li><a href="../../interfaces-zones/">Interfaces &amp; Zones</a></li>
+<li><a href="../administrators/">Administrators &amp; Admin Profiles</a></li>
+<li><a href="../settings/">Settings</a></li>
 </ul>
 
 
@@ -3581,7 +3197,7 @@ Leave <strong>Synchronize Config</strong> empty.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../backup-restore/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Backup &amp; Restore">
+          <a href="../snmp-lldp/" class="md-footer__link md-footer__link--prev" aria-label="Previous: SNMP &amp; LLDP">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -3591,20 +3207,20 @@ Leave <strong>Synchronize Config</strong> empty.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Backup &amp; Restore
+                SNMP &amp; LLDP
               </div>
             </div>
           </a>
         
         
           
-          <a href="../snmp-lldp/" class="md-footer__link md-footer__link--next" aria-label="Next: SNMP &amp; LLDP">
+          <a href="../../../monitoring-logs/" class="md-footer__link md-footer__link--next" aria-label="Next: Monitoring &amp;amp; Logs">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                SNMP &amp; LLDP
+                Monitoring &amp; Logs
               </div>
             </div>
             <div class="md-footer__button md-icon">

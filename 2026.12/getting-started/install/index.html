@@ -317,6 +317,8 @@
       
         
       
+        
+      
     
     
     
@@ -581,6 +583,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2423,14 +2453,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/system/high-availability/" class="md-nav__link">
+      <a href="../../guides/system/snmp-lldp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    High Availability
+    SNMP &amp; LLDP
   
 
     
@@ -2451,14 +2481,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/system/snmp-lldp/" class="md-nav__link">
+      <a href="../../guides/system/web-console/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SNMP &amp; LLDP
+    Web console
   
 
     
@@ -3233,8 +3263,8 @@ the checksums themselves come from Boundgate.</p>
 </tr>
 </tbody>
 </table>
-<p>Change the password <code>boundgate</code> at the first sign-in; the setup wizard asks
-for a new one.</p>
+<p>Change the password <code>boundgate</code> at the first sign-in; the
+<a href="../setup-wizard/">setup wizard</a> asks for a new one.</p>
 <h2 id="interface-assignment">Interface assignment<a class="headerlink" href="#interface-assignment" title="Permanent link">¶</a></h2>
 <p>The first network interface becomes <strong>LAN</strong> and the second <strong>WAN</strong>. On the
 first boot, the console shows <em>Press any key to start the manual interface
@@ -3256,10 +3286,15 @@ option <strong>1) Assign interfaces</strong>.</p>
    console. The browser warns about the certificate because the firewall
    uses a self-signed certificate until you install your own; accept it to
    continue.</li>
-<li>Sign in as <code>root</code>. The <strong>setup wizard</strong> opens: it sets the host name and
-   domain, DNS servers and time zone, the WAN connection type, the LAN
-   address and the <code>root</code> password.</li>
+<li>Sign in as <code>root</code>. The <a href="../setup-wizard/">setup wizard</a> opens once:
+   it sets the host name and domain, the <code>root</code> password, the WAN
+   connection, the LAN address and DHCP server, DNS servers and time.</li>
 </ol>
+<p>A new installation starts with no forward policies, only the Implicit Deny,
+and the policy engine is always on: traffic through the firewall passes only
+once a <a href="../../guides/firewall-policy/">firewall policy</a> accepts it.
+Management from the LAN works from the start through the LAN interface's
+Administrative Access.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../guides/interfaces-zones/">Interfaces &amp; Zones</a></li>

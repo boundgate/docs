@@ -315,6 +315,8 @@
       
         
       
+        
+      
     
     
     
@@ -577,6 +579,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2714,14 +2744,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/high-availability/" class="md-nav__link">
+      <a href="../../system/snmp-lldp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    High Availability
+    SNMP &amp; LLDP
   
 
     
@@ -2742,14 +2772,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/snmp-lldp/" class="md-nav__link">
+      <a href="../../system/web-console/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SNMP &amp; LLDP
+    Web console
   
 
     
@@ -3584,8 +3614,7 @@ web and DNS traffic that is handed to the proxy is checked by its source
 address only.</p>
 <h3 id="traffic-to-the-firewall">Traffic to the firewall<a class="headerlink" href="#traffic-to-the-firewall" title="Permanent link">¶</a></h3>
 <p>The Local-In setting is evaluated before the Local-In policies and the
-firewall policies, and it works also while the Local-In policies are
-switched off. It covers everything addressed to the firewall on the selected
+firewall policies. It covers everything addressed to the firewall on the selected
 interfaces: IPsec, OpenVPN and WireGuard listeners, the web interface, SSH,
 DNS, NTP and ping. A VPN client in a blocked country is dropped before it can
 authenticate. Optionally, connections the firewall opens itself towards

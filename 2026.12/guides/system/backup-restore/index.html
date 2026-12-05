@@ -13,7 +13,7 @@
         <link rel="prev" href="../firmware-updates/">
       
       
-        <link rel="next" href="../high-availability/">
+        <link rel="next" href="../snmp-lldp/">
       
       
         
@@ -315,6 +315,8 @@
       
         
       
+        
+      
     
     
     
@@ -577,6 +579,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2506,10 +2536,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#backup-count" class="md-nav__link">
+  <a href="#remote-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Backup Count
+        Remote Backup
       
     </span>
   </a>
@@ -2603,14 +2633,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../high-availability/" class="md-nav__link">
+      <a href="../snmp-lldp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    High Availability
+    SNMP &amp; LLDP
   
 
     
@@ -2631,14 +2661,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../snmp-lldp/" class="md-nav__link">
+      <a href="../web-console/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SNMP &amp; LLDP
+    Web console
   
 
     
@@ -3188,10 +3218,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#backup-count" class="md-nav__link">
+  <a href="#remote-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Backup Count
+        Remote Backup
       
     </span>
   </a>
@@ -3295,8 +3325,12 @@
 
 
 <h1 id="backup-and-restore">Backup and restore<a class="headerlink" href="#backup-and-restore" title="Permanent link">¶</a></h1>
-<p><strong>Menus:</strong> User menu (header) &gt; Configuration &gt; Backup / Restore; User menu &gt;
-Configuration &gt; Revisions</p>
+<p><strong>Menu:</strong> User menu &gt; Configuration &gt; Backup, Restore and Revisions</p>
+<p>Backup &amp; Restore and Revisions have no entry in the sidebar. They are
+opened from the user menu: click your user name at the top right of the
+page and choose <strong>Configuration</strong>, then <strong>Backup</strong>, <strong>Restore</strong> or
+<strong>Revisions</strong>. <strong>Backup</strong> and <strong>Restore</strong> open the tabs of the same page,
+<strong>Backup &amp; Restore</strong>.</p>
 <p>The whole configuration of the firewall is one XML file: interfaces, policies,
 objects, VPNs, users, certificates with their keys, and the settings of every
 service. A backup is a copy of that file. The firewall also keeps a local
@@ -3308,21 +3342,20 @@ and undone without a backup file.</p>
 <h3 id="revisions">Revisions<a class="headerlink" href="#revisions" title="Permanent link">¶</a></h3>
 <p>Every saved change creates a revision with the time, the administrator, the
 address it came from and the page or API endpoint that made it. The number of
-revisions kept is set by <strong>Backup Count</strong>. Revisions stay on the firewall: a
+revisions kept is set under <strong>Revision settings</strong> on the Revisions page. Revisions stay on the firewall: a
 failed disk or a factory reset removes them, so download backups as well.</p>
 <h3 id="what-a-backup-contains">What a backup contains<a class="headerlink" href="#what-a-backup-contains" title="Permanent link">¶</a></h3>
 <p>The backup file contains the complete configuration, including password
 hashes, private keys of certificates, pre-shared keys and API key hashes.
 Encrypt the file or store it as securely as the firewall itself. Optionally it
-also contains the history data of the system graphs (RRD data).</p>
+also contains the history data of the monitoring graphs (RRD data).</p>
 <p>Logs, the traffic log database and downloaded security data are not part of
 the configuration; the firewall downloads the security data again after a
 restore.</p>
 <h2 id="download-a-backup">Download a backup<a class="headerlink" href="#download-a-backup" title="Permanent link">¶</a></h2>
 <ol>
-<li>Open the user menu (your user name at the top right) and choose
-   <strong>Configuration &gt; Backup / Restore</strong>.</li>
-<li>Under <strong>Download</strong>, choose the options:</li>
+<li>Open the user menu and choose <strong>Configuration &gt; Backup</strong>.</li>
+<li>Under <strong>Backup System Configuration</strong>, choose the options:</li>
 </ol>
 <table>
 <thead>
@@ -3333,33 +3366,38 @@ restore.</p>
 </thead>
 <tbody>
 <tr>
-<td>Do not backup RRD data</td>
-<td>Leave the graph history out; the file is much smaller.</td>
+<td>Encryption</td>
+<td>Encrypts the file with a <strong>Password</strong> (AES-256), entered twice in <strong>Password</strong> and <strong>Confirm password</strong>. The password is needed to restore the file; it cannot be recovered.</td>
 </tr>
 <tr>
-<td>Encrypt this configuration file</td>
-<td>Encrypt the file with a <strong>Password</strong>, entered twice. The same password is needed to restore it.</td>
+<td>Include monitoring graph data</td>
+<td>Adds the history of the system monitoring graphs (RRD data). The file gets larger.</td>
 </tr>
 </tbody>
 </table>
 <ol>
-<li>Click <strong>Download configuration</strong>. The file name contains the host name and
-   the time.</li>
+<li>Click <strong>Download</strong>. The file name contains the host name and the time.</li>
 </ol>
 <p>The firmware update dialog also offers a backup download before an update;
 see <a href="../firmware-updates/#updates">Firmware and updates</a>.</p>
-<h3 id="backup-count">Backup Count<a class="headerlink" href="#backup-count" title="Permanent link">¶</a></h3>
-<p><strong>Backup Count</strong> sets how many earlier configurations the local history keeps.
-The page shows the space the history uses; larger values use more disk space.</p>
+<h3 id="remote-backup">Remote Backup<a class="headerlink" href="#remote-backup" title="Permanent link">¶</a></h3>
+<p>When a backup provider package is installed, the <strong>Remote Backup</strong> tab
+holds its settings, for example the destination and the schedule.
+<strong>Save and test</strong> saves them and runs a backup; the page reports how many
+files the destination holds.</p>
 <h2 id="restore-a-backup">Restore a backup<a class="headerlink" href="#restore-a-backup" title="Permanent link">¶</a></h2>
 <p>Restoring replaces configuration on the running firewall. Plan a maintenance
-window: services restart, and with <strong>All</strong> the firewall should be rebooted.</p>
+window: services restart, and after a restore of the whole configuration the
+firewall should be rebooted.</p>
 <ol>
-<li>Open <strong>Configuration &gt; Backup / Restore</strong>.</li>
-<li>Under <strong>Restore</strong>, select the <strong>Restore areas</strong>: <strong>All (recommended)</strong>, or
-   only some areas, for example <em>Firewall Policies</em>, <em>Certificates and
-   Authorities</em> or <em>IPsec</em>. Restoring single areas copies only those parts of
-   the file into the running configuration.</li>
+<li>Open the user menu and choose <strong>Configuration &gt; Restore</strong>.</li>
+<li>Under <strong>Restore System Configuration</strong>, choose the <strong>File</strong> with
+   <strong>Upload</strong>. For an encrypted file, enter its <strong>Password</strong>.</li>
+<li>Choose what to restore: <strong>Whole configuration</strong> (recommended) or
+   <strong>Selected areas</strong>, then pick the <strong>Areas</strong>, for example <em>Firewall
+   Policies</em>, <em>Certificates and Authorities</em> or <em>IPsec</em>. Only these parts of
+   the file replace the current configuration; objects they refer to
+   (interfaces, addresses, certificates) are not restored with them.</li>
 <li>Choose the options:</li>
 </ol>
 <table>
@@ -3371,54 +3409,76 @@ window: services restart, and with <strong>All</strong> the firewall should be r
 </thead>
 <tbody>
 <tr>
-<td>Reboot after a successful restore</td>
-<td>Restart the firewall when the restore is done. Recommended for a full restore.</td>
+<td>Keep console settings</td>
+<td>Keeps this firewall's console settings (serial or video console, speed) instead of the ones in the file. Useful when the file comes from other hardware.</td>
 </tr>
 <tr>
-<td>Exclude console settings from import</td>
-<td>Keep this firewall's serial console settings. Useful when the file comes from other hardware.</td>
+<td>Clear revision history</td>
+<td>Removes the configuration revisions of this firewall after the restore.</td>
 </tr>
 <tr>
-<td>Flush (full) local configuration history</td>
-<td>Delete the local revisions after the restore.</td>
-</tr>
-<tr>
-<td>Configuration file is encrypted</td>
-<td>The file was downloaded encrypted; enter its password.</td>
+<td>Reboot after restore</td>
+<td>Restarts the firewall so every service runs with the restored configuration.</td>
 </tr>
 </tbody>
 </table>
 <ol>
-<li>Select the file and click <strong>Restore configuration</strong>.</li>
+<li>Click <strong>Restore</strong> and confirm.</li>
 </ol>
-<p>A full restore on other hardware needs the interface names of the
-configuration (for example the ports and VLAN parents) to exist on the new
-hardware; otherwise assign the interfaces on the console after the restore.
+<p>When the interfaces of the file do not match the ports of this firewall, the
+page says so: assign them on <strong>Network &gt; Interfaces</strong> before rebooting.
 Plugins listed in the configuration but missing on the new firewall are
 offered for installation on
 <a href="../firmware-updates/#plugins">Firmware &amp; Updates &gt; Firmware &gt; Plugins</a>.</p>
 <h2 id="compare-and-undo-changes-revisions">Compare and undo changes (Revisions)<a class="headerlink" href="#compare-and-undo-changes-revisions" title="Permanent link">¶</a></h2>
-<p>Open the user menu and choose <strong>Configuration &gt; Revisions</strong>.</p>
-<ol>
-<li>Select two revisions in <strong>Backups (compare)</strong>. Each entry shows the time,
-   the administrator with the address, and what made the change (a page or an
-   API endpoint).</li>
-<li><strong>Changes between selected versions</strong> shows the difference between the two
-   files, removed lines in red and added lines in green.</li>
-<li>The buttons under the selection act on the first selected revision:
-   <strong>Revert</strong> makes it the running configuration again, <strong>Remove</strong> deletes it
-   from the history, and <strong>Download</strong> saves it as a file.</li>
-</ol>
+<p>Open the user menu and choose <strong>Configuration &gt; Revisions</strong>. The list shows
+the <strong>Running configuration</strong> at the top and the earlier revisions with
+<strong>Revision</strong> number, <strong>Date</strong>, <strong>Administrator</strong> (with the address),
+<strong>Description</strong> (the page or API endpoint that made the change) and
+<strong>Size</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Details</td>
+<td>The changes made by the selected revision, compared with the revision before it.</td>
+</tr>
+<tr>
+<td>Diff</td>
+<td>Compares two selected revisions, or one revision with the running configuration; removed lines in red, added lines in green.</td>
+</tr>
+<tr>
+<td>Revert</td>
+<td>Makes the selected revision the running configuration. <strong>Reboot now to apply it to every service</strong> is ticked by default.</td>
+</tr>
+<tr>
+<td>Download</td>
+<td>Saves the selected revision as a file.</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Removes the selected revisions from the history.</td>
+</tr>
+</tbody>
+</table>
 <p>Reverting restores the whole configuration of that revision; changes made
-after it are undone. The revert itself becomes a new revision, so it can be
-undone the same way.</p>
+after it are undone. The configuration that was running stays available as
+a revision, so the revert can be undone the same way.</p>
+<p>The gear button of the list opens <strong>Revision settings</strong>: <strong>Revisions kept</strong>
+is the number of earlier configurations kept on the firewall (the oldest
+are removed first), and <strong>Disk space used</strong> shows the space they take.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">¶</a></h2>
 <p>Before changing the policies of the demo firewall:</p>
 <ol>
 <li>Download a backup with <strong>Encrypt this configuration file</strong> and a password.</li>
 <li>Make the change, for example a new firewall policy.</li>
 <li>Open <strong>Revisions</strong>: the latest entry names your user, your address and the
-   policy API endpoint. Compare it with the previous one to see the new
+   policy API endpoint. Select it and click <strong>Details</strong> to see the new
    policy in the configuration.</li>
 <li>To undo, select the previous revision and click <strong>Revert</strong>.</li>
 </ol>
@@ -3432,7 +3492,7 @@ undone the same way.</p>
 </ol>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <ul>
-<li>A restore of single areas does not reboot or reassign interfaces; restore
+<li>A restore of selected areas does not reassign interfaces; restore
   <em>Interfaces</em> together with the objects that use them.</li>
 <li>Revisions are local to the firewall and are lost with its disk.</li>
 <li>Downloaded security data (signatures, lists, databases) is not part of the
@@ -3442,8 +3502,6 @@ undone the same way.</p>
 <ul>
 <li><a href="../firmware-updates/">Firmware and updates</a></li>
 <li><a href="../administrators/">Administrators and admin profiles</a></li>
-<li><a href="../high-availability/">High Availability</a>: configuration synchronisation to
-  a second firewall</li>
 </ul>
 
 
@@ -3497,13 +3555,13 @@ undone the same way.</p>
         
         
           
-          <a href="../high-availability/" class="md-footer__link md-footer__link--next" aria-label="Next: High Availability">
+          <a href="../snmp-lldp/" class="md-footer__link md-footer__link--next" aria-label="Next: SNMP &amp; LLDP">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                High Availability
+                SNMP &amp; LLDP
               </div>
             </div>
             <div class="md-footer__button md-icon">

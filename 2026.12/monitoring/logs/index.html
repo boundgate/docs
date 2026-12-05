@@ -315,6 +315,8 @@
       
         
       
+        
+      
     
     
     
@@ -577,6 +579,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2419,14 +2449,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/system/high-availability/" class="md-nav__link">
+      <a href="../../guides/system/snmp-lldp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    High Availability
+    SNMP &amp; LLDP
   
 
     
@@ -2447,14 +2477,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/system/snmp-lldp/" class="md-nav__link">
+      <a href="../../guides/system/web-console/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SNMP &amp; LLDP
+    Web console
   
 
     
@@ -2899,6 +2929,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#session-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local Logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remote-syslog-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Syslog Servers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3331,6 +3411,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#session-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local Logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remote-syslog-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Syslog Servers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preferences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3633,8 +3763,12 @@ session in the traffic log.</p>
 traffic or security log. Filters work as on the log pages, so a ranking can be
 narrowed to an interface, a policy or a user.</p>
 <h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">¶</a></h2>
-<p><strong>Log &amp; Report &gt; Settings</strong> controls what is recorded.</p>
+<p><strong>Log &amp; Report &gt; Settings</strong> controls what is recorded, how long it is kept
+and which servers receive the log messages. <strong>Show advanced options</strong>
+reveals the fields marked <em>advanced</em>. <strong>Apply</strong> saves the page; changes to
+the remote syslog servers apply right away.</p>
 <p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/monitoring/log-settings.png" data-title="Log &amp; Report &gt; Settings" data-desc-position="bottom"><img alt="Log &amp; Report &gt; Settings" src="../../assets/screenshots/monitoring/log-settings.png"></a></p>
+<h3 id="session-logging">Session Logging<a class="headerlink" href="#session-logging" title="Permanent link">¶</a></h3>
 <table>
 <thead>
 <tr>
@@ -3644,48 +3778,137 @@ narrowed to an interface, a policy or a user.</p>
 </thead>
 <tbody>
 <tr>
-<td>Enable session logging</td>
-<td>Record one entry per session. Policies need logging turned on to record the start of their sessions.</td>
+<td>Session logging</td>
+<td>One record per session in Forward Traffic and Local Traffic: the start from the policy log (policy, interfaces, action), the end from the flow export (bytes, packets, duration, NAT). Only policies with logging on record their start. On by default.</td>
 </tr>
 <tr>
-<td>Keep logs (days)</td>
-<td>Records older than this are removed every hour. Default 30, up to 3650.</td>
+<td>Local traffic logging</td>
+<td>Also record sessions to and from the firewall itself (Local Traffic). On by default.</td>
 </tr>
 <tr>
-<td>Maximum database size (MB)</td>
-<td>When the database grows beyond this size, the oldest records are removed first. Default 1024.</td>
+<td>Sessions without start log</td>
+<td>Also record the sessions of policies without logging, from their end record only; these records have no policy name. On by default.</td>
 </tr>
 <tr>
-<td>Flow export port</td>
-<td>Advanced mode. Local UDP port of the internal session end records (default 2056); change it only when another service uses the port.</td>
-</tr>
-<tr>
-<td>Log local traffic</td>
-<td>Also record sessions to and from the firewall itself (Local Traffic).</td>
-</tr>
-<tr>
-<td>Record sessions without start log</td>
-<td>Record sessions of rules without logging from their end record only; these records have no policy name.</td>
-</tr>
-<tr>
-<td>Collect events</td>
+<td>Event logging</td>
 <td>Record the system, router, VPN, SD-WAN, user and HA events (Events).</td>
 </tr>
 <tr>
-<td>Record debug events</td>
-<td>Advanced mode. Also record routine lines as Debug events.</td>
+<td>Debug events</td>
+<td>Advanced. Also record the routine lines the events leave out as Debug events; they are shown only when filtering on the type Debug.</td>
 </tr>
 <tr>
-<td>Use DNS lookups</td>
-<td>Add destination host names from the DNS service, and record DNS block list hits as security events.</td>
+<td>Flow export port</td>
+<td>Advanced. Local UDP port (on 127.0.0.1) of the internal session end records, default 2056; change it only when another service uses the port.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="local-logs">Local Logs<a class="headerlink" href="#local-logs" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep session logs (days)</td>
+<td>Sessions, security events and events older than this are removed every hour. Default 30, 1 to 3650.</td>
 </tr>
 <tr>
-<td>Use intrusion detection</td>
-<td>Record intrusion prevention alerts as security events, and add applications and TLS server names to the sessions.</td>
+<td>Session log size limit (MB)</td>
+<td>When the session log database grows beyond this size, the oldest records are removed first. Default 1024.</td>
+</tr>
+<tr>
+<td>Keep system logs (days)</td>
+<td>System log files (one per day and service) older than this are removed every night.</td>
+</tr>
+<tr>
+<td>System log file size limit (MB)</td>
+<td>Advanced. A system log file larger than this is rotated early. Empty: no limit.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="remote-syslog-servers">Remote Syslog Servers<a class="headerlink" href="#remote-syslog-servers" title="Permanent link">¶</a></h3>
+<p>The firewall sends its system log messages to these servers as they are
+written. The list shows each server with its address and port, protocol,
+log types, minimum severity and status; <strong>Add Syslog Server</strong> creates one.
+Without a server, log messages are kept on the firewall only.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td><strong>Enabled</strong> or <strong>Disabled</strong>.</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Description of the server.</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>IP address or host name.</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td><strong>UDP</strong>, <strong>TCP</strong> or <strong>TLS</strong>.</td>
+</tr>
+<tr>
+<td>IP version</td>
+<td><strong>IPv4</strong> or <strong>IPv6</strong>.</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>Destination port, default 514.</td>
+</tr>
+<tr>
+<td>Client certificate</td>
+<td>TLS only, optional: a certificate from System &gt; Certificates for servers that require TLS client authentication.</td>
+</tr>
+<tr>
+<td>Log types</td>
+<td><strong>All</strong>: every system log message. <strong>Specify</strong>: only the selected types, picked one per row: <em>Traffic</em>, <em>Security (intrusion prevention, scan detection)</em>, <em>DNS</em>, <em>DHCP</em>, <em>VPN</em>, <em>Administration (audit, logins, configuration, updates)</em>, <em>Routing and gateways</em> and <em>System (kernel and services)</em>.</td>
+</tr>
+<tr>
+<td>Minimum severity</td>
+<td>Messages of this severity and more severe ones are sent: <strong>All (debug and above)</strong> or a level from <em>Emergency</em> to <em>Information</em>.</td>
+</tr>
+<tr>
+<td>Facilities</td>
+<td>Only messages of the selected syslog facilities, picked one per row. None selected: all facilities.</td>
+</tr>
+<tr>
+<td>RFC 5424 format</td>
+<td>Send messages in the RFC 5424 format (structured, with the year and time zone) instead of the BSD format (RFC 3164).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="preferences">Preferences<a class="headerlink" href="#preferences" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resolve host names</td>
+<td>Add destination host names from the DNS cache and query log of the firewall, and record DNS filter hits as security events. On by default.</td>
+</tr>
+<tr>
+<td>Use intrusion prevention data</td>
+<td>Record intrusion prevention alerts as security events, and add applications and TLS server names to the sessions, while the engine runs. On by default.</td>
 </tr>
 <tr>
 <td>Resolve countries</td>
-<td>Add the country of public addresses, from the GeoIP database.</td>
+<td>Add the country of public addresses, from the downloaded geography data. On by default.</td>
 </tr>
 </tbody>
 </table>

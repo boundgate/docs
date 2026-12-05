@@ -315,6 +315,8 @@
       
         
       
+        
+      
     
     
     
@@ -577,6 +579,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2708,14 +2738,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../system/high-availability/" class="md-nav__link">
+      <a href="../system/snmp-lldp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    High Availability
+    SNMP &amp; LLDP
   
 
     
@@ -2736,14 +2766,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../system/snmp-lldp/" class="md-nav__link">
+      <a href="../system/web-console/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SNMP &amp; LLDP
+    Web console
   
 
     
@@ -3535,9 +3565,11 @@ Administrative Access of the interface, then add an ACCEPT policy for the
 workstation followed by a DENY policy for everyone else. A service that is
 not ticked in the Administrative Access stays closed whatever the policies
 say.</p>
-<p>The Administrative Access is enforced while <strong>Enable Local-In policy</strong> is on
-(Settings tab). While it is off, the page shows that the policies are not
-enforced, and traffic to the firewall is handled by the system's own rules.</p>
+<p>Local-In policy is always active; there is no setting to switch it off and
+no separate anti-lockout rule. Management access comes only from the
+Administrative Access of each interface. On a new installation the LAN
+interface has HTTPS, HTTP, SSH and PING ticked for IPv4 and IPv6, so the
+firewall can be managed from the LAN from the first sign-in.</p>
 <h3 id="evaluation-order">Evaluation order<a class="headerlink" href="#evaluation-order" title="Permanent link">¶</a></h3>
 <p>Traffic to the firewall is checked in this order; the first entry that
 decides ends the evaluation:</p>
@@ -3555,7 +3587,6 @@ decides ends the evaluation:</p>
    firewall offers (see <a href="#implicit-services">Implicit services</a>).</li>
 <li><strong>Implicit Deny</strong>.</li>
 </ol>
-<p>Steps 1 and 2 apply also while the Local-In policies are switched off.</p>
 <h3 id="implicit-services">Implicit services<a class="headerlink" href="#implicit-services" title="Permanent link">¶</a></h3>
 <p>The firewall opens the services it needs for its own configuration. They are
 listed read-only below the custom policies, each with the interface (<strong>From</strong>
@@ -3570,7 +3601,7 @@ column), service, port and protocol:</p>
 <tbody>
 <tr>
 <td>Implicit - Admin</td>
-<td>The Administrative Access of each interface (one row per service and IP version); a row <em>Anti-lockout: admin ports not ticked</em> where a management port is blocked because it is not ticked in the interface's Administrative Access</td>
+<td>The Administrative Access of each interface (one row per service and IP version). A management service that is not ticked on an interface has no row and is closed there.</td>
 </tr>
 <tr>
 <td>Implicit - Network provided</td>
@@ -3684,9 +3715,6 @@ names the fixed HTTPS or SSH service while the management port of the
 firewall was changed, a banner offers <strong>Use ADMIN-HTTPS / ADMIN-SSH</strong>: the
 built-in services <em>ADMIN-HTTPS</em>, <em>ADMIN-HTTP</em>, <em>ADMIN-SSH</em> and <em>ADMIN-SNMP</em>
 always follow the configured management ports.</p>
-<p>The <strong>Takeover report</strong> band lists how the firewall rules of an earlier
-configuration were converted to Local-In and firewall policies when the
-product was installed.</p>
 <h2 id="create-a-local-in-policy">Create a Local-In policy<a class="headerlink" href="#create-a-local-in-policy" title="Permanent link">¶</a></h2>
 <ol>
 <li>Go to <strong>Policy &amp; Objects &gt; Local-In Policy</strong>.</li>
@@ -3772,10 +3800,6 @@ firewall. <strong>Save</strong> applies them with the same rollback timer.</p>
 </thead>
 <tbody>
 <tr>
-<td>Enable Local-In policy</td>
-<td>Switches the Local-In policies and the enforcement of the Administrative Access on. Before switching it on, a warning shows that traffic no policy, Administrative Access entry or system service accepts will be blocked.</td>
-</tr>
-<tr>
 <td>Implicit deny</td>
 <td><strong>System</strong> or <strong>Strict</strong>, see <a href="#implicit-deny">Implicit deny</a>.</td>
 </tr>
@@ -3788,7 +3812,7 @@ firewall. <strong>Save</strong> applies them with the same rollback timer.</p>
 <h3 id="geo-blocking">Geo Blocking<a class="headerlink" href="#geo-blocking" title="Permanent link">¶</a></h3>
 <p>Geo Blocking on this tab blocks connections to the firewall from the
 countries of a profile: VPN listeners, administrative access and every other
-service, before the Local-In policies and also while they are switched off.
+service, before the Local-In policies.
 The profile itself is defined under <strong>Security Profiles &gt; Geo Blocking</strong>.</p>
 <table>
 <thead>

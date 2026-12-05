@@ -315,6 +315,8 @@
       
         
       
+        
+      
     
     
     
@@ -577,6 +579,34 @@
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/setup-wizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1041,6 +1071,17 @@
     <span class="md-ellipsis">
       
         How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-default-performance-sla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The default performance SLA
       
     </span>
   </a>
@@ -3046,14 +3087,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../system/high-availability/" class="md-nav__link">
+      <a href="../system/snmp-lldp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    High Availability
+    SNMP &amp; LLDP
   
 
     
@@ -3074,14 +3115,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../system/snmp-lldp/" class="md-nav__link">
+      <a href="../system/web-console/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    SNMP &amp; LLDP
+    Web console
   
 
     
@@ -3712,6 +3753,17 @@
     <span class="md-ellipsis">
       
         How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-default-performance-sla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The default performance SLA
       
     </span>
   </a>
@@ -4555,12 +4607,72 @@ timeout counts as lost.</p>
 A member without a performance SLA shows <strong>not measured</strong> and is treated as
 alive, so it is not removed from the selections when its link fails. Cover
 every member with at least one performance SLA.</p>
+<h3 id="the-default-performance-sla">The default performance SLA<a class="headerlink" href="#the-default-performance-sla" title="Permanent link">¶</a></h3>
+<p>A new installation contains the performance SLA <strong>Default_DNS</strong>. It pings
+the DNS servers the firewall itself uses (<strong>Server</strong>: <strong>System DNS</strong>, the
+configured servers and those provided by the internet provider, updated
+when they change) from every SD-WAN member:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP Version, Protocol</td>
+<td>IPv4, Ping</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>System DNS</td>
+</tr>
+<tr>
+<td>Participants</td>
+<td>Empty: all SD-WAN members</td>
+</tr>
+<tr>
+<td>Check interval</td>
+<td>1000 ms</td>
+</tr>
+<tr>
+<td>Probe timeout</td>
+<td>1000 ms</td>
+</tr>
+<tr>
+<td>Failed probes before down</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Successful probes before up</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Probe count</td>
+<td>30</td>
+</tr>
+<tr>
+<td>SLA target 1</td>
+<td>Latency 250 ms, jitter 50 ms, packet loss 5 %</td>
+</tr>
+<tr>
+<td>Update static route</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<p>Until WAN interfaces are added to an SD-WAN zone, the SLA has no members to
+measure. Once they are, every member is monitored without further setup.
+Edit the SLA or add your own when other servers or targets suit the links
+better.</p>
 <h3 id="configuration-example_1">Configuration example<a class="headerlink" href="#configuration-example_1" title="Permanent link">¶</a></h3>
 <p>Create the performance SLA <em>Internet</em> of the example network:</p>
 <ol>
 <li>On the <strong>Performance SLAs</strong> tab, click <strong>Create New</strong>.</li>
 <li><strong>Name</strong>: Internet; <strong>IP Version</strong>: IPv4; <strong>Protocol</strong>: Ping.</li>
-<li><strong>Server</strong>: 203.0.113.80 and, in a second row, 203.0.113.53.</li>
+<li><strong>Server</strong>: Specify; <strong>Servers</strong>: 203.0.113.80 and, in a second row,
+   203.0.113.53.</li>
 <li><strong>Participants</strong>: leave empty, so that all members are measured.</li>
 <li>Under <strong>SLA Target</strong>, click <strong>Add target</strong> twice: target 1 with latency
    50 ms, jitter 10 ms, packet loss 2 %; target 2 with 150 ms, 30 ms, 5 %.</li>
@@ -4591,6 +4703,10 @@ every member with at least one performance SLA.</p>
 </tr>
 <tr>
 <td>Server</td>
+<td>Ping and DNS: <strong>Specify</strong> (default) or <strong>System DNS</strong>, the DNS servers this firewall uses (configured and provided by the internet provider), updated when they change.</td>
+</tr>
+<tr>
+<td>Servers</td>
 <td>One or two servers, as address or host name. The second server is used when the first does not answer. Choose servers that are reachable through every member and answer reliably.</td>
 </tr>
 <tr>
