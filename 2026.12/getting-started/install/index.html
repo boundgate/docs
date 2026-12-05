@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Install Boundgate: installer and disk images, writing the image, installation to disk, the first login and the setup wizard.">
+        <meta name="description" content="Install Boundgate step by step: choose and verify the image, write it to a USB stick with balenaEtcher, Rufus or dd, boot the installer, install to disk, and sign in for the first time.">
       
       
       
@@ -423,6 +423,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#what-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -434,10 +445,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#images" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Images
+        How it works
       
     </span>
   </a>
@@ -445,10 +456,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-to-disk" class="md-nav__link">
+  <a href="#step-1-choose-the-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install to disk
+        Step 1: Choose the image
       
     </span>
   </a>
@@ -456,10 +467,115 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#first-login" class="md-nav__link">
+  <a href="#step-2-download-and-verify-the-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        First login
+        Step 2: Download and verify the image
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-write-the-image-to-a-usb-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Write the image to a USB stick
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Write the image to a USB stick">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-balenaetcher-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With balenaEtcher (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-rufus-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Rufus (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the command line
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-connect-to-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Connect to the console
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-boot-from-the-usb-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Boot from the USB stick
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-install-to-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Install to disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#virtual-machines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Virtual machines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
       
     </span>
   </a>
@@ -2868,6 +2984,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#what-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2879,10 +3006,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#images" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Images
+        How it works
       
     </span>
   </a>
@@ -2890,10 +3017,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-to-disk" class="md-nav__link">
+  <a href="#step-1-choose-the-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install to disk
+        Step 1: Choose the image
       
     </span>
   </a>
@@ -2901,10 +3028,115 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#first-login" class="md-nav__link">
+  <a href="#step-2-download-and-verify-the-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        First login
+        Step 2: Download and verify the image
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-write-the-image-to-a-usb-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Write the image to a USB stick
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3: Write the image to a USB stick">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-balenaetcher-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With balenaEtcher (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-rufus-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With Rufus (Windows)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-command-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the command line
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-connect-to-the-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Connect to the console
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-boot-from-the-usb-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Boot from the USB stick
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-install-to-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Install to disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#virtual-machines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Virtual machines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
       
     </span>
   </a>
@@ -2963,70 +3195,399 @@
 <a href="https://boundgate.org/download/">download page</a> with signed checksums. It is
 a separate product: existing OPNsense installations are not converted. A
 configuration can be rebuilt on a new Boundgate installation.</p>
+<p>This guide walks through the installation from the download to the first
+sign-in. Each step names a graphical tool first; the command-line
+equivalent follows for those who prefer it.</p>
+<h2 id="what-it-is">What it is<a class="headerlink" href="#what-it-is" title="Permanent link">¶</a></h2>
+<p>An installation has two parts. First a <strong>live system</strong> runs from a USB
+stick (or, in a virtual machine, from the ISO). It starts with a working
+default configuration and contains the installer. The installer then copies
+the system to the internal disk of the firewall. After a reboot without the
+USB stick, the firewall runs from its own disk.</p>
+<p>The preinstalled images (nano and the virtual machine disk) skip the
+installer: they are the finished system and boot directly.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">¶</a></h2>
 <p>Boundgate runs on 64-bit x86 (amd64) hardware and on virtual machines with
 UEFI or BIOS firmware. It needs at least two network interfaces, one for the
 internet (WAN) and one for the internal network (LAN). Recommended
 processor, memory and storage sizes for routing, inspection and VPN use are
 listed under <a href="https://boundgate.org/hardware/">Hardware requirements</a>.</p>
-<h2 id="images">Images<a class="headerlink" href="#images" title="Permanent link">¶</a></h2>
+<p>For an installation on hardware you also need:</p>
+<ul>
+<li>a USB stick of at least 4 GB; everything on it is erased</li>
+<li>a computer to download and write the image (Windows, macOS or Linux)</li>
+<li>a monitor and keyboard on the firewall, or a serial console cable for
+  appliances without a video output</li>
+</ul>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Choose the image</strong> that matches the firewall.</li>
+<li><strong>Download and verify</strong> it, so you know the file is complete and
+   unchanged.</li>
+<li><strong>Write the image</strong> to a USB stick.</li>
+<li><strong>Boot</strong> the firewall from the USB stick and start the installer.</li>
+<li><strong>Install</strong> to the internal disk and reboot.</li>
+<li><strong>Sign in</strong> to the web interface and complete the setup wizard.</li>
+</ol>
+<h2 id="step-1-choose-the-image">Step 1: Choose the image<a class="headerlink" href="#step-1-choose-the-image" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
 <th>Image</th>
+<th>File</th>
 <th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ISO installer</td>
-<td>Virtual machines, virtual media or an optical drive</td>
-</tr>
-<tr>
 <td>USB installer (VGA)</td>
-<td>Physical firewalls with a video output</td>
+<td><code>…-vga-amd64.img.bz2</code></td>
+<td>Physical firewalls with a monitor and keyboard</td>
 </tr>
 <tr>
 <td>USB installer (serial)</td>
-<td>Appliances with a serial console (115200 baud)</td>
+<td><code>…-serial-amd64.img.bz2</code></td>
+<td>Appliances with a serial console and no video output</td>
+</tr>
+<tr>
+<td>ISO installer</td>
+<td><code>…-dvd-amd64.iso.bz2</code></td>
+<td>Virtual machines, virtual media or an optical drive</td>
 </tr>
 <tr>
 <td>Preinstalled (nano)</td>
+<td><code>…-nano-amd64.img.bz2</code></td>
 <td>Ready-to-run system for a USB stick, SD/CF card or SSD</td>
 </tr>
 <tr>
 <td>Virtual machine disk</td>
-<td>Preinstalled qcow2 disk for KVM-based hypervisors</td>
+<td><code>…-vm-amd64.qcow2</code></td>
+<td>Preinstalled disk for KVM-based hypervisors</td>
 </tr>
 </tbody>
 </table>
-<p>The <code>.bz2</code> images are compressed; decompress them before use. Check the
-download against <code>SHA256SUMS</code> and its signature as described on the
-download page.</p>
-<h2 id="install-to-disk">Install to disk<a class="headerlink" href="#install-to-disk" title="Permanent link">¶</a></h2>
+<p>If unsure, choose the <strong>USB installer (VGA)</strong> for hardware and the
+<strong>virtual machine disk</strong> or the <strong>ISO installer</strong> for a virtual machine
+(see <a href="#virtual-machines">Virtual machines</a>).</p>
+<p>The <code>.bz2</code> images are compressed with bzip2. balenaEtcher and Rufus write
+them as they are; for the command line and for virtual machines,
+decompress them first.</p>
+<h2 id="step-2-download-and-verify-the-image">Step 2: Download and verify the image<a class="headerlink" href="#step-2-download-and-verify-the-image" title="Permanent link">¶</a></h2>
+<p>Download the image from the <a href="https://boundgate.org/download/">download page</a>.
+The table there lists the <strong>SHA-256</strong> checksum of every file. Compare it
+with the checksum of the downloaded file: when both match, the download is
+complete and unchanged.</p>
+<p>Checking the download is a separate step from the verification that
+balenaEtcher or Rufus carry out after writing. Those tools compare the USB
+stick with the file on your computer; only the checksum shows that the file
+itself is the one published.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><strong>Graphical:</strong> install <a href="https://github.com/namazso/OpenHashTab">OpenHashTab</a>
+(free and open source, GPL-3.0). Right-click the downloaded file, choose
+<strong>Properties</strong> and open the <strong>Hashes</strong> tab. Paste the checksum from the
+download page into the field at the bottom: OpenHashTab shows whether it
+matches the SHA-256 of the file.</p>
+<p>If <a href="https://www.7-zip.org/">7-Zip</a> is already installed, right-click the
+file and choose <strong>7-Zip &gt; CRC SHA &gt; SHA-256</strong> instead, then compare the
+value with the download page.</p>
+<p><strong>Command line:</strong> open <em>Command Prompt</em> in the download folder and run</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>certutil -hashfile Boundgate-VERSION-vga-amd64.img.bz2 SHA256
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Open <em>Terminal</em> (Applications &gt; Utilities), type <code>shasum -a 256</code>
+followed by a space, drag the downloaded file into the window and press
+Return:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>shasum -a 256 ~/Downloads/Boundgate-VERSION-vga-amd64.img.bz2
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sha256sum ~/Downloads/Boundgate-VERSION-vga-amd64.img.bz2
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The download page also describes how to check the signature of the
+checksum list <code>SHA256SUMS</code> with the Boundgate release key, which proves that
+the checksums themselves come from Boundgate.</p>
+<h2 id="step-3-write-the-image-to-a-usb-stick">Step 3: Write the image to a USB stick<a class="headerlink" href="#step-3-write-the-image-to-a-usb-stick" title="Permanent link">¶</a></h2>
+<p>Writing the image replaces everything on the USB stick, including its
+partitions. Copying the file onto the stick in the file manager does not
+work: the stick must be written as a whole disk.</p>
+<div class="admonition warning">
+<p class="admonition-title">Writing erases the target disk</p>
+<p>Every tool below overwrites the selected disk completely. Remove other
+USB drives and memory cards before you start, and check the disk name
+and size twice before you confirm. Choosing the wrong disk destroys the
+data on it.</p>
+</div>
+<h3 id="with-balenaetcher-recommended">With balenaEtcher (recommended)<a class="headerlink" href="#with-balenaetcher-recommended" title="Permanent link">¶</a></h3>
+<p><a href="https://etcher.balena.io/">balenaEtcher</a> is free and open source
+(Apache-2.0) and runs on Windows, macOS and Linux. It writes <code>.img</code>, <code>.iso</code>
+and <code>.bz2</code>-compressed images directly, without a separate decompression
+step, and verifies the USB stick after writing.</p>
 <ol>
-<li>Write the USB image to the whole stick, or attach the ISO to the virtual
-   machine as a CD/DVD drive.</li>
-<li>Boot from the medium. The live system starts with the default
-   configuration.</li>
-<li>Log in on the console as <code>installer</code> with password <code>boundgate</code>.</li>
-<li>Choose ZFS or UFS and the target disk, confirm, and reboot without the
-   installation medium.</li>
+<li>Install and start balenaEtcher.</li>
+<li>Click <strong>Flash from file</strong> and select the downloaded <code>.img.bz2</code> file.</li>
+<li>Click <strong>Select target</strong> and choose the USB stick. Check its size.</li>
+<li>Click <strong>Flash!</strong> and confirm the administrator prompt. Wait until
+   writing and validation are complete.</li>
+<li>Remove the USB stick. If the computer reports that the stick cannot be
+   read, choose <em>Eject</em> or <em>Ignore</em>: do not format it.</li>
+</ol>
+<h3 id="with-rufus-windows">With Rufus (Windows)<a class="headerlink" href="#with-rufus-windows" title="Permanent link">¶</a></h3>
+<p><a href="https://rufus.ie/">Rufus</a> is free and open source (GPL-3.0) and runs on
+Windows. It opens <code>.img</code> files and compressed images such as <code>.bz2</code>
+directly and writes them as a disk image (DD mode).</p>
+<ol>
+<li>Start Rufus and select the USB stick under <strong>Device</strong>.</li>
+<li>Click <strong>SELECT</strong> and choose the downloaded <code>.img.bz2</code> file.</li>
+<li>Leave the other settings as Rufus sets them for a disk image and click
+   <strong>START</strong>.</li>
+<li>Confirm the warning that all data on the device will be destroyed, and
+   wait until the status shows <strong>READY</strong>.</li>
+</ol>
+<h3 id="on-the-command-line">On the command line<a class="headerlink" href="#on-the-command-line" title="Permanent link">¶</a></h3>
+<p>Decompress the image first. <code>-k</code> keeps the compressed file:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bunzip2 -k Boundgate-VERSION-vga-amd64.img.bz2
+</code></pre></div>
+<p>On Windows, decompress with 7-Zip (right-click the file, <strong>7-Zip &gt; Extract
+Here</strong>) and write the image with balenaEtcher or Rufus.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>
+<p>Insert the USB stick and list the disks:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lsblk -d -o NAME,SIZE,MODEL,TRAN
+</code></pre></div>
+<p>The USB stick shows <code>usb</code> in the <code>TRAN</code> column, for example <code>sdb</code>.
+Compare the size with the stick.</p>
+</li>
+<li>
+<p>Unmount any partitions of the stick that the desktop mounted
+   automatically, for example <code>sudo umount /dev/sdb1</code>.</p>
+</li>
+<li>
+<p>Write the image. Replace <code>sdX</code> with the name of the stick; use the
+   whole disk (<code>sdb</code>), not a partition (<code>sdb1</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo dd if=Boundgate-VERSION-vga-amd64.img of=/dev/sdX bs=1M conv=fsync status=progress
+</code></pre></div>
+</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Double-check the device</p>
+<p><code>dd</code> writes to the device you name without asking. A wrong name
+overwrites another disk of the computer, including the system disk.</p>
+</div>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>
+<p>Insert the USB stick and list the disks:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>diskutil list external
+</code></pre></div>
+<p>Note the identifier of the stick, for example <code>/dev/disk4</code>, and
+compare the size with the stick.</p>
+</li>
+<li>
+<p>Unmount the stick (it stays connected):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>diskutil unmountDisk /dev/diskN
+</code></pre></div>
+</li>
+<li>
+<p>Write the image to the raw device <code>/dev/rdiskN</code>, which is faster
+   than <code>/dev/diskN</code>. Replace <code>N</code> with the number from step 1:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo dd if=Boundgate-VERSION-vga-amd64.img of=/dev/rdiskN bs=1m
+</code></pre></div>
+<p>Press Ctrl+T to see the progress.</p>
+</li>
+<li>
+<p>Eject the stick: <code>diskutil eject /dev/diskN</code></p>
+</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Double-check the device</p>
+<p><code>dd</code> writes to the device you name without asking. A wrong number
+overwrites another disk of the computer, including the system disk.</p>
+</div>
+</div>
+</div>
+</div>
+<h2 id="step-4-connect-to-the-console">Step 4: Connect to the console<a class="headerlink" href="#step-4-connect-to-the-console" title="Permanent link">¶</a></h2>
+<p>The installer runs on the console of the firewall.</p>
+<ul>
+<li><strong>USB installer (VGA):</strong> connect a monitor and a USB keyboard.</li>
+<li><strong>USB installer (serial):</strong> connect the serial console port of the
+  appliance to your computer and open a terminal program with the settings
+  <strong>115200 baud, 8 data bits, no parity, 1 stop bit (8N1)</strong>, no flow
+  control.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Windows</label><label for="__tabbed_3_2">macOS</label><label for="__tabbed_3_3">Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Use <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">PuTTY</a> (free
+and open source, MIT licence). Find the COM port of the console cable in
+<em>Device Manager &gt; Ports (COM &amp; LPT)</em>. In PuTTY choose <strong>Serial</strong>, enter
+the port (for example <code>COM3</code>) and the speed <code>115200</code>, and click
+<strong>Open</strong>.</p>
+</div>
+<div class="tabbed-block">
+<p>Find the device of the console cable with <code>ls /dev/cu.*</code>, then connect
+with <code>screen</code> or <code>cu</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>screen /dev/cu.usbserial-XXXX 115200
+</code></pre></div>
+<p>End <code>screen</code> with Ctrl+A, then K and Y.</p>
+</div>
+<div class="tabbed-block">
+<p>The console cable usually appears as <code>/dev/ttyUSB0</code> (or
+<code>/dev/ttyACM0</code>). Connect with <code>screen</code>, <code>minicom</code> or <code>cu</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo screen /dev/ttyUSB0 115200
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>sudo minicom -D /dev/ttyUSB0 -b 115200
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>sudo cu -l /dev/ttyUSB0 -s 115200
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="step-5-boot-from-the-usb-stick">Step 5: Boot from the USB stick<a class="headerlink" href="#step-5-boot-from-the-usb-stick" title="Permanent link">¶</a></h2>
+<ol>
+<li>Insert the USB stick into the firewall and switch it on.</li>
+<li>Open the boot menu and choose the USB stick. The key depends on the
+   manufacturer and is usually shown briefly at power-on; common keys are
+   F11, F12, F8 or Esc. On appliances with a serial console the boot menu
+   appears in the terminal. Alternatively, put the USB stick first in the
+   boot order in the firmware setup.</li>
+<li>The live system starts. This takes a few minutes and ends with a
+   <code>login:</code> prompt.</li>
+</ol>
+<p>Both UEFI and BIOS (legacy) firmware are supported.</p>
+<h2 id="step-6-install-to-disk">Step 6: Install to disk<a class="headerlink" href="#step-6-install-to-disk" title="Permanent link">¶</a></h2>
+<p>The live system accepts two logins:</p>
+<table>
+<thead>
+<tr>
+<th>Login</th>
+<th>Password</th>
+<th>Starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>installer</code></td>
+<td><code>boundgate</code></td>
+<td>The installer</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td><code>boundgate</code></td>
+<td>The console menu of the live system</td>
+</tr>
+</tbody>
+</table>
+<p>Log in as <code>installer</code> with password <code>boundgate</code>. The installer is operated
+with the arrow keys, Tab, Space (to tick an entry) and Enter.</p>
+<ol>
+<li><strong>Keymap Selection</strong> (VGA console only): choose the keyboard layout, or
+   keep the default and continue.</li>
+<li>
+<p><strong>Choose one of the following tasks:</strong> select the file system:</p>
+<ul>
+<li><strong>Install (ZFS)</strong> — recommended for an SSD or hard disk. ZFS keeps
+  checksums of all data and can mirror two disks.</li>
+<li><strong>Install (UFS)</strong> — a simpler file system for small disks, CF/SD
+  cards and systems with little memory.</li>
+</ul>
+<p>If the system has less than 3 GB of memory, the installer warns about
+it; choose <strong>Proceed anyway</strong> to continue.</p>
+</li>
+<li>
+<p><strong>Select the disk:</strong></p>
+<ul>
+<li><em>ZFS:</em> in <strong>ZFS Configuration</strong>, open <strong>Pool Type/Disks</strong>, choose
+  <strong>stripe</strong> for one disk or <strong>mirror</strong> for two disks, tick the target
+  disk(s) with Space and confirm, then select <strong>Install</strong>.</li>
+<li><em>UFS:</em> select the target disk. On disks of 30 GB or more the installer
+  offers a swap partition; accept the recommendation.</li>
+</ul>
+<p>The USB stick appears in the list as well: choose the internal disk.</p>
+</li>
+<li>
+<p><strong>Last Chance!</strong> The installer names the disk it will erase. Choose
+   <strong>YES</strong> to install. The copy takes a few minutes.</p>
+</li>
+<li><strong>Set Password:</strong> enter a new password for <code>root</code> and confirm it. This
+   password replaces <code>boundgate</code> for the console, SSH and the web interface.</li>
+<li><strong>Final Configuration:</strong> choose <strong>Complete Install</strong>. (<strong>Root Password</strong>
+   sets the password again.)</li>
+<li><strong>Installation Complete:</strong> choose <strong>Reboot now</strong> and remove the USB stick
+   while the firewall restarts, so that it boots from the internal disk.</li>
 </ol>
 <p>The nano image and the virtual machine disk are already installed: boot
-them directly.</p>
-<h2 id="first-login">First login<a class="headerlink" href="#first-login" title="Permanent link">¶</a></h2>
-<p>After the first boot the WAN interface requests an address by DHCP and the
-LAN interface serves its network with DHCP. The console shows the LAN
-address; option 1 of the console menu assigns the network ports to WAN and
-LAN if the defaults do not match the cabling.</p>
-<p>Connect a computer to the LAN port, open <code>https://</code> followed by the LAN
-address and sign in as <code>root</code> with password <code>boundgate</code>. The same login
-works on the console and over SSH.</p>
+them directly. Their <code>root</code> password is <code>boundgate</code> until you change it.</p>
+<h2 id="virtual-machines">Virtual machines<a class="headerlink" href="#virtual-machines" title="Permanent link">¶</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">KVM-based hypervisors</label><label for="__tabbed_4_2">Other hypervisors</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>For hypervisors based on KVM (for example Proxmox VE, virt-manager /
+libvirt), use the <strong>virtual machine disk</strong> (<code>.qcow2</code>). It is a
+preinstalled system: there is no installer.</p>
+<ol>
+<li>Create a virtual machine for a 64-bit system with at least the
+   memory and processor cores listed under
+   <a href="https://boundgate.org/hardware/">Hardware requirements</a>. Do not
+   create a new disk.</li>
+<li>Import the <code>.qcow2</code> file as the virtual machine's disk (in
+   virt-manager: <em>Import existing disk image</em>; in Proxmox VE: import the
+   disk to a storage and attach it). Enlarge it if you need more space.</li>
+<li>Add two network adapters of the type <strong>virtio</strong>: the first becomes
+   WAN, the second LAN. Connect them to the bridges or networks of the
+   WAN and the LAN.</li>
+<li>Start the virtual machine and continue with <a href="#result">Result</a>.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p>For other hypervisors (for example VMware, Hyper-V, VirtualBox), use
+the <strong>ISO installer</strong>.</p>
+<ol>
+<li>Decompress the <code>.iso.bz2</code> file (<code>bunzip2 -k</code>, or 7-Zip on Windows).</li>
+<li>Create a virtual machine for a 64-bit system with an empty disk and
+   two network adapters, one for WAN and one for LAN, sized as listed
+   under <a href="https://boundgate.org/hardware/">Hardware requirements</a>.</li>
+<li>Attach the ISO as a virtual CD/DVD drive and start the virtual
+   machine from it.</li>
+<li>Log in as <code>installer</code> and continue with
+   <a href="#step-6-install-to-disk">Step 6</a>. After the installation, remove the
+   ISO from the virtual drive before the reboot.</li>
+</ol>
+</div>
+</div>
+</div>
+<h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">¶</a></h2>
+<p>After the first boot from the internal disk, the console shows the
+Boundgate banner with the network interfaces and their addresses, followed
+by the console menu. By default:</p>
+<ul>
+<li>the <strong>WAN</strong> interface requests an address by DHCP;</li>
+<li>the <strong>LAN</strong> interface has a fixed address and serves its network with
+  DHCP. The console shows this address next to <code>LAN</code>.</li>
+</ul>
+<p>If the WAN and LAN ports are swapped compared with the cabling, log in on
+the console as <code>root</code> and choose option <strong>1) Assign interfaces</strong> to assign
+them.</p>
+<p>Connect a computer to the LAN port. It receives an address by DHCP. Open a
+browser at <code>https://</code> followed by the LAN address shown on the console. The
+browser warns about the certificate because the firewall uses a
+self-signed certificate until you install your own; accept it to continue.</p>
+<p>Sign in as <code>root</code> with the password set in the installer (<code>boundgate</code> for
+the nano image and the virtual machine disk). The same login works on the
+console and over SSH.</p>
 <h2 id="setup-wizard">Setup wizard<a class="headerlink" href="#setup-wizard" title="Permanent link">¶</a></h2>
 <p>The setup wizard opens after the first sign-in. It sets the host name and
 domain, DNS servers and time zone, the WAN connection type, the LAN address
-and a new <code>root</code> password. Change the default password in the wizard.</p>
+and the <code>root</code> password. If the password is still <code>boundgate</code>, change it in
+the wizard.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../guides/interfaces-zones/">Interfaces &amp; Zones</a></li>
