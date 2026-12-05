@@ -8,7 +8,7 @@ keeping the configuration format and packages of its upstream platform.
 
 ## Where to start
 
-- [Install](getting-started/install.md): images, installation, first login and the setup wizard.
+- [Install](getting-started/install/index.md): images, installation on hardware and on Proxmox VE, Hyper-V, VMware ESXi and KVM, first login and the setup wizard.
 - [Firewall Policy](guides/firewall-policy.md): how traffic through the
   firewall is allowed, denied and logged.
 - [NAT](guides/central-snat.md) and

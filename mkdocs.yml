@@ -129,7 +129,13 @@ plugins:
 nav:
   - Home: index.md
   - Getting started:
-      - Install: getting-started/install.md
+      - Install:
+          - getting-started/install/index.md
+          - Bare metal (USB / ISO): getting-started/install/bare-metal.md
+          - Proxmox VE: getting-started/install/proxmox.md
+          - Microsoft Hyper-V: getting-started/install/hyper-v.md
+          - VMware ESXi: getting-started/install/vmware-esxi.md
+          - KVM / libvirt: getting-started/install/kvm.md
   - Configuration guides:
       - Network:
           - Interfaces & Zones: guides/interfaces-zones.md
