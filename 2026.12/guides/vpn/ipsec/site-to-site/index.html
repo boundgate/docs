@@ -3952,9 +3952,9 @@ gateway.</p>
 Go to <strong>VPN &gt; IPsec Tunnels</strong>, click <strong>Create New</strong> and fill in the general
 settings and the <strong>Network</strong> section.</p>
 <figure>
-  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-network.png" data-title="Tunnel editor of Branch-Office: general settings and Network section" data-desc-position="bottom"><img alt="Tunnel editor of Branch-Office: general settings and Network section" src="../../../../assets/screenshots/ipsec/s2s-network.png"></a>
+  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/s2s-network.png" data-title="Edit VPN Tunnel: Branch-Office with the general settings, the Network section and the side panel" data-desc-position="bottom"><img alt="Edit VPN Tunnel: Branch-Office with the general settings, the Network section and the side panel" src="../../../../assets/screenshots/ipsec/s2s-network.png"></a>
 <br>
-<figcaption><strong>VPN &gt; IPsec Tunnels</strong>, editor of <em>Branch-Office</em>: general settings and the <strong>Network</strong> section</figcaption>
+<figcaption><strong>VPN &gt; IPsec Tunnels</strong>, editor of the saved tunnel <em>Branch-Office</em>: general settings and <strong>Network</strong> section; the side panel names what a route-based tunnel still needs and links to <strong>Interfaces</strong>, <strong>Static Routes</strong> and <strong>Firewall Policy</strong></figcaption>
 </figure>
 <table>
 <thead>
@@ -4290,6 +4290,11 @@ interface uses a single SA; saving therefore refuses a second selector.</p>
 <p><strong>Result:</strong> the tunnel is listed in <strong>VPN &gt; IPsec Tunnels</strong>, and its tunnel
 interface <em>Branch-Office</em> appears in <strong>Network &gt; Interfaces</strong> under port2
 (WAN). No traffic uses it yet.</p>
+<figure>
+  <a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/screenshots/ipsec/tunnels-list.png" data-title="VPN &gt; IPsec Tunnels with the saved tunnel Branch-Office" data-desc-position="bottom"><img alt="VPN &gt; IPsec Tunnels with the saved tunnel Branch-Office" src="../../../../assets/screenshots/ipsec/tunnels-list.png"></a>
+<br>
+<figcaption><strong>VPN &gt; IPsec Tunnels</strong> after saving: <em>Branch-Office</em> in the group Custom, bound to port2 (WAN). The status shows <em>Up</em> once steps 4 to 6 are done and traffic flows</figcaption>
+</figure>
 <p><strong>Next steps:</strong></p>
 <ol>
 <li><a href="#4-route-the-remote-networks">Route the remote networks</a> to the tunnel
