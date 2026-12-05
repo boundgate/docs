@@ -2960,9 +2960,31 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../system/certificates/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../system/certificates/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2976,7 +2998,59 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8_4" id="__nav_3_8_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certificates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/certificates/post-quantum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-quantum cryptography
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3982,9 +4056,13 @@ shown and never leaves the firewall. For a device, the key pair can either be
 generated on the firewall, which then keeps the device's private key so that
 the configuration can be shown as a QR code or downloaded at any time, or be
 made on the device, in which case only its public key is entered here.</p>
-<p>An optional <strong>pre-shared key</strong> per peer adds a second, symmetric secret to the
-handshake. It is stored on the firewall and is part of the device
-configuration, but is never shown on its own.</p>
+<p>A <strong>pre-shared key</strong> per peer adds a second, symmetric secret to the
+handshake and protects recorded traffic against a future quantum computer
+(see <a href="../../system/certificates/post-quantum/">Post-quantum cryptography</a>).
+New remote access devices get one by default. It is stored on the firewall and
+is part of the device configuration, but is never shown on its own. Peers with
+a pre-shared key carry a <strong>PSK</strong> label in the peer list and the WireGuard
+Monitor.</p>
 <h3 id="allowed-networks-in-three-levels">Allowed networks in three levels<a class="headerlink" href="#allowed-networks-in-three-levels" title="Permanent link">¶</a></h3>
 <p>A device's configuration names the networks it sends through the tunnel
 (WireGuard's <em>AllowedIPs</em>). They are assembled from three levels:</p>
@@ -4426,7 +4504,7 @@ uses the same editor with device defaults.</p>
 </tr>
 <tr>
 <td>Pre-shared Key</td>
-<td><strong>None</strong>, <strong>Keep stored</strong>, <strong>Generate</strong> or <strong>Enter</strong>. Never shown again after saving.</td>
+<td><strong>None</strong>, <strong>Keep stored</strong>, <strong>Generate</strong> or <strong>Enter</strong>. New remote access devices start with <strong>Generate</strong>; site-to-site peers with <strong>None</strong> (use <strong>Enter</strong> with the same key on both sides). Never shown again after saving.</td>
 </tr>
 </tbody>
 </table>
@@ -4558,8 +4636,9 @@ information:</p>
 </li>
 <li>Import B's pairing code on A the same way.</li>
 </ol>
-<p>Each firewall keeps its own private key. A pre-shared key is optional; if one
-is used, enter the same key on both peers.</p>
+<p>Each firewall keeps its own private key. A pre-shared key is optional and
+recommended for post-quantum resistance; if one is used, enter the same key on
+both peers.</p>
 <h3 id="configure-a-site-to-site-peer-manually">Configure a site-to-site peer manually<a class="headerlink" href="#configure-a-site-to-site-peer-manually" title="Permanent link">¶</a></h3>
 <ol>
 <li>Create a WireGuard interface with <strong>Add Route</strong> on, for example
@@ -4724,6 +4803,7 @@ device's allowed IPs (<strong>This Device Gets</strong>).</p>
 <ul>
 <li><a href="../monitors/">VPN monitors and VPN Map</a></li>
 <li><a href="../ipsec/">IPsec</a> and <a href="../openvpn/">OpenVPN</a></li>
+<li><a href="../../system/certificates/post-quantum/">Post-quantum cryptography</a></li>
 <li><a href="../../firewall-policy/">Firewall Policy</a></li>
 <li><a href="../../users-authentication/">Users &amp; Authentication</a></li>
 <li><a href="../../sd-wan/">SD-WAN</a></li>

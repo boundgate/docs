@@ -2927,9 +2927,31 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../system/certificates/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8_4">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../system/certificates/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2943,7 +2965,59 @@
   
   
 
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8_4" id="__nav_3_8_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certificates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system/certificates/post-quantum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Post-quantum cryptography
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -4064,6 +4138,10 @@ server certificate <em>vpn.example.com</em> signed by it.</p>
 <td>Idle logout (seconds)</td>
 <td>Remote access: the client ends the tunnel after this time without traffic. 0: never. Default 300.</td>
 </tr>
+<tr>
+<td>TLS Key Exchange</td>
+<td><strong>Hybrid ML-KEM, classical fallback</strong> (default): TLS 1.3 with the post-quantum hybrid group X25519MLKEM768 for peers that support it, X25519 or ECDHE for all others. <strong>Classical only</strong>: no hybrid groups. See <a href="../../system/certificates/post-quantum/">Post-quantum cryptography</a>.</td>
+</tr>
 </tbody>
 </table>
 <p>Advanced options (remote access):</p>
@@ -4516,6 +4594,7 @@ port (protocol and port must match the client configuration).</p>
 <ul>
 <li><a href="../monitors/">VPN monitors and VPN Map</a></li>
 <li><a href="../ipsec/">IPsec</a> and <a href="../wireguard/">WireGuard</a></li>
+<li><a href="../../system/certificates/post-quantum/">Post-quantum cryptography</a></li>
 <li><a href="../../firewall-policy/">Firewall Policy</a></li>
 <li><a href="../../users-authentication/">Users &amp; Authentication</a></li>
 <li><a href="../../sd-wan/">SD-WAN</a></li>
