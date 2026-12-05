@@ -55,9 +55,10 @@ The general steps:
    firmware's upgrade page, a TFTP recovery mode or a serial console. See
    OpenWrt's [factory installation](https://openwrt.org/docs/guide-quick-start/factory_installation)
    guide.
-3. Later upgrades use the **sysupgrade** image of the same device; see
-   [Upgrading OpenWrt firmware](https://openwrt.org/docs/guide-user/installation/generic.sysupgrade).
-   A sysupgrade keeps the configuration, including the controller key.
+3. Later upgrades are done by the controller (see
+   [Updating access point firmware](firmware.md)); they keep the
+   configuration, including the controller key. Including the package
+   `owut` in the image lets the access point fetch its upgrades itself.
 4. If an access point no longer starts or must be reset, use OpenWrt's
    [failsafe mode and factory reset](https://openwrt.org/docs/guide-user/troubleshooting/failsafe_and_factory_reset).
    After a factory reset, the access point is adopted again.

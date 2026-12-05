@@ -26,6 +26,7 @@ for wired clients.
 | [SSIDs](ssids.md) | Security modes, interface and VLAN, client isolation, protected management frames, roaming |
 | [AP profiles and channel planning](ap-profiles.md) | Country, channel sets, presets, DFS, width, transmit power, automatic channel planning |
 | [Managed APs and WiFi Clients](managed-aps-clients.md) | Per-AP overrides, status, the WiFi Clients monitor, disconnect and block |
+| [Updating access point firmware](firmware.md) | Daily release check, upgrade per access point or rolling upgrade of all, maintenance window |
 | [Troubleshooting](troubleshooting.md) | Discovery, adoption, SSIDs and channels; limitations |
 
 ## What the controller does
@@ -44,6 +45,9 @@ for wired clients.
   from the profile's channel set, on a schedule or on demand.
 - **Managed APs:** live status, channel and client count per radio, and
   per-AP overrides of the radio state, channel and transmit power.
+- **Firmware:** a daily check of the OpenWrt release of every access point;
+  upgrades with OpenWrt's attended sysupgrade, one access point at a time,
+  on request or in a maintenance window.
 - **WiFi Clients:** a dashboard monitor of every connected client with its IP
   address, device name, user, access point, band and signal; clients can be
   disconnected or blocked for ten minutes.
