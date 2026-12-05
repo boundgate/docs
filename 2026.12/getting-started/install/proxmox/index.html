@@ -590,6 +590,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guest-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3379,6 +3390,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guest-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3501,14 +3523,14 @@ Bridge</em>.</p>
 </tr>
 </tbody>
 </table>
-<p>Clear <strong>Start after created</strong> and finish the wizard. Then add the WAN
+<p>Tick <strong>QEMU Agent</strong> on the System tab, clear <strong>Start after created</strong> and finish the wizard. Then add the WAN
 interface: <em>Hardware &gt; Add &gt; Network Device</em>, the WAN bridge, model
 <strong>VirtIO (paravirtualized)</strong>. Add more network devices for further ports.</p>
 <p>If you use OVMF (UEFI) firmware instead of SeaBIOS, add an EFI disk without
 pre-enrolled keys: Secure Boot must be off.</p>
 <p>The same virtual machine on the command line of the Proxmox VE host:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>qm create 100 --name boundgate --ostype other --cpu host --cores 2 --memory 4096 \
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  --scsihw virtio-scsi-single \
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  --scsihw virtio-scsi-single --agent enabled=1 \
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  --net0 virtio,bridge=vmbr1 --net1 virtio,bridge=vmbr0
 </code></pre></div>
 <p>Adjust the cores, memory and bridges to your system.</p>
@@ -3570,10 +3592,17 @@ followed by the LAN address shown on the console and sign in as <code>root</code
 with the password <code>boundgate</code> (disk import) or the password set in the
 installer (ISO install). The <a href="../../setup-wizard/">setup wizard</a> opens; see also
 <a href="../#after-the-installation">After the installation</a>.</p>
+<h2 id="guest-agent">Guest agent<a class="headerlink" href="#guest-agent" title="Permanent link">¶</a></h2>
+<p>The QEMU guest agent runs once <strong>QEMU Guest Agent</strong> is enabled in the virtual
+machine's <em>Options</em> (a change takes effect after the virtual machine is
+stopped and started again). Proxmox VE then shows the firewall's addresses
+in the <em>Summary</em>, shuts it down cleanly and freezes the file system for
+backups and snapshots.</p>
+<p>Boundgate starts the guest agent of the hypervisor it runs on by itself. To turn it off or
+choose an agent, use <strong>Hypervisor guest agent</strong> in <em>System &gt; Settings</em> (Automatic, Off, QEMU,
+VMware or Hyper-V).</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
 <ul>
-<li>The image does not include the QEMU guest agent: leave <strong>QEMU Guest
-  Agent</strong> in the virtual machine options turned off.</li>
 <li>UEFI Secure Boot is not supported.</li>
 </ul>
 

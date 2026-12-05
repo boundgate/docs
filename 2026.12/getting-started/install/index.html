@@ -3519,6 +3519,12 @@ and the policy engine is always on: traffic through the firewall passes only
 once a <a href="../../guides/firewall-policy/">firewall policy</a> accepts it.
 Management from the LAN works from the start through the LAN interface's
 Administrative Access.</p>
+<p>In a virtual machine, Boundgate starts the guest agent of the hypervisor by
+itself: the QEMU guest agent on Proxmox VE and KVM, open-vm-tools on VMware
+ESXi, the Hyper-V daemons on Hyper-V. The hypervisor uses it to show the
+firewall's addresses, shut it down cleanly and prepare backups. <em>System &gt;
+Settings &gt; Hypervisor guest agent</em> turns it off or chooses the agent; the
+hypervisor pages list what to enable on the host.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="../../guides/interfaces-zones/">Interfaces &amp; Zones</a></li>

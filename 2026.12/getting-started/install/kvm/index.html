@@ -663,6 +663,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guest-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3357,6 +3368,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guest-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3444,6 +3466,9 @@ host's network configuration (NetworkManager, systemd-networkd or netplan).</p>
 <li><strong>NIC:</strong> check that <strong>Device model</strong> is virtio.</li>
 <li><strong>Add Hardware &gt; Network:</strong> <strong>Bridge device</strong> with the WAN bridge,
   <strong>Device model</strong> virtio. Add more devices for further ports.</li>
+<li><strong>Channel qemu-ga</strong> (<code>org.qemu.guest_agent.0</code>): virt-manager adds
+  it to new virtual machines; if it is missing, add it with
+  <strong>Add Hardware &gt; Channel</strong>.</li>
 </ul>
 </li>
 <li>Click <strong>Begin Installation</strong>. The virtual machine boots from the
@@ -3459,7 +3484,8 @@ host's network configuration (NetworkManager, systemd-networkd or netplan).</p>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  --disk path=/var/lib/libvirt/images/boundgate.qcow2,bus=virtio \
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  --network bridge=br-lan,model=virtio \
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  --network bridge=br-wan,model=virtio \
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  --graphics vnc --noautoconsole
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  --channel unix,target.type=virtio,target.name=org.qemu.guest_agent.0 \
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>  --graphics vnc --noautoconsole
 </code></pre></div>
 <p><code>--import</code> boots the existing disk without an installation. The first
 <code>--network</code> becomes <code>vtnet0</code> (LAN), the second <code>vtnet1</code> (WAN). Adjust
@@ -3492,9 +3518,17 @@ followed by the LAN address shown on the console and sign in as <code>root</code
 the password <code>boundgate</code> (or the password set in the installer). The setup
 wizard opens (see <a href="../../setup-wizard/">Setup wizard</a> and
 <a href="../#after-the-installation">After the installation</a>).</p>
+<h2 id="guest-agent">Guest agent<a class="headerlink" href="#guest-agent" title="Permanent link">¶</a></h2>
+<p>The QEMU guest agent runs when the virtual machine has the guest agent channel
+<code>org.qemu.guest_agent.0</code> (see the steps above). libvirt then shuts the firewall down
+cleanly (<code>virsh shutdown --mode agent</code>), lists its addresses
+(<code>virsh domifaddr boundgate --source agent</code>) and freezes the file system for
+snapshots.</p>
+<p>Boundgate starts the guest agent of the hypervisor it runs on by itself. To turn it off or
+choose an agent, use <strong>Hypervisor guest agent</strong> in <em>System &gt; Settings</em> (Automatic, Off, QEMU,
+VMware or Hyper-V).</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
 <ul>
-<li>The image does not include the QEMU guest agent.</li>
 <li>UEFI Secure Boot is not supported; use BIOS firmware (the default) or
   UEFI without Secure Boot.</li>
 </ul>

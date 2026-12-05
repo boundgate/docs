@@ -657,6 +657,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guest-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3401,6 +3412,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#guest-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guest agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3543,10 +3565,15 @@ followed by the LAN address shown on the console and sign in as <code>root</code
 with the password set in the installer (ISO install) or <code>boundgate</code>
 (converted disk). The <a href="../../setup-wizard/">setup wizard</a> opens; see also
 <a href="../#after-the-installation">After the installation</a>.</p>
+<h2 id="guest-agent">Guest agent<a class="headerlink" href="#guest-agent" title="Permanent link">¶</a></h2>
+<p>On ESXi, Boundgate runs open-vm-tools, the open source VMware Tools. The host
+client shows the firewall's addresses and VMware Tools as running, and
+<strong>Shut down</strong> / <strong>Restart</strong> the guest work cleanly.</p>
+<p>Boundgate starts the guest agent of the hypervisor it runs on by itself. To turn it off or
+choose an agent, use <strong>Hypervisor guest agent</strong> in <em>System &gt; Settings</em> (Automatic, Off, QEMU,
+VMware or Hyper-V).</p>
 <h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
 <ul>
-<li>The image does not include VMware Tools; the virtual machine runs without
-  them.</li>
 <li>UEFI Secure Boot is not supported.</li>
 </ul>
 
