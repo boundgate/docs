@@ -1,243 +1,243 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://docs.boundgate.org/2026.12/</loc>
+         <loc>https://docs.boundgate.org/latest/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/about/</loc>
+         <loc>https://docs.boundgate.org/latest/about/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/monitoring-logs/</loc>
+         <loc>https://docs.boundgate.org/latest/monitoring-logs/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/getting-started/install/</loc>
+         <loc>https://docs.boundgate.org/latest/getting-started/install/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/captive-portal/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/captive-portal/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/central-snat/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/central-snat/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/dhcp/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/dhcp/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/diagnostics/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/diagnostics/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/dns/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/dns/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/firewall-policy/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/firewall-policy/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/interfaces-zones/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/interfaces-zones/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/load-balancing/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/load-balancing/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/local-in-policy/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/local-in-policy/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/objects/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/objects/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/routing/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/routing/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/sd-wan/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/sd-wan/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/traffic-shaping/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/traffic-shaping/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/users-authentication/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/wifi-controller/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/antivirus/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/antivirus/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/application-control/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/application-control/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/diagnostics/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/diagnostics/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/dns-filter/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/dns-filter/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/file-filter/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/file-filter/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/geo-blocking/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/geo-blocking/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/internet-service-database/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/internet-service-database/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/intrusion-prevention/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/intrusion-prevention/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/scan-protection/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/scan-protection/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/security-updates/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/security-updates/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/ssl-inspection/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/ssl-inspection/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/threat-feeds/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/threat-feeds/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/security-profiles/web-filter/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/security-profiles/web-filter/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/administrators/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/administrators/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/api/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/api/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/backup-restore/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/backup-restore/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/certificates/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/certificates/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/firmware-updates/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/firmware-updates/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/high-availability/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/high-availability/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/settings/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/settings/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/system/snmp-lldp/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/system/snmp-lldp/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/ldap-radius/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/users-authentication/ldap-radius/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/settings/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/users-authentication/settings/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/user-identity/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/users-authentication/user-identity/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/users-authentication/users-groups/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/users-authentication/users-groups/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/vpn/monitors/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/vpn/monitors/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/vpn/openvpn/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/vpn/openvpn/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/vpn/wireguard/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/vpn/wireguard/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/vpn/ipsec/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/vpn/ipsec/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/vpn/ipsec/monitoring/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/vpn/ipsec/monitoring/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/vpn/ipsec/remote-access/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/vpn/ipsec/remote-access/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/guides/vpn/ipsec/site-to-site/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/vpn/ipsec/site-to-site/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/monitoring/dashboards/</loc>
+         <loc>https://docs.boundgate.org/latest/monitoring/dashboards/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/monitoring/detected-devices/</loc>
+         <loc>https://docs.boundgate.org/latest/monitoring/detected-devices/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/monitoring/firewall-user-monitor/</loc>
+         <loc>https://docs.boundgate.org/latest/monitoring/firewall-user-monitor/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/monitoring/logs/</loc>
+         <loc>https://docs.boundgate.org/latest/monitoring/logs/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/monitoring/monitors/</loc>
+         <loc>https://docs.boundgate.org/latest/monitoring/monitors/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/reference/menu/</loc>
+         <loc>https://docs.boundgate.org/latest/reference/menu/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/reference/outbound-connections/</loc>
+         <loc>https://docs.boundgate.org/latest/reference/outbound-connections/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/2026.12/release-notes/</loc>
+         <loc>https://docs.boundgate.org/latest/release-notes/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
 </urlset>

@@ -3,11 +3,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="User documentation for Boundgate, an open-source firewall operating system.">
+        <meta name="description" content="Install Boundgate: installer and disk images, writing the image, installation to disk, the first login and the setup wizard.">
       
       
       
-        <link rel="canonical" href="https://docs.boundgate.org/2026.12/getting-started/install/">
+        <link rel="canonical" href="https://docs.boundgate.org/latest/getting-started/install/">
       
       
         <link rel="prev" href="../..">
@@ -423,10 +423,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#how-boundgate-is-installed" class="md-nav__link">
+  <a href="#requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Boundgate is installed
+        Requirements
       
     </span>
   </a>
@@ -434,10 +434,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
+  <a href="#images" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements
+        Images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-to-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install to disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First login
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup wizard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
       
     </span>
   </a>
@@ -2824,10 +2868,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#how-boundgate-is-installed" class="md-nav__link">
+  <a href="#requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How Boundgate is installed
+        Requirements
       
     </span>
   </a>
@@ -2835,10 +2879,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
+  <a href="#images" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Requirements
+        Images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-to-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install to disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First login
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup wizard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
       
     </span>
   </a>
@@ -2871,27 +2959,91 @@
 
 
 <h1 id="install">Install<a class="headerlink" href="#install" title="Permanent link">¶</a></h1>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Installation instructions will be published with the first Boundgate
-release.</p>
-</div>
-<h2 id="how-boundgate-is-installed">How Boundgate is installed<a class="headerlink" href="#how-boundgate-is-installed" title="Permanent link">¶</a></h2>
-<p>Boundgate is installed from its own installer images (ISO for USB or
-optical media, a serial-console variant, a pre-installed disk image and
-virtual machine images). It is a separate product: existing OPNsense
-installations are not converted. A configuration can be rebuilt on a new
-Boundgate installation.</p>
+<p>Boundgate is installed from its own images, published on the
+<a href="https://boundgate.org/download/">download page</a> with signed checksums. It is
+a separate product: existing OPNsense installations are not converted. A
+configuration can be rebuilt on a new Boundgate installation.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">¶</a></h2>
-<p>Boundgate runs on the same hardware and virtual platforms as its upstream
-platform series. Detailed requirements will be listed here with the first
-release.</p>
+<p>Boundgate runs on 64-bit x86 (amd64) hardware and on virtual machines with
+UEFI or BIOS firmware. It needs at least two network interfaces, one for the
+internet (WAN) and one for the internal network (LAN). Recommended
+processor, memory and storage sizes for routing, inspection and VPN use are
+listed under <a href="https://boundgate.org/hardware/">Hardware requirements</a>.</p>
+<h2 id="images">Images<a class="headerlink" href="#images" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISO installer</td>
+<td>Virtual machines, virtual media or an optical drive</td>
+</tr>
+<tr>
+<td>USB installer (VGA)</td>
+<td>Physical firewalls with a video output</td>
+</tr>
+<tr>
+<td>USB installer (serial)</td>
+<td>Appliances with a serial console (115200 baud)</td>
+</tr>
+<tr>
+<td>Preinstalled (nano)</td>
+<td>Ready-to-run system for a USB stick, SD/CF card or SSD</td>
+</tr>
+<tr>
+<td>Virtual machine disk</td>
+<td>Preinstalled qcow2 disk for KVM-based hypervisors</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>.bz2</code> images are compressed; decompress them before use. Check the
+download against <code>SHA256SUMS</code> and its signature as described on the
+download page.</p>
+<h2 id="install-to-disk">Install to disk<a class="headerlink" href="#install-to-disk" title="Permanent link">¶</a></h2>
+<ol>
+<li>Write the USB image to the whole stick, or attach the ISO to the virtual
+   machine as a CD/DVD drive.</li>
+<li>Boot from the medium. The live system starts with the default
+   configuration.</li>
+<li>Log in on the console as <code>installer</code> with password <code>boundgate</code>.</li>
+<li>Choose ZFS or UFS and the target disk, confirm, and reboot without the
+   installation medium.</li>
+</ol>
+<p>The nano image and the virtual machine disk are already installed: boot
+them directly.</p>
+<h2 id="first-login">First login<a class="headerlink" href="#first-login" title="Permanent link">¶</a></h2>
+<p>After the first boot the WAN interface requests an address by DHCP and the
+LAN interface serves its network with DHCP. The console shows the LAN
+address; option 1 of the console menu assigns the network ports to WAN and
+LAN if the defaults do not match the cabling.</p>
+<p>Connect a computer to the LAN port, open <code>https://</code> followed by the LAN
+address and sign in as <code>root</code> with password <code>boundgate</code>. The same login
+works on the console and over SSH.</p>
+<h2 id="setup-wizard">Setup wizard<a class="headerlink" href="#setup-wizard" title="Permanent link">¶</a></h2>
+<p>The setup wizard opens after the first sign-in. It sets the host name and
+domain, DNS servers and time zone, the WAN connection type, the LAN address
+and a new <code>root</code> password. Change the default password in the wizard.</p>
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="../../guides/interfaces-zones/">Interfaces &amp; Zones</a></li>
+<li><a href="../../guides/firewall-policy/">Firewall Policy</a></li>
+<li><a href="../../guides/central-snat/">Central SNAT</a></li>
+<li><a href="../../guides/security-profiles/">Security Profiles</a></li>
+<li><a href="../../guides/system/firmware-updates/">Firmware updates</a></li>
+</ul>
 
 
 
 
 
 
+
+  
+  
 
 
 
