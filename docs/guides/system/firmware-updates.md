@@ -11,6 +11,16 @@ The firewall updates two kinds of content:
   security profiles, addresses and reports. They are downloaded by the update
   scheduler, each at its own interval, without interrupting traffic.
 
+## Versions
+
+Boundgate versions are numbered by their build date and time (UTC), for
+example `2026.12.052214`. Firmware updates install **Mature** releases: builds
+that are marked ready for general use. A Mature release shows as
+`2026.12.052214M` on the Firmware tab, the Overview and the dashboard; the
+`M` is part of the displayed version only. Security updates of the
+underlying platform are released as Mature as soon as their tests have
+passed.
+
 ## Overview
 
 
