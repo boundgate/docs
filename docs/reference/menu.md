@@ -14,7 +14,7 @@ Every entry of the web interface's menu, with the guide that describes it.
 | Dashboard > Routing Monitor | [Static Routes and Policy Routes](../guides/routing.md#routing-monitor) |
 | Dashboard > Traffic Shaping Monitor | [Traffic Shaping](../guides/traffic-shaping.md#traffic-shaping-monitor) |
 | Dashboard > Load Balance Monitor | [Load Balancing](../guides/load-balancing.md#load-balance-monitor) |
-| Dashboard > WiFi Clients | [WiFi Controller](../guides/wifi-controller.md#verification-wifi-clients) |
+| Dashboard > WiFi Clients | [Managed APs and WiFi Clients](../guides/wifi-controller/managed-aps-clients.md#wifi-clients) |
 | Dashboard > IPsec Monitor | [VPN monitors and VPN Map](../guides/vpn/monitors.md#ipsec-monitor) |
 | Dashboard > OpenVPN Monitor | [VPN monitors and VPN Map](../guides/vpn/monitors.md#openvpn-monitor) |
 | Dashboard > WireGuard Monitor | [VPN monitors and VPN Map](../guides/vpn/monitors.md#wireguard-monitor) |
@@ -89,9 +89,9 @@ Every entry of the web interface's menu, with the guide that describes it.
 
 | Menu entry | Guide |
 |---|---|
-| WiFi Controller > SSIDs | [WiFi Controller](../guides/wifi-controller.md) |
-| WiFi Controller > AP Profiles | [WiFi Controller](../guides/wifi-controller.md) |
-| WiFi Controller > Managed APs | [WiFi Controller](../guides/wifi-controller.md) |
+| WiFi Controller > SSIDs | [SSIDs](../guides/wifi-controller/ssids.md) |
+| WiFi Controller > AP Profiles | [AP profiles and channel planning](../guides/wifi-controller/ap-profiles.md) |
+| WiFi Controller > Managed APs | [Managed APs and WiFi Clients](../guides/wifi-controller/managed-aps-clients.md#managed-aps), [Adopting access points](../guides/wifi-controller/adopting.md) |
 
 ## System
 

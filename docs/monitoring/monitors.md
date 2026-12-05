@@ -116,7 +116,7 @@ are configured in **Policy & Objects > Virtual Servers** and **Health Check**.
 **Dashboard > WiFi Clients** lists the wireless clients of the managed access
 points with signal, band, SSID and traffic, and can disconnect or block a
 client. It is described in the
-[WiFi Controller guide](../guides/wifi-controller.md#verification-wifi-clients).
+[WiFi Controller guide](../guides/wifi-controller/managed-aps-clients.md#wifi-clients).
 
 ## Verification
 
