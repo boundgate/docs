@@ -97,10 +97,6 @@
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/</loc>
-         <lastmod>2026-12-05</lastmod>
-    </url>
-    <url>
          <loc>https://docs.boundgate.org/latest/guides/security-profiles/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
@@ -230,6 +226,34 @@
     </url>
     <url>
          <loc>https://docs.boundgate.org/latest/guides/vpn/ipsec/site-to-site/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/adopting/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/ap-profiles/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/managed-aps-clients/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/preparing-access-points/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/ssids/</loc>
+         <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/wifi-controller/troubleshooting/</loc>
          <lastmod>2026-12-05</lastmod>
     </url>
     <url>

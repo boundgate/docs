@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for Boundgate, the free and open-source NGFW (next-generation firewall): installation, firewall policies, security profiles, SD-WAN, VPN and administration.">
+        <meta name="description" content="Boundgate WiFi Controller: manage OpenWrt access points from the firewall with central SSIDs, AP profiles, channel planning and a WiFi Clients monitor.">
       
       
       
@@ -13,7 +13,7 @@
         <link rel="prev" href="../captive-portal/">
       
       
-        <link rel="next" href="../security-profiles/">
+        <link rel="next" href="preparing-access-points/">
       
       
         
@@ -24,7 +24,7 @@
     
     
       
-        <title>WiFi Controller - Boundgate documentation</title>
+        <title>WiFi Controller overview - Boundgate documentation</title>
       
     
     
@@ -88,7 +88,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#wifi-controller" class="md-skip">
+        <a href="#wifi-controller-overview" class="md-skip">
           Skip to content
         </a>
       
@@ -127,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              WiFi Controller
+              WiFi Controller overview
             
           </span>
         </div>
@@ -1727,16 +1727,41 @@
   
   
   
-    <li class="md-nav__item md-nav__item--active">
+    
+    
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
+        
+          
+        
       
         
       
+        
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked="">
+        
           
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
   
   
   <span class="md-ellipsis">
@@ -1750,17 +1775,43 @@
   
   
 
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    WiFi Controller
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="preparing-access-points/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    WiFi Controller
+    Preparing access points
   
 
     
@@ -1769,186 +1820,153 @@
   
 
       </a>
-      
-        
+    </li>
+  
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+              
+            
+              
+                
   
   
   
+  
+    <li class="md-nav__item">
+      <a href="adopting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
     
   
+    Adopting access points
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#concepts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Concepts
-      
-    </span>
-  </a>
+
+    
+  </span>
   
-    <nav class="md-nav" aria-label="Concepts">
-      <ul class="md-nav__list">
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ssids/" class="md-nav__link">
         
-          <li class="md-nav__item">
-  <a href="#managed-access-points" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Managed access points
-      
-    </span>
-  </a>
   
-</li>
+  
+  <span class="md-ellipsis">
+    
+  
+    SSIDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ap-profiles/" class="md-nav__link">
         
-          <li class="md-nav__item">
-  <a href="#ssids" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SSIDs
-      
-    </span>
-  </a>
   
-</li>
+  
+  <span class="md-ellipsis">
+    
+  
+    AP profiles and channel planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="managed-aps-clients/" class="md-nav__link">
         
-          <li class="md-nav__item">
-  <a href="#ap-profiles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AP profiles
-      
-    </span>
-  </a>
   
-</li>
+  
+  <span class="md-ellipsis">
+    
+  
+    Managed APs and WiFi Clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="troubleshooting/" class="md-nav__link">
         
-          <li class="md-nav__item">
-  <a href="#regulatory-domain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Regulatory domain
-      
-    </span>
-  </a>
   
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#channels-and-channel-planning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Channels and channel planning
-      
-    </span>
-  </a>
   
-</li>
-        
-      </ul>
-    </nav>
+  <span class="md-ellipsis">
+    
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#adopting-an-access-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Adopting an access point
-      
-    </span>
-  </a>
+    Troubleshooting
   
-    <nav class="md-nav" aria-label="Adopting an access point">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#editing-an-access-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Editing an access point
-      
-    </span>
-  </a>
+
+    
+  </span>
   
-</li>
-        
-      </ul>
-    </nav>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#creating-an-ssid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creating an SSID
-      
-    </span>
-  </a>
+
+      </a>
+    </li>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#creating-an-ap-profile-with-a-channel-set" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creating an AP profile with a channel set
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Creating an AP profile with a channel set">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scheduling-the-channel-planning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scheduling the channel planning
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification-wifi-clients" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification: WiFi Clients
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#behaviour-and-limits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Behaviour and limits
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -3193,22 +3211,33 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#concepts" class="md-nav__link">
+  <a href="#what-the-controller-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Concepts
+        What the controller does
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Concepts">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How it works">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#managed-access-points" class="md-nav__link">
+  <a href="#what-the-firewall-pushes-and-what-the-access-point-keeps" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Managed access points
+        What the firewall pushes and what the access point keeps
       
     </span>
   </a>
@@ -3216,43 +3245,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#ssids" class="md-nav__link">
+  <a href="#adoption-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SSIDs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ap-profiles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AP profiles
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#regulatory-domain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Regulatory domain
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#channels-and-channel-planning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Channels and channel planning
+        Adoption flow
       
     </span>
   </a>
@@ -3265,88 +3261,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adopting-an-access-point" class="md-nav__link">
+  <a href="#requirements" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adopting an access point
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Adopting an access point">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#editing-an-access-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Editing an access point
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#creating-an-ssid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creating an SSID
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#creating-an-ap-profile-with-a-channel-set" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Creating an AP profile with a channel set
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Creating an AP profile with a channel set">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scheduling-the-channel-planning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scheduling the channel planning
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification-wifi-clients" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification: WiFi Clients
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#behaviour-and-limits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Behaviour and limits
+        Requirements
       
     </span>
   </a>
@@ -3370,7 +3288,7 @@
 
 
   
-    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/wifi-controller.md" title="Edit this page" class="md-content__button md-icon" rel="edit" data-umami-event="docs-edit">
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/wifi-controller/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit" data-umami-event="docs-edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
     </a>
@@ -3378,304 +3296,159 @@
   
 
 
-<h1 id="wifi-controller">WiFi Controller<a class="headerlink" href="#wifi-controller" title="Permanent link">¶</a></h1>
-<p><strong>Menu:</strong> WiFi Controller (SSIDs, AP Profiles, Managed APs), Dashboard &gt; WiFi Clients</p>
-<p>The WiFi controller manages access points running OpenWrt from the firewall.
-Access points on the firewall's networks are found and adopted, and from then
-on every setting comes from the firewall: the wireless networks (SSIDs), the
-radio settings of each access point and the channels they use. The access
-points are never configured on their own web interface.</p>
+<h1 id="wifi-controller-overview">WiFi Controller overview<a class="headerlink" href="#wifi-controller-overview" title="Permanent link">¶</a></h1>
+<p><strong>Menus:</strong> WiFi Controller &gt; SSIDs, AP Profiles, Managed APs; Dashboard &gt; WiFi Clients</p>
+<p>The WiFi controller manages access points running OpenWrt entirely from the
+firewall. Access points on the firewall's networks are discovered and
+adopted; from then on every wireless setting comes from the firewall: the
+wireless networks (SSIDs), the radio settings of each access point, the
+regulatory country and the channels. The access points are not configured on
+their own web interface, which is switched off at adoption.</p>
 <p>Each SSID is bridged to a firewall interface or VLAN. Wireless clients are
 therefore ordinary clients of that interface: its firewall policies, zone,
-DHCP server, user identification and captive portal apply to them.</p>
-<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">¶</a></h2>
-<h3 id="managed-access-points">Managed access points<a class="headerlink" href="#managed-access-points" title="Permanent link">¶</a></h3>
-<p>A managed access point is a device running OpenWrt that the firewall has
-adopted. The firewall talks to it over SSH with its own key and changes the
-access point's configuration through OpenWrt's configuration system.</p>
+DHCP server, user identification and captive portal apply to them, exactly as
+for wired clients.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WiFi Controller overview (this page)</td>
+<td>What the controller does, how it manages the access points, requirements, topology and adoption flow</td>
+</tr>
+<tr>
+<td><a href="preparing-access-points/">Preparing access points</a></td>
+<td>Choosing hardware, installing OpenWrt, required packages and first-boot settings</td>
+</tr>
+<tr>
+<td><a href="adopting/">Adopting access points</a></td>
+<td>Discovery, host key verification and what adoption changes on the access point</td>
+</tr>
+<tr>
+<td><a href="ssids/">SSIDs</a></td>
+<td>Security modes, interface and VLAN, client isolation, protected management frames, roaming</td>
+</tr>
+<tr>
+<td><a href="ap-profiles/">AP profiles and channel planning</a></td>
+<td>Country, channel sets, presets, DFS, width, transmit power, automatic channel planning</td>
+</tr>
+<tr>
+<td><a href="managed-aps-clients/">Managed APs and WiFi Clients</a></td>
+<td>Per-AP overrides, status, the WiFi Clients monitor, disconnect and block</td>
+</tr>
+<tr>
+<td><a href="troubleshooting/">Troubleshooting</a></td>
+<td>Discovery, adoption, SSIDs and channels; limitations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-the-controller-does">What the controller does<a class="headerlink" href="#what-the-controller-does" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Discovery:</strong> devices on the firewall's internal networks that answer on
-  SSH with OpenWrt's SSH server are offered for adoption. An access point
-  can also be looked up by its address.</li>
-<li><strong>Host key:</strong> before the adoption, the firewall shows the fingerprint of
-  the access point's SSH host key. From then on it only talks to the access
-  point with exactly this key.</li>
-<li><strong>Adoption:</strong> the firewall logs in once with the access point's root
-  password (empty on a new OpenWrt installation), installs its own key, sets
-  a random root password, switches password logins off and turns the access
-  point's web interface off. The access point is only saved when a second
-  login with the key works.</li>
-<li><strong>Configuration:</strong> only the controller's own wireless and bridge sections
-  are written. The management network of the access point is never changed,
-  so a configuration push cannot cut the access point off.</li>
+<li><strong>Adoption:</strong> OpenWrt devices on the firewall's internal networks are
+  found automatically or looked up by address. After the administrator has
+  confirmed the SSH host key, the firewall takes over the access point.</li>
+<li><strong>SSIDs:</strong> wireless networks are defined once and sent to every access
+  point that broadcasts them, with WPA2, WPA2/WPA3, WPA3 or open security and
+  optional fast roaming (802.11r), neighbour reports (802.11k) and BSS
+  transition (802.11v).</li>
+<li><strong>AP profiles:</strong> the radio settings of a group of access points: country,
+  and per band (2.4, 5 and 6 GHz) the radio state, the channel set, the
+  channel width and the transmit power.</li>
+<li><strong>Channel planning:</strong> neighbouring access points get different channels
+  from the profile's channel set, on a schedule or on demand.</li>
+<li><strong>Managed APs:</strong> live status, channel and client count per radio, and
+  per-AP overrides of the radio state, channel and transmit power.</li>
+<li><strong>WiFi Clients:</strong> a dashboard monitor of every connected client with its IP
+  address, device name, user, access point, band and signal; clients can be
+  disconnected or blocked for ten minutes.</li>
+<li><strong>Firewall integration:</strong> the SSID's interface decides the policies, the
+  zone, the DHCP server and the captive portal of the wireless clients.</li>
 </ul>
-<p>The access point keeps its own address on the network it is connected to (a
-static address or a DHCP reservation is recommended). The firewall's
-controller key is kept on the firewall and is not part of the configuration
-backup: an access point whose controller key is no longer available is reset
-to its factory settings and adopted again.</p>
-<h3 id="ssids">SSIDs<a class="headerlink" href="#ssids" title="Permanent link">¶</a></h3>
-<p>An SSID is a wireless network that the access points broadcast. It defines
-the network name, the security, the bands and the firewall interface of the
-clients.</p>
-<table>
-<thead>
-<tr>
-<th>Interface of the SSID</th>
-<th>On the access point</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The interface the access point is connected to</td>
-<td>Bridged untagged into the access point's own network</td>
-</tr>
-<tr>
-<td>A VLAN of that interface</td>
-<td>Bridged into a bridge with the tagged VLAN on the access point's uplink port</td>
-</tr>
-</tbody>
-</table>
-<p>The switch ports between the firewall and the access point have to carry the
-VLANs of the SSIDs tagged. An SSID whose interface is neither the access
-point's network nor one of its VLANs is not sent to that access point.</p>
-<p>Security modes: <strong>WPA2</strong>, <strong>WPA2/WPA3</strong> (mixed: older clients use WPA2,
-newer ones WPA3), <strong>WPA3</strong> and <strong>Open</strong>. WPA2, WPA2/WPA3 and WPA3 use a
-passphrase of 8 to 63 characters. WPA3 requires protected management frames,
-and the 6 GHz band requires WPA3.</p>
-<h3 id="ap-profiles">AP profiles<a class="headerlink" href="#ap-profiles" title="Permanent link">¶</a></h3>
-<p>An AP profile holds the radio settings shared by a group of access points:
-the country, and per band (2.4 GHz, 5 GHz, 6 GHz) the radio state, the
-channels, the channel width and the transmit power. Every managed access
-point uses one AP profile; the radio state, channel and transmit power can be
-overridden for a single access point.</p>
-<h3 id="regulatory-domain">Regulatory domain<a class="headerlink" href="#regulatory-domain" title="Permanent link">¶</a></h3>
-<p>The <strong>Country / Region</strong> of a profile decides which channels and which
-transmit power the radios may use. The channel selection only offers the
-channels the country allows; DFS channels (which require radar detection) are
-marked. When the country of a profile changes, channels the new country does
-not allow are marked and the profile cannot be saved until they are removed.</p>
-<p>A new profile starts with the country of the firewall's time zone
-(System &gt; Settings).</p>
-<h3 id="channels-and-channel-planning">Channels and channel planning<a class="headerlink" href="#channels-and-channel-planning" title="Permanent link">¶</a></h3>
-<p>The channels of a band in a profile are a set:</p>
-<table>
-<thead>
-<tr>
-<th>Channels selected</th>
-<th>Behaviour</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>One</td>
-<td>Every access point of the profile uses this channel.</td>
-</tr>
-<tr>
-<td>Several</td>
-<td>Channel planning gives neighbouring access points different channels from the set.</td>
-</tr>
-<tr>
-<td>None</td>
-<td>Each access point selects a channel itself when it starts.</td>
-</tr>
-</tbody>
-</table>
-<p>Channel planning asks every managed access point to scan its surroundings.
-Access points that hear each other are treated as neighbours, other networks
-as interference. The firewall then assigns each access point the channel from
-the set with the least overlap with its neighbours and the other networks,
-and pushes only the changes. On 2.4 GHz, channels close to each other count
-as overlapping; on 5 GHz and 6 GHz, only the same channel does. Until the
-first planning run, the access points choose among the channels of the set
-themselves.</p>
-<p>Planning runs daily at a set time, every few hours, or on demand with
-<strong>Optimise channels</strong>. Scanning takes each radio off its channel for a few
-seconds, which clients may notice as a short pause.</p>
-<h2 id="adopting-an-access-point">Adopting an access point<a class="headerlink" href="#adopting-an-access-point" title="Permanent link">¶</a></h2>
-<ol>
-<li>Install OpenWrt on the access point and connect it to a firewall
-   interface, for example LAN. Give it an address on that network that does
-   not collide with the firewall, and switch off its own DHCP server.</li>
-<li>Create an AP profile first (see below): every access point needs one.</li>
-<li>Go to <strong>WiFi Controller &gt; Managed APs</strong> and click <strong>Create New</strong>. The
-   <strong>Add access point</strong> panel lists the OpenWrt devices found on the
-   firewall's networks; if the access point is not listed, enter its address
-   and click <strong>Look up</strong>.</li>
-<li>Click <strong>Adopt</strong> next to the access point.</li>
-<li>Compare the SSH host key fingerprint with the one on the access point's
-   console (<code>dropbearkey -y -f /etc/dropbear/dropbear_ed25519_host_key</code>).</li>
-<li>Enter a <strong>Name</strong>, select the <strong>AP profile</strong> and enter the access point's
-   current root password (empty for a new installation).</li>
-<li>Click <strong>Adopt</strong>. The adoption takes up to a minute; afterwards the
-   configuration is pushed to the access point.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/wifi-controller/managed-aps.png" data-title="WiFi Controller &gt; Managed APs" data-desc-position="bottom"><img alt="WiFi Controller &gt; Managed APs" src="../../assets/screenshots/wifi-controller/managed-aps.png"></a></p>
-<p>The list shows each access point with its status, address, the live channel
-and number of clients per radio, its AP profile, model and firmware. A
-planning icon next to a channel marks a channel assigned by the channel
-planning. The views <strong>By status</strong>, <strong>By AP profile</strong> and <strong>List</strong> group the
-list; <strong>Push configuration</strong> sends the configuration to every access point
-again.</p>
-<h3 id="editing-an-access-point">Editing an access point<a class="headerlink" href="#editing-an-access-point" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/wifi-controller/ap-edit.png" data-title="Editing a managed access point" data-desc-position="bottom"><img alt="Editing a managed access point" src="../../assets/screenshots/wifi-controller/ap-edit.png"></a></p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Managed</td>
-<td>Off: the firewall stops sending configuration to the access point.</td>
-</tr>
-<tr>
-<td>Name, Address</td>
-<td>Name in the controller and management address of the access point.</td>
-</tr>
-<tr>
-<td>AP profile</td>
-<td>Profile with the radio settings.</td>
-</tr>
-<tr>
-<td>SSIDs</td>
-<td><strong>All SSIDs</strong> (every enabled SSID) or <strong>Selected SSIDs</strong>.</td>
-</tr>
-<tr>
-<td>Device</td>
-<td>Status, model, firmware, uptime and the live radios, read from the access point. Under <strong>Advanced options</strong>: MAC address, uplink port, adoption date and the pinned SSH host key.</td>
-</tr>
-<tr>
-<td>Radio (per band)</td>
-<td><strong>AP profile</strong>, or <strong>On</strong> / <strong>Off</strong> for this access point only.</td>
-</tr>
-<tr>
-<td>Channel (per band)</td>
-<td><strong>AP profile</strong> (the profile's channel set, with channel planning), <strong>Auto</strong> (the access point selects), or <strong>Manual</strong> with one channel the profile's country allows.</td>
-</tr>
-<tr>
-<td>Transmit power (per band)</td>
-<td><strong>AP profile</strong>, <strong>Auto</strong> (the maximum the country allows) or <strong>Specify</strong> in dBm.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="creating-an-ssid">Creating an SSID<a class="headerlink" href="#creating-an-ssid" title="Permanent link">¶</a></h2>
-<ol>
-<li>Go to <strong>WiFi Controller &gt; SSIDs</strong> and click <strong>Create New</strong>.</li>
-<li>Under <strong>SSID</strong>, enter a <strong>Name</strong> for the object and the <strong>SSID</strong> that
-   clients see.</li>
-<li>Under <strong>Network</strong>, select the <strong>Interface</strong> of the clients (the access
-   points' network or one of its VLANs) and the <strong>Bands</strong>.</li>
-<li>Under <strong>Security</strong>, select the <strong>Security mode</strong>, enter the
-   <strong>Passphrase</strong> and leave <strong>Protected management frames</strong> on
-   <strong>Automatic</strong> (optional for WPA2 and the mixed mode, required for WPA3).</li>
-<li>Under <strong>Roaming</strong>, switch on <strong>Fast roaming (802.11r)</strong>, <strong>Neighbor
-   reports (802.11k)</strong> and <strong>BSS transition (802.11v)</strong> as required.</li>
-<li>Click <strong>Save</strong>. The SSID is sent to every access point that broadcasts it.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/wifi-controller/ssid-edit.png" data-title="SSID editor: SSID, network and security settings" data-desc-position="bottom"><img alt="SSID editor: SSID, network and security settings" src="../../assets/screenshots/wifi-controller/ssid-edit.png"></a></p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Traffic mode</td>
-<td><strong>Bridge</strong>: the access points bridge the SSID to the selected firewall interface.</td>
-</tr>
-<tr>
-<td>Passphrase</td>
-<td>Never shown again after saving; leave the field empty to keep the stored passphrase.</td>
-</tr>
-<tr>
-<td>Broadcast SSID</td>
-<td>Off: the network name is not announced in beacons.</td>
-</tr>
-<tr>
-<td>Block intra-SSID traffic</td>
-<td>Clients of the SSID on the same access point cannot reach each other directly.</td>
-</tr>
-<tr>
-<td>Client limit</td>
-<td>Clients per radio; 0 uses the AP profile's setting.</td>
-</tr>
-<tr>
-<td>Captive portal</td>
-<td>Set on the interface of the SSID: Network &gt; Interfaces &gt; edit the interface &gt; Security mode.</td>
-</tr>
-<tr>
-<td>Fast roaming (802.11r)</td>
-<td>Fast BSS transition between the access points of the SSID. A few older clients fail to connect with it.</td>
-</tr>
-</tbody>
-</table>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/wifi-controller/ssid-list.png" data-title="WiFi Controller &gt; SSIDs" data-desc-position="bottom"><img alt="WiFi Controller &gt; SSIDs" src="../../assets/screenshots/wifi-controller/ssid-list.png"></a></p>
-<p>The SSID list shows the security mode, interface, VLAN, bands and the number
-of access points that broadcast each SSID; the view <strong>By interface</strong> groups
-the SSIDs by firewall interface.</p>
-<h2 id="creating-an-ap-profile-with-a-channel-set">Creating an AP profile with a channel set<a class="headerlink" href="#creating-an-ap-profile-with-a-channel-set" title="Permanent link">¶</a></h2>
-<ol>
-<li>Go to <strong>WiFi Controller &gt; AP Profiles</strong> and click <strong>Create New</strong>.</li>
-<li>Enter a <strong>Name</strong> and check the <strong>Country / Region</strong>.</li>
-<li>For each band, switch the <strong>Radio</strong> on or off and select the
-   <strong>Channel</strong> set. <strong>Presets</strong> offers common sets, for example the three
-   non-overlapping 2.4 GHz channels 1, 6 and 11, or the 5 GHz channels
-   without DFS.</li>
-<li>Select the <strong>Channel width</strong> and the <strong>Transmit power</strong> (<strong>Auto</strong> uses
-   the maximum the country allows).</li>
-<li>Under <strong>Advanced options</strong>, set a <strong>Client limit</strong> per SSID and radio, and
-   the <strong>Minimum data rates</strong>: higher settings refuse slow, distant clients
-   and shrink the cell, so clients move to a closer access point sooner.</li>
-<li>Click <strong>Save</strong>. The profile is pushed to its access points.</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/wifi-controller/profile-edit.png" data-title="AP profile with channel sets for 2.4 GHz and 5 GHz" data-desc-position="bottom"><img alt="AP profile with channel sets for 2.4 GHz and 5 GHz" src="../../assets/screenshots/wifi-controller/profile-edit.png"></a></p>
-<p>A new profile uses 2.4 GHz channels 1, 6 and 11, every 5 GHz channel without
-DFS and the preferred scanning channels of 6 GHz. Wider channels are faster
-but overlap more; each access point uses the widest mode its hardware
-supports up to the profile's width.</p>
-<h3 id="scheduling-the-channel-planning">Scheduling the channel planning<a class="headerlink" href="#scheduling-the-channel-planning" title="Permanent link">¶</a></h3>
-<p>On <strong>WiFi Controller &gt; Managed APs</strong>, <strong>Channel planning</strong> sets the schedule:
-<strong>Off</strong>, <strong>Daily</strong> at a time, or <strong>Every few hours</strong>. The panel shows the last
-run; <strong>Optimise channels</strong> starts a run at once.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/wifi-controller/channel-planning.png" data-title="Channel planning schedule" data-desc-position="bottom"><img alt="Channel planning schedule" src="../../assets/screenshots/wifi-controller/channel-planning.png"></a></p>
-<h2 id="verification-wifi-clients">Verification: WiFi Clients<a class="headerlink" href="#verification-wifi-clients" title="Permanent link">¶</a></h2>
-<p><strong>Dashboard &gt; WiFi Clients</strong> lists the clients connected to the managed
-access points.</p>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/screenshots/wifi-controller/wifi-clients.png" data-title="Dashboard &gt; WiFi Clients" data-desc-position="bottom"><img alt="Dashboard &gt; WiFi Clients" src="../../assets/screenshots/wifi-controller/wifi-clients.png"></a></p>
-<p>The cards at the top count the clients by signal quality, band and
-technology; clicking an entry filters the list. Each client is shown with its
-IP address and device name (from the firewall's device detection), MAC
-address, access point, SSID, the signed-in user of its address, band,
-channel, bandwidth and signal. The views <strong>By access point</strong>, <strong>By SSID</strong> and
-<strong>By band</strong> group the list.</p>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
+<p>The firewall manages each access point over SSH with a controller key of its
+own and uses only OpenWrt's standard management tools on the access point:</p>
 <ul>
-<li><strong>Disconnect</strong> removes the selected clients from the access point; they
-  may connect again at once.</li>
-<li><strong>Block for 10 minutes</strong> disconnects them and refuses them for ten
-  minutes.</li>
+<li><strong>uci</strong>, OpenWrt's configuration system, for the wireless and bridge
+  settings;</li>
+<li><strong>ubus</strong> with the <strong>iwinfo</strong> and <strong>hostapd</strong> objects for the board data,
+  the radio state, scans and the client lists;</li>
+<li><strong>wifi reload</strong> to apply a new wireless configuration.</li>
 </ul>
-<p>A client that is connected but has no IP address has not received an address
-from the DHCP server of the SSID's interface: check the interface's DHCP
-server and, for a VLAN, that the switch carries the VLAN to the access point.</p>
-<h2 id="behaviour-and-limits">Behaviour and limits<a class="headerlink" href="#behaviour-and-limits" title="Permanent link">¶</a></h2>
+<p>Every operation is a short SSH session: the firewall sends a shell script on
+the session's input, the access point runs it and returns the result.
+Passphrases never appear on a command line on the firewall.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../assets/diagrams/wifi-controller/topology.svg" data-title="Topology: firewall, switch and two access points; the SSIDs Office and Guest bridged to LAN and VLAN 30" data-desc-position="bottom"><img alt="Topology: firewall, switch and two access points; the SSIDs Office and Guest bridged to LAN and VLAN 30" src="../../assets/diagrams/wifi-controller/topology.svg"></a></p>
+<p>In the example, the access points have their management address on LAN. The
+SSID <em>Office</em> is bridged untagged into the access points' LAN network, the
+SSID <em>Guest</em> into VLAN 30, which the switch carries tagged to the access
+points. On the firewall, VLAN 30 is the interface GUEST with its own DHCP
+server, policies and, if required, a captive portal.</p>
+<h3 id="what-the-firewall-pushes-and-what-the-access-point-keeps">What the firewall pushes and what the access point keeps<a class="headerlink" href="#what-the-firewall-pushes-and-what-the-access-point-keeps" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pushed by the firewall</th>
+<th>Kept by the access point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One wireless interface per SSID and radio (<code>osp_</code> sections in the wireless configuration)</td>
+<td>The management network <code>lan</code>: its address, gateway and DNS</td>
+</tr>
+<tr>
+<td>For each SSID on a VLAN: a bridge with the tagged VLAN on the uplink port</td>
+<td>Its hostname, time settings and installed packages</td>
+</tr>
+<tr>
+<td>Per radio: band, country, channel or channel list, channel mode (width), transmit power, minimum data rates, on or off</td>
+<td>The SSH server and the controller key installed at adoption</td>
+</tr>
+<tr>
+<td>Wireless interfaces not created by the controller are switched off</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A push only writes the controller's own sections and removes them again when
+they are no longer needed. Because the management network is never changed,
+a configuration push cannot cut the access point off from the firewall.</p>
+<p>Saving an SSID, an AP profile or an access point pushes the change at once.
+Status and clients are read from the access points when the Managed APs or
+WiFi Clients page is shown; the Managed APs list refreshes every 30 seconds.</p>
+<h3 id="adoption-flow">Adoption flow<a class="headerlink" href="#adoption-flow" title="Permanent link">¶</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Administrator
+    participant F as Firewall
+    participant P as Access point (OpenWrt)
+    F-&gt;&gt;P: Discovery: SSH banner on TCP 22 (OpenWrt's dropbear)
+    A-&gt;&gt;F: Adopt: select the access point
+    F-&gt;&gt;P: Fetch the SSH host key
+    F-&gt;&gt;A: Show the host key fingerprint
+    A-&gt;&gt;F: Confirm fingerprint, name, AP profile, current root password
+    F-&gt;&gt;P: Log in once with the password (pinned host key)
+    Note over F,P: Install controller key, set random root password,&lt;br/&gt;switch password logins and the web interface off
+    F-&gt;&gt;P: Second login with the controller key
+    P-&gt;&gt;F: Board, release, radios, uplink port
+    Note over F: Access point saved
+    F-&gt;&gt;P: Push SSIDs and radio settings, wifi reload</code></pre>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">¶</a></h2>
 <ul>
-<li>Access points run OpenWrt and are managed over SSH; other firmware is not
-  supported. The access point's own web interface is switched off at
-  adoption.</li>
-<li>SSIDs use personal security with a passphrase (WPA2, WPA3, mixed) or are
-  open; the traffic is always bridged to a firewall interface or VLAN on the
-  access point.</li>
-<li>Channel planning considers the primary channel; the channel width does not
-  enter the overlap calculation. Transmit power is set per profile or access
-  point; channel planning does not change it.</li>
-<li>Saving an SSID, an AP profile or an access point pushes the change at once.
-  Access points that cannot be reached are listed in a banner with
-  <strong>Retry</strong>.</li>
+<li>Access points running a supported OpenWrt release (24.10 or later) with
+  the packages listed in <a href="preparing-access-points/">Preparing access points</a>.</li>
+<li>Each access point is connected to a firewall network that the firewall
+  reaches directly (not through a router), and has a fixed address there: a
+  static address or a DHCP reservation.</li>
+<li>The access point's SSH server (TCP port 22) is reachable from the firewall.</li>
+<li>For SSIDs on VLANs: the firewall has a VLAN interface on the parent
+  interface of the access points' network, and the switch ports between the
+  firewall and the access points carry the VLAN tagged.</li>
+<li>An AP profile exists before the first adoption: every access point uses
+  one.</li>
 </ul>
 
 
@@ -3683,6 +3456,9 @@ server and, for a VLAN, that the switch carries the VLAN to the access point.</p
 
 
 
+
+  
+  
 
 
 
@@ -3729,13 +3505,13 @@ server and, for a VLAN, that the switch carries the VLAN to the access point.</p
         
         
           
-          <a href="../security-profiles/" class="md-footer__link md-footer__link--next" aria-label="Next: Security Profiles">
+          <a href="preparing-access-points/" class="md-footer__link md-footer__link--next" aria-label="Next: Preparing access points">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Security Profiles
+                Preparing access points
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3803,6 +3579,8 @@ server and, for a VLAN, that the switch carries the VLAN to the access point.</p
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
+  <script src="../../assets/javascripts/mermaid-11.17.2.min.js"></script>
+  <script src="../../assets/javascripts/diagram-zoom.js"></script>
   
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
