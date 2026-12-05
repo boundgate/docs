@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 
+{#- Umami Cloud visitor statistics, cookieless; one website for
+    boundgate.org, docs.boundgate.org and pkg.boundgate.org
+    (https://boundgate.org/privacy/). Link events: hooks/analytics.py -#}
+{% block extrahead %}
+  {{ super() }}
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="aea9f0e9-55da-4c23-a4ff-88703d5316cd" data-domains="boundgate.org,docs.boundgate.org,pkg.boundgate.org" data-exclude-search="true" data-do-not-track="true"></script>
+{% endblock %}
+
 {#- Mermaid is served from this site, not from a CDN, and only on pages that
     contain a diagram. Loaded before the theme bundle, which then uses it;
     diagram-zoom.js reads the chart sources before the bundle renders them. -#}

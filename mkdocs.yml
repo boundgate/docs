@@ -10,8 +10,13 @@ edit_uri: https://github.com/boundgate/docs/edit/main/docs/
 copyright: >-
   Documentation text licensed under
   <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  <a href="https://boundgate.org/privacy/">Privacy</a>
 
 strict: true
+
+# Umami event attributes on edit, GitHub and download links
+hooks:
+  - hooks/analytics.py
 
 theme:
   name: material
