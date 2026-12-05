@@ -89,7 +89,7 @@ jobs:
           git fetch origin gh-pages --depth=1 || true
           mike deploy --push --update-aliases "$version" "$DOCS_ALIAS"
           mike set-default --push "$DOCS_ALIAS"
-      - name: Sitemap index and robots.txt at the site root
+      - name: Sitemap index, robots.txt and favicons at the site root
         run: |
           git fetch origin gh-pages --depth=1
           git worktree add /tmp/pages origin/gh-pages
@@ -107,8 +107,11 @@ jobs:
           with open("robots.txt", "w") as f:
               f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % base)
           PY
-          git add sitemap.xml robots.txt
+          for f in favicon.svg favicon.png favicon.ico apple-touch-icon.png; do
+            cp "$GITHUB_WORKSPACE/docs/assets/images/$f" .
+          done
+          git add sitemap.xml robots.txt favicon.svg favicon.png favicon.ico apple-touch-icon.png
           if ! git diff --cached --quiet; then
-            git commit -q -m "Sitemap index and robots.txt"
+            git commit -q -m "Sitemap index, robots.txt and favicons"
             git push origin HEAD:gh-pages
           fi

@@ -5,6 +5,10 @@
     (https://boundgate.org/privacy/). Link events: hooks/analytics.py -#}
 {% block extrahead %}
   {{ super() }}
+  {#- the boundgate.org favicon set; theme.favicon is the SVG #}
+  <link rel="icon" href="{{ 'assets/images/favicon.png' | url }}" type="image/png" sizes="64x64">
+  <link rel="icon" href="{{ 'assets/images/favicon.ico' | url }}" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" href="{{ 'assets/images/apple-touch-icon.png' | url }}">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="aea9f0e9-55da-4c23-a4ff-88703d5316cd" data-domains="boundgate.org,docs.boundgate.org,pkg.boundgate.org" data-exclude-search="true" data-do-not-track="true"></script>
 {% endblock %}
 

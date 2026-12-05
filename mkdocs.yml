@@ -24,7 +24,7 @@ theme:
   language: en
   font: false
   logo: assets/images/logo.svg
-  favicon: assets/images/favicon.png
+  favicon: assets/images/favicon.svg
   icon:
     repo: fontawesome/brands/github
   features:
