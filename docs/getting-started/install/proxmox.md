@@ -48,7 +48,7 @@ In the web interface, click **Create VM** and set:
 | Memory | As listed under Hardware requirements |
 | Network | **Bridge:** the LAN bridge; **Model:** VirtIO (paravirtualized) |
 
-Clear **Start after created** and finish the wizard. Then add the WAN
+Tick **QEMU Agent** on the System tab, clear **Start after created** and finish the wizard. Then add the WAN
 interface: *Hardware > Add > Network Device*, the WAN bridge, model
 **VirtIO (paravirtualized)**. Add more network devices for further ports.
 
@@ -59,7 +59,7 @@ The same virtual machine on the command line of the Proxmox VE host:
 
 ```
 qm create 100 --name boundgate --ostype other --cpu host --cores 2 --memory 4096 \
-  --scsihw virtio-scsi-single \
+  --scsihw virtio-scsi-single --agent enabled=1 \
   --net0 virtio,bridge=vmbr1 --net1 virtio,bridge=vmbr0
 ```
 
@@ -126,8 +126,18 @@ with the password `boundgate` (disk import) or the password set in the
 installer (ISO install). The [setup wizard](../setup-wizard.md) opens; see also
 [After the installation](index.md#after-the-installation).
 
+## Guest agent
+
+The QEMU guest agent runs once **QEMU Guest Agent** is enabled in the virtual
+machine's *Options* (a change takes effect after the virtual machine is
+stopped and started again). Proxmox VE then shows the firewall's addresses
+in the *Summary*, shuts it down cleanly and freezes the file system for
+backups and snapshots.
+
+Boundgate starts the guest agent of the hypervisor it runs on by itself. To turn it off or
+choose an agent, use **Hypervisor guest agent** in *System > Settings* (Automatic, Off, QEMU,
+VMware or Hyper-V).
+
 ## Limits
 
-- The image does not include the QEMU guest agent: leave **QEMU Guest
-  Agent** in the virtual machine options turned off.
 - UEFI Secure Boot is not supported.

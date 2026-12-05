@@ -58,6 +58,9 @@ host's network configuration (NetworkManager, systemd-networkd or netplan).
         - **NIC:** check that **Device model** is virtio.
         - **Add Hardware > Network:** **Bridge device** with the WAN bridge,
           **Device model** virtio. Add more devices for further ports.
+        - **Channel qemu-ga** (`org.qemu.guest_agent.0`): virt-manager adds
+          it to new virtual machines; if it is missing, add it with
+          **Add Hardware > Channel**.
     6. Click **Begin Installation**. The virtual machine boots from the
        disk; no installation runs.
 
@@ -72,6 +75,7 @@ host's network configuration (NetworkManager, systemd-networkd or netplan).
       --disk path=/var/lib/libvirt/images/boundgate.qcow2,bus=virtio \
       --network bridge=br-lan,model=virtio \
       --network bridge=br-wan,model=virtio \
+      --channel unix,target.type=virtio,target.name=org.qemu.guest_agent.0 \
       --graphics vnc --noautoconsole
     ```
 
@@ -113,8 +117,19 @@ the password `boundgate` (or the password set in the installer). The setup
 wizard opens (see [Setup wizard](../setup-wizard.md) and
 [After the installation](index.md#after-the-installation)).
 
+## Guest agent
+
+The QEMU guest agent runs when the virtual machine has the guest agent channel
+`org.qemu.guest_agent.0` (see the steps above). libvirt then shuts the firewall down
+cleanly (`virsh shutdown --mode agent`), lists its addresses
+(`virsh domifaddr boundgate --source agent`) and freezes the file system for
+snapshots.
+
+Boundgate starts the guest agent of the hypervisor it runs on by itself. To turn it off or
+choose an agent, use **Hypervisor guest agent** in *System > Settings* (Automatic, Off, QEMU,
+VMware or Hyper-V).
+
 ## Limits
 
-- The image does not include the QEMU guest agent.
 - UEFI Secure Boot is not supported; use BIOS firmware (the default) or
   UEFI without Secure Boot.

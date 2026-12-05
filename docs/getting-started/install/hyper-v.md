@@ -132,6 +132,18 @@ From a computer or virtual machine connected to the LAN switch, open
 `boundgate` (converted disk). The [setup wizard](../setup-wizard.md) opens; see also
 [After the installation](index.md#after-the-installation).
 
+## Guest agent
+
+On Hyper-V, Boundgate runs the Hyper-V daemons of FreeBSD for the integration
+services: key-value exchange (the firewall's addresses in Hyper-V Manager)
+and backup (Volume Shadow Copy). Shutdown and time synchronization work
+through the kernel drivers. The integration services are on by default
+(*Settings > Integration Services* of the virtual machine).
+
+Boundgate starts the guest agent of the hypervisor it runs on by itself. To turn it off or
+choose an agent, use **Hypervisor guest agent** in *System > Settings* (Automatic, Off, QEMU,
+VMware or Hyper-V).
+
 ## Limits
 
 - Secure Boot must be off.

@@ -116,8 +116,16 @@ with the password set in the installer (ISO install) or `boundgate`
 (converted disk). The [setup wizard](../setup-wizard.md) opens; see also
 [After the installation](index.md#after-the-installation).
 
+## Guest agent
+
+On ESXi, Boundgate runs open-vm-tools, the open source VMware Tools. The host
+client shows the firewall's addresses and VMware Tools as running, and
+**Shut down** / **Restart** the guest work cleanly.
+
+Boundgate starts the guest agent of the hypervisor it runs on by itself. To turn it off or
+choose an agent, use **Hypervisor guest agent** in *System > Settings* (Automatic, Off, QEMU,
+VMware or Hyper-V).
+
 ## Limits
 
-- The image does not include VMware Tools; the virtual machine runs without
-  them.
 - UEFI Secure Boot is not supported.

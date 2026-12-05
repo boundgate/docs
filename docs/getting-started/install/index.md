@@ -169,6 +169,13 @@ once a [firewall policy](../../guides/firewall-policy.md) accepts it.
 Management from the LAN works from the start through the LAN interface's
 Administrative Access.
 
+In a virtual machine, Boundgate starts the guest agent of the hypervisor by
+itself: the QEMU guest agent on Proxmox VE and KVM, open-vm-tools on VMware
+ESXi, the Hyper-V daemons on Hyper-V. The hypervisor uses it to show the
+firewall's addresses, shut it down cleanly and prepare backups. *System >
+Settings > Hypervisor guest agent* turns it off or chooses the agent; the
+hypervisor pages list what to enable on the host.
+
 ## Next steps
 
 - [Interfaces & Zones](../../guides/interfaces-zones.md)
