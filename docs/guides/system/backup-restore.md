@@ -113,6 +113,40 @@ The gear button of the list opens **Revision settings**: **Revisions kept**
 is the number of earlier configurations kept on the firewall (the oldest
 are removed first), and **Disk space used** shows the space they take.
 
+## Factory reset
+
+The **Factory reset** box at the bottom of the **Restore** tab returns the
+firewall to its factory settings and restarts it. A reset cannot be undone:
+download a backup first, with **Download backup** in the box or on the
+**Backup** tab.
+
+| Mode | Result |
+|---|---|
+| Reset everything | The firewall restarts with the factory configuration, as after a new installation: the LAN interface has the factory LAN address with the DHCP server on, WAN gets its address by DHCP, other interfaces are unassigned. Sign in as `root` with the password `boundgate`; the [setup wizard](../../getting-started/setup-wizard.md) opens on the first sign-in. All policies, objects, users and administrators, VPNs, certificates, configuration revisions and logs are erased. |
+| Reset but keep network access | The firewall keeps what it needs to stay reachable and resets everything else. Kept: interfaces with their addresses, VLAN, aggregate and bridge devices, virtual IP addresses, static routes and gateways, the host name and DNS servers, local administrators (passwords, SSH keys, API keys, admin profiles, trusted hosts), the web GUI and SSH settings with the GUI certificate, the Administrative Access of each interface, Local-In policies with the address objects they use, and the lockout settings. Reset: firewall policies, other objects, users, VPNs and their tunnel interfaces, SD-WAN, DHCP, security profiles, other certificates and remote administrators. The new configuration replaces the revisions; the setup wizard is not shown again. |
+
+After **Reset but keep network access** the firewall has no firewall
+policies: traffic through it is denied by the Implicit Deny until new
+[firewall policies](../firewall-policy.md) accept it. Management access
+keeps working over the kept interfaces.
+
+1. Open the user menu and choose **Configuration > Restore**.
+2. In the **Factory reset** box, click **Download backup** and keep the file.
+3. Choose **Reset everything** or **Reset but keep network access** and
+   click **Factory reset**.
+4. The confirmation names what happens. Type the host name of the firewall
+   and click **Reset and restart**.
+
+With **Reset but keep network access** the page reloads once the firewall is
+back. After **Reset everything**, connect a computer to the LAN port and open
+`https://` followed by the LAN address shown in the box and on the console.
+
+The reset is available to administrators with the **super_admin** profile,
+also through the API (`POST /api/policy_config/backup/factory_reset` with
+`mode` set to `full` or `keep` and `hostname` set to the host name of the
+firewall). **Log & Report > Events** lists the reset as a system event with
+the administrator and address; **Reset everything** also erases the logs.
+
 ## Example
 
 Before changing the policies of the demo firewall:
@@ -131,6 +165,8 @@ Before changing the policies of the demo firewall:
    password can read.
 2. After a restore, **Log & Report > Events** lists the configuration change.
 3. **Revisions** lists the restore as the newest revision.
+4. After **Reset but keep network access**, the firewall answers on the same
+   addresses, **Revisions** holds one revision and the policy list is empty.
 
 ## Limitations
 
