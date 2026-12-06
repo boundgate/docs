@@ -3214,6 +3214,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#switch-pair-with-mlag-and-two-isps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch pair with MLAG and two ISPs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Switch pair with MLAG and two ISPs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-example_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#result_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-it-works_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dhcp-on-a-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4018,6 +4079,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#switch-pair-with-mlag-and-two-isps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch pair with MLAG and two ISPs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Switch pair with MLAG and two ISPs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-example_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#result_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-it-works_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why it works
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#dhcp-on-a-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4070,7 +4192,7 @@
 <p>A cluster is only as available as the network around it. This page shows
 how to connect the two units in common designs: with direct heartbeat
 cables, through switches or a switch stack, with two internet connections,
-and how DHCP behaves on a cluster. Virtual machines have their own page:
+with an MLAG switch pair carrying both ISPs, and how DHCP behaves on a cluster. Virtual machines have their own page:
 <a href="../virtual-machines/">Virtual machines</a>.</p>
 <p>All designs follow the same rules:</p>
 <ul>
@@ -4111,6 +4233,11 @@ and how DHCP behaves on a cluster. Virtual machines have their own page:
 <td><a href="#two-internet-connections">Two internet connections</a></td>
 <td>any</td>
 <td>Two ISPs, with or without SD-WAN</td>
+</tr>
+<tr>
+<td><a href="#switch-pair-with-mlag-and-two-isps">Switch pair with MLAG and two ISPs</a></td>
+<td>Direct cables (load balance) or Switch with LACP</td>
+<td>Redundant core switches, one ISP on each switch, LACP to every unit</td>
 </tr>
 </tbody>
 </table>
@@ -4290,6 +4417,139 @@ or for a cluster with a single internet connection; leave it empty when
 SD-WAN already handles the connection failure.</p>
 <p>Both WAN interfaces need static addresses: an internet connection that
 gets its address by DHCP or PPPoE cannot be shared by a cluster.</p>
+<h2 id="switch-pair-with-mlag-and-two-isps">Switch pair with MLAG and two ISPs<a class="headerlink" href="#switch-pair-with-mlag-and-two-isps" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/diagrams/high-availability/mlag-dual-isp.svg" data-title="Cluster with LACP to an MLAG switch pair: each unit has an aggregate of port1 to switch 1 and port2 to switch 2 carrying the LAN and both WAN VLANs; ISP-A connects to switch 1, ISP-B to switch 2" data-desc-position="bottom"><img alt="Cluster with LACP to an MLAG switch pair: each unit has an aggregate of port1 to switch 1 and port2 to switch 2 carrying the LAN and both WAN VLANs; ISP-A connects to switch 1, ISP-B to switch 2" src="../../../assets/diagrams/high-availability/mlag-dual-isp.svg"></a></p>
+<h3 id="how-it-works_3">How it works<a class="headerlink" href="#how-it-works_3" title="Permanent link">¶</a></h3>
+<p>Two switches form one logical switch with multi-chassis link aggregation
+(MLAG, or a switch stack). Each unit connects to <strong>both</strong> switches with one
+aggregate interface, and everything the cluster serves runs as VLANs on that
+aggregate:</p>
+<ul>
+<li><strong>agg1</strong> on each unit: port1 to switch 1 and port2 to switch 2, LACP.</li>
+<li>VLAN 10 on agg1: LAN. VLAN 101: WAN1 (ISP-A). VLAN 102: WAN2 (ISP-B).</li>
+<li>ISP-A's equipment connects to switch 1 as an access port in VLAN 101,
+  ISP-B's to switch 2 in VLAN 102. The peer link carries all three VLANs,
+  so both units reach both ISPs through either switch.</li>
+<li>The heartbeat stays on ports of its own: direct cables between port7 and
+  port8 when the units are in the same rack, or an isolated heartbeat VLAN
+  on separate ports as in <a href="#switches-and-switch-stacks">Switches and switch stacks</a>.</li>
+<li>Each WAN VLAN interface has a static cluster address from its provider,
+  and <a href="../../sd-wan/">SD-WAN</a> uses both connections.</li>
+</ul>
+<h3 id="configuration-example_3">Configuration example<a class="headerlink" href="#configuration-example_3" title="Permanent link">¶</a></h3>
+<p>On both units (create them in the same order, with the same names):</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Type</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agg1</td>
+<td>Aggregate</td>
+<td>Members port1, port2; Protocol LACP</td>
+</tr>
+<tr>
+<td>lan</td>
+<td>VLAN</td>
+<td>Interface agg1, VLAN ID 10, 192.0.2.1/25</td>
+</tr>
+<tr>
+<td>wan1</td>
+<td>VLAN</td>
+<td>Interface agg1, VLAN ID 101, 203.0.113.2/24, gateway 203.0.113.1</td>
+</tr>
+<tr>
+<td>wan2</td>
+<td>VLAN</td>
+<td>Interface agg1, VLAN ID 102, 198.51.100.2/24, gateway 198.51.100.1</td>
+</tr>
+</tbody>
+</table>
+<p>High Availability:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heartbeat Interfaces</td>
+<td>port7, port8</td>
+</tr>
+<tr>
+<td>Heartbeat Connection</td>
+<td>Direct cables (load balance), or Switch with LACP through the switches</td>
+</tr>
+<tr>
+<td>Monitor Interfaces</td>
+<td>lan</td>
+</tr>
+<tr>
+<td>Remote Link Monitor</td>
+<td>empty: SD-WAN handles a failed ISP</td>
+</tr>
+</tbody>
+</table>
+<p>On the switches: one MLAG aggregate per unit (switch 1 port 1 + switch 2
+port 1 for <em>fw-a</em>, switch 1 port 2 + switch 2 port 2 for <em>fw-b</em>), as a trunk
+with VLANs 10, 101 and 102. The ISP ports are access ports in VLAN 101 or
+102 with spanning tree set to edge (no topology change when the provider's
+equipment restarts).</p>
+<h3 id="result_3">Result<a class="headerlink" href="#result_3" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One cable or port of an aggregate</td>
+<td>LACP removes it; the unit keeps all its networks on the other member. No failover.</td>
+</tr>
+<tr>
+<td>Switch 1</td>
+<td>Both units lose port1 and keep running on port2 through switch 2. ISP-A is gone for both units, so SD-WAN moves traffic to ISP-B. No failover.</td>
+</tr>
+<tr>
+<td>ISP-A (line or provider equipment)</td>
+<td>SD-WAN detects it with its health check and moves traffic to ISP-B. No failover.</td>
+</tr>
+<tr>
+<td>Both cables of the primary's aggregate</td>
+<td>lan loses its link, the primary hands over to the secondary.</td>
+</tr>
+<tr>
+<td>The primary unit</td>
+<td>The secondary takes over all cluster addresses within seconds.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-it-works_3">Why it works<a class="headerlink" href="#why-it-works_3" title="Permanent link">¶</a></h3>
+<p>Every unit reaches every network through both switches, so the loss of a
+switch, a cable or a port is handled by the aggregate, not by the cluster:
+the active unit stays active, and sessions are not moved. A monitored
+aggregate loses its link only when all of its members are down, which is
+exactly the case in which the other unit can do better.</p>
+<p>An ISP connected to one switch fails together with that switch. That loss
+is the same on both units, so a failover would not help: the other unit
+would see the same missing ISP. SD-WAN moves the traffic to the remaining
+connection instead. For the same reason the remote link monitor is left
+empty here; a gateway that is unreachable from both units would only cause
+a failover that changes nothing.</p>
+<p>The aggregate needs the two switches to act as one LACP partner (MLAG or a
+stack). Two independent switches cannot form one aggregate with a unit; use
+<a href="#switches-and-switch-stacks">Switches and switch stacks</a> with one port per
+switch instead.</p>
+<p>Both WAN interfaces need static addresses: an internet connection that gets
+its address by DHCP or PPPoE cannot be shared by a cluster.</p>
 <h2 id="dhcp-on-a-cluster">DHCP on a cluster<a class="headerlink" href="#dhcp-on-a-cluster" title="Permanent link">¶</a></h2>
 <p>The DHCP server configured on an interface (<strong>Network &gt; Interfaces</strong>,
 section <strong>DHCP Server</strong>), and the router advertisements for IPv6, run on the
