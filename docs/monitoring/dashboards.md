@@ -27,6 +27,7 @@ or log entries behind it.
 | Bandwidth | Traffic of several interfaces in one chart: in as a solid line, out as a dashed line in the same colour. The widget options choose **All WAN interfaces** (default), **All interfaces** or chosen interfaces. The legend shows the current rates; clicking an interface hides or shows it. |
 | Administrators | Administrators signed in to the web interface, SSH or the console, with source address and duration. |
 | SD-WAN | State of the SD-WAN members (alive, partly alive, dead) with latency, jitter and loss of the performance SLAs. |
+| HA Status | Mode of the High Availability cluster, members reachable, heartbeat ports up, and each member with role, priority and session synchronisation; *Standalone (no cluster)* on a single unit. Links to [High Availability](../guides/high-availability/monitoring.md#dashboard-widget). |
 | Security | Security events of the last 24 hours per engine and action (blocked, monitored, warned). Links to the Security dashboard and the security log. |
 | DHCP and Devices | Number of DHCP leases and of devices online. Links to the DHCP Monitor and Detected Devices. |
 | Top Sources, Top Destinations, Top Applications | The largest sources, destinations and applications of the last hour by bytes, with sessions. Only allowed forward traffic is counted. Links to [Top Views](logs.md#top-views). |

@@ -118,7 +118,7 @@ type selector next to the time range shows all events or one type:
 | VPN Events | IPsec tunnels up and down, negotiation and authentication failures, dial-up users signed in, disconnected or refused; OpenVPN and WireGuard connections. |
 | SD-WAN Events | Members alive or dead, performance SLAs met or missed, rule member changes, default route changes. |
 | User Events | Firewall user authentication successes and failures, authentication server errors, logged-on user detection. |
-| HA Events | State changes of a high availability pair and state synchronisation failures. |
+| HA Events | Role changes of a [High Availability](../guides/high-availability/monitoring.md#events-and-logs) cluster and session synchronisation problems. |
 | Debug Events | Routine lines that the other types leave out; recorded only when **Record debug events** is on, and shown only when this type is selected. |
 
 ![Log & Report > Events](../assets/screenshots/monitoring/events-log.png)

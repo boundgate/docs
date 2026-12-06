@@ -62,13 +62,10 @@ extra_css:
   - assets/stylesheets/boundgate.css
 
 # draw.io sources and the diagram template are not part of the site; the
-# exported SVGs are (see README.md, Diagrams). The High Availability guide is
-# kept in the repository but not published.
+# exported SVGs are (see README.md, Diagrams).
 exclude_docs: |
   *.drawio
   /assets/diagrams/_template/
-  /guides/system/high-availability.md
-  /assets/screenshots/system/ha-settings.png
 
 extra:
   version:
@@ -206,6 +203,13 @@ nav:
           - Backup & Restore: guides/system/backup-restore.md
           - SNMP & LLDP: guides/system/snmp-lldp.md
           - Web console: guides/system/web-console.md
+      - High Availability:
+          - guides/high-availability/index.md
+          - Set up a cluster: guides/high-availability/setup.md
+          - Topologies: guides/high-availability/topologies.md
+          - Virtual machines: guides/high-availability/virtual-machines.md
+          - Monitoring and failover: guides/high-availability/monitoring.md
+          - Troubleshooting: guides/high-availability/troubleshooting.md
   - Monitoring & Logs:
       - monitoring-logs.md
       - Dashboards: monitoring/dashboards.md

@@ -103,6 +103,7 @@ Every entry of the web interface's menu, with the guide that describes it.
 | System > Settings | [Settings](../guides/system/settings.md) |
 | System > SNMP | [SNMP and LLDP](../guides/system/snmp-lldp.md) |
 | System > Certificates | [Certificates](../guides/system/certificates/index.md) |
+| System > High Availability | [High Availability](../guides/high-availability/index.md), [Set up a cluster](../guides/high-availability/setup.md) |
 
 ## Log & Report
 
