@@ -104,7 +104,7 @@ status at the top and the settings below.
 
 | Field | Value | Description |
 |---|---|---|
-| Monitor Interfaces | LAN, WAN | The primary hands over its role when one of these interfaces loses its link. |
+| Monitor Interfaces | LAN, WAN | Physical ports and aggregates only. The primary hands over its role when one of them loses its link; an aggregate loses its link when all its members are down. VLAN and VPN interfaces have no link of their own: monitor the port or aggregate that carries them. |
 | Remote Link Monitor | 203.0.113.1 | Addresses the primary pings, one per row (**Add address**), for example the ISP gateway. When one of them stops answering, the primary hands over its role. Empty: no remote link monitor. |
 | Failover Threshold | 3 | Shown when a remote link monitor address is set. Missed answers in a row before the primary hands over; one ping every 10 seconds, so 3 means about 30 seconds. 1 to 60. |
 | Flip Timeout (minutes) | 60 | Shown when a remote link monitor address is set. After a failover caused by the remote link monitor, the unit stays out of the primary role this long, so a flapping link does not move the role back and forth. 1 to 1440. |

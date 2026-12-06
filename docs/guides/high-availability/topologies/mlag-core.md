@@ -43,7 +43,7 @@ High Availability:
 |---|---|
 | Heartbeat Interfaces | port7, port8 |
 | Heartbeat Connection | Direct cables (load balance), or Switch with LACP through the switches |
-| Monitor Interfaces | lan |
+| Monitor Interfaces | agg1 (the aggregate; its VLANs lan, wan1 and wan2 follow it) |
 | Remote Link Monitor | empty: SD-WAN handles a failed ISP |
 
 On the switches: one MLAG aggregate per unit (switch 1 port 1 + switch 2
@@ -59,7 +59,7 @@ equipment restarts).
 | One cable or port of an aggregate | LACP removes it; the unit keeps all its networks on the other member. No failover. |
 | Switch 1 | Both units lose port1 and keep running on port2 through switch 2. ISP-A is gone for both units, so SD-WAN moves traffic to ISP-B. No failover. |
 | ISP-A (line or provider equipment) | SD-WAN detects it with its health check and moves traffic to ISP-B. No failover. |
-| Both cables of the primary's aggregate | lan loses its link, the primary hands over to the secondary. |
+| Both cables of the primary's aggregate | agg1 loses its link, the primary hands over to the secondary. |
 | The primary unit | The secondary takes over all cluster addresses within seconds. |
 
 ## Why it works
