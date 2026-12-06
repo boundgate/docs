@@ -3951,6 +3951,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Election and failover">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#election-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Election order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -4308,6 +4325,70 @@ comes back. Off (the default): the new primary raises its own value after a
 failover, so it keeps the role and the returning unit becomes secondary;
 the cluster changes roles only once. On: the unit with the higher priority
 always takes the role back.</p>
+<h4 id="election-order">Election order<a class="headerlink" href="#election-order" title="Permanent link">¶</a></h4>
+<p><strong>Override</strong> is a cluster setting: it is set on the primary and synchronised,
+so it is always the same on every unit. The units compare, in this order:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Override on</th>
+<th>Override off (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Health</strong>: a unit without demotion wins against a demoted one. Demotions add up, so a unit with two failure reasons loses against a unit with one.</td>
+<td>The same.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Device Priority</strong>: the higher priority wins.</td>
+<td><strong>Current primary</strong>: the healthy primary keeps the role, whatever its priority.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Already primary</strong>: with equal health and priority, the current primary keeps the role.</td>
+<td><strong>Device Priority</strong>: decides only when there is no healthy primary, for example when both units start or after the primary failed.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>First to start</strong>: when equal units start at the same time, the first to send an advertisement becomes primary.</td>
+<td>The same.</td>
+</tr>
+</tbody>
+</table>
+<p>Examples, with <em>fw-a</em> priority 200 and <em>fw-b</em> priority 100:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Override on</th>
+<th>Override off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>fw-a</em> fails, <em>fw-b</em> takes over, <em>fw-a</em> returns</td>
+<td><em>fw-a</em> becomes primary again (a second, short failover)</td>
+<td><em>fw-b</em> stays primary, <em>fw-a</em> is secondary</td>
+</tr>
+<tr>
+<td><em>fw-b</em> is primary and loses a monitored interface</td>
+<td><em>fw-a</em> becomes primary</td>
+<td><em>fw-a</em> becomes primary</td>
+</tr>
+<tr>
+<td>Both units have priority 150</td>
+<td>The unit that is primary stays primary</td>
+<td>The same</td>
+</tr>
+</tbody>
+</table>
+<p>Use the same priority on both units when the role should never move back
+by itself; use different priorities with <strong>Override</strong> on when one unit should
+be primary whenever it is healthy.</p>
 <h3 id="keys-instead-of-passwords">Keys instead of passwords<a class="headerlink" href="#keys-instead-of-passwords" title="Permanent link">¶</a></h3>
 <p>Neither unit stores the HA password. On save it is turned into a 256-bit key
 with PBKDF2-HMAC-SHA256 (600 000 rounds, the group ID as salt); the CARP key
