@@ -1744,6 +1744,8 @@
       
         
       
+        
+      
     
     
     
@@ -1922,6 +1924,34 @@
     
   
     Managed APs and WiFi Clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wifi-controller/firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updating access point firmware
   
 
     
@@ -2755,6 +2785,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2812,6 +2853,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Points
+      
+    </span>
+  </a>
   
 </li>
       
@@ -3476,6 +3528,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3533,6 +3596,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Points
+      
+    </span>
+  </a>
   
 </li>
       
@@ -3645,16 +3719,26 @@
 
 
 <h1 id="firmware-and-updates">Firmware and updates<a class="headerlink" href="#firmware-and-updates" title="Permanent link">¶</a></h1>
-<p><strong>Menus:</strong> System &gt; Firmware &amp; Updates (Overview, Firmware, Security Updates,
-Update Settings); Help &gt; Report a problem</p>
+<p><strong>Menus:</strong> System &gt; Firmware &amp; Updates (Overview, Firmware, Access Points,
+Security Updates, Update Settings); Help &gt; Report a problem</p>
 <p>The firewall updates two kinds of content:</p>
 <ul>
 <li><strong>Firmware</strong>: the operating system, the product and its plugins. Firmware
   is updated only when an administrator starts it, after a confirmation.</li>
+<li><strong>Access point firmware</strong>: the OpenWrt release of the access points
+  managed by the WiFi controller, on the <strong>Access Points</strong> tab.</li>
 <li><strong>Security and data updates</strong>: signatures, lists and databases used by the
   security profiles, addresses and reports. They are downloaded by the update
   scheduler, each at its own interval, without interrupting traffic.</li>
 </ul>
+<h2 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">¶</a></h2>
+<p>Boundgate versions are numbered by their build date and time (UTC), for
+example <code>2026.12.052214</code>. Firmware updates install <strong>Mature</strong> releases: builds
+that are marked ready for general use. A Mature release shows as
+<code>2026.12.052214M</code> on the Firmware tab, the Overview and the dashboard; the
+<code>M</code> is part of the displayed version only. Security updates of the
+underlying platform are released as Mature as soon as their tests have
+passed.</p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">¶</a></h2>
 <p>The <strong>Overview</strong> tab summarises both:</p>
 <table>
@@ -3672,6 +3756,10 @@ Update Settings); Help &gt; Report a problem</p>
 <tr>
 <td>Security Updates</td>
 <td>Number of items, how many are up to date, need attention, failed or are not in use; the time of the last full update, the next scheduled update and the schedule.</td>
+</tr>
+<tr>
+<td>Access points</td>
+<td>Shown when the WiFi controller manages access points: how many have an OpenWrt update, <strong>Upgrade all</strong> and a link to the Access Points tab.</td>
 </tr>
 <tr>
 <td>Needs attention</td>
@@ -3717,6 +3805,14 @@ restore on new hardware), the page offers <strong>Install missing plugins</stron
 <p>Lists the installed packages for reference. <strong>Reinstall</strong> reinstalls a package
 from the repository, <strong>Lock</strong> keeps a package at its version during updates,
 <strong>Unlock</strong> releases it. These actions are meant for troubleshooting.</p>
+<h2 id="access-points">Access Points<a class="headerlink" href="#access-points" title="Permanent link">¶</a></h2>
+<p>The <strong>Access Points</strong> tab lists the access points managed by the WiFi
+controller with their installed and available OpenWrt release, the status and
+the last check. <strong>Check now</strong> checks them at once (otherwise daily),
+<strong>Upgrade</strong> upgrades one access point and <strong>Upgrade all</strong> upgrades all with an
+available update, one after the other. <strong>Settings</strong> sets the release series and
+automatic upgrades in a maintenance window. See
+<a href="../../wifi-controller/firmware/">Updating access point firmware</a>.</p>
 <h2 id="security-updates">Security Updates<a class="headerlink" href="#security-updates" title="Permanent link">¶</a></h2>
 <p>The <strong>Security Updates</strong> tab lists every signature set, list and database the
 update scheduler keeps current, with its status, version, last and next
@@ -3792,7 +3888,9 @@ in the issue form: the page links to the private security advisory form.</p>
 </ol>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <ul>
-<li>Firmware updates are never started by the scheduler.</li>
+<li>Firmware updates of the firewall are never started by the scheduler.
+  Access point upgrades run on a schedule only when a maintenance window is
+  set.</li>
 <li>Plugins and packages are installed from the configured mirror only.</li>
 </ul>
 <h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>

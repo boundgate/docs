@@ -1742,6 +1742,8 @@
       
         
       
+        
+      
     
     
     
@@ -1920,6 +1922,34 @@
     
   
     Managed APs and WiFi Clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/wifi-controller/firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Updating access point firmware
   
 
     
@@ -3674,6 +3704,20 @@ every few minutes.</p>
 <td>The firmware hosts above</td>
 <td>Test connections</td>
 <td>Manual only</td>
+</tr>
+<tr>
+<td>Access point firmware check</td>
+<td>Daily, and on <strong>Check now</strong> (System &gt; Firmware &amp; Updates, <strong>Access Points</strong>), while the WiFi controller manages access points</td>
+<td><code>sysupgrade.openwrt.org</code> (list of OpenWrt releases)</td>
+<td><code>Boundgate/&lt;version&gt; (wifi-controller)</code></td>
+<td>Remove the managed access points</td>
+</tr>
+<tr>
+<td>Access point upgrade through the firewall</td>
+<td>When an access point without owut or internet access is upgraded</td>
+<td><code>sysupgrade.openwrt.org</code> (image build request and download); <code>downloads.openwrt.org</code> (device profiles, official image)</td>
+<td>The access point's target, device profile, OpenWrt release and installed package names; <code>Boundgate/&lt;version&gt; (wifi-controller)</code></td>
+<td>Manual or maintenance window only</td>
 </tr>
 <tr>
 <td>Announcements</td>
