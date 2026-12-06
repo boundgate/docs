@@ -20,8 +20,8 @@ topology.
 | Units in different racks or rooms, switches without stacking or LACP | [Switched](switched.md) | Switch without LACP (failover in port order) |
 | Two internet connections, each on its own switch or VLAN | [Two ISPs](two-isps.md) | Direct cables (load balance), or Switch with LACP through switches |
 | Two core switches with MLAG (or a stack), one internet connection on each | [MLAG core with two ISPs](mlag-core.md) | Direct cables (load balance), or Switch with LACP through switches |
-| Two hypervisor hosts | [Virtual machines on two hosts](vm-two-hosts.md) | Direct cables (load balance) on a host-to-host cable, or Switch without LACP through a switch |
-| One hypervisor host | [Virtual machines on one host](vm-one-host.md) | Direct cables (load balance) |
+| Two hypervisor hosts | [Virtual machines on two hosts](vm-two-hosts.md) | Default (one heartbeat adapter: nothing to choose, never LACP) |
+| One hypervisor host | [Virtual machines on one host](vm-one-host.md) | Default (one heartbeat adapter: nothing to choose, never LACP) |
 
 When two rows apply, for example two ISPs and a switch stack, use the
 topology further down the list: it covers the ones above it.

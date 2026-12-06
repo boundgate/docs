@@ -16,7 +16,7 @@ Both units are virtual machines on the same hypervisor host, connected by an int
 | vSwitch LAN | nic2 to the LAN switch | vtnet0 of fw-a and fw-b |
 | vSwitch HA | none (internal) | vtnet2 of fw-a and fw-b |
 
-**Heartbeat Connection**: *Direct cables (load balance)*. The internal
+**Heartbeat Connection**: the default, load balance. With one heartbeat adapter there is nothing to choose; never choose LACP for virtual network adapters. The internal
 virtual switch never loses a link, so a monitored interface reacts only when
 an adapter of a virtual machine is disconnected.
 

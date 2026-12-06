@@ -23,7 +23,7 @@ On both firewalls, **System > High Availability**:
 | Field | Value |
 |---|---|
 | Heartbeat Interfaces | vtnet2 |
-| Heartbeat Connection | Direct cables (load balance) when nic3 is a direct cable between the hosts; **Switch without LACP (failover in port order)** when the heartbeat runs through a physical switch |
+| Heartbeat Connection | The default, load balance. With one heartbeat adapter there is nothing to choose: the setting only applies to two or more ports. Never choose LACP for virtual network adapters. To make the path between the hosts redundant, team two physical adapters on the hosts' HA virtual switch instead of adding a second adapter to the virtual machines. |
 | Monitor Interfaces | LAN, WAN |
 
 Then follow [Set up a cluster](../setup.md) from step 2.
