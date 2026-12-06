@@ -4478,7 +4478,7 @@ status at the top and the settings below.</p>
 <tr>
 <td>Monitor Interfaces</td>
 <td>LAN, WAN</td>
-<td>The primary hands over its role when one of these interfaces loses its link.</td>
+<td>Physical ports and aggregates only. The primary hands over its role when one of them loses its link; an aggregate loses its link when all its members are down. VLAN and VPN interfaces have no link of their own: monitor the port or aggregate that carries them.</td>
 </tr>
 <tr>
 <td>Remote Link Monitor</td>
