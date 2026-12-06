@@ -4055,7 +4055,7 @@
 </tr>
 <tr>
 <td>Heartbeat Connection</td>
-<td>Direct cables (load balance) when nic3 is a direct cable between the hosts; <strong>Switch without LACP (failover in port order)</strong> when the heartbeat runs through a physical switch</td>
+<td>The default, load balance. With one heartbeat adapter there is nothing to choose: the setting only applies to two or more ports. Never choose LACP for virtual network adapters. To make the path between the hosts redundant, team two physical adapters on the hosts' HA virtual switch instead of adding a second adapter to the virtual machines.</td>
 </tr>
 <tr>
 <td>Monitor Interfaces</td>
