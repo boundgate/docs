@@ -206,8 +206,16 @@ nav:
       - High Availability:
           - guides/high-availability/index.md
           - Set up a cluster: guides/high-availability/setup.md
-          - Topologies: guides/high-availability/topologies.md
-          - Virtual machines: guides/high-availability/virtual-machines.md
+          - Topologies:
+              - guides/high-availability/topologies/index.md
+              - Same rack: guides/high-availability/topologies/same-rack.md
+              - Switched: guides/high-availability/topologies/switched.md
+              - Two ISPs: guides/high-availability/topologies/two-isps.md
+              - MLAG core with two ISPs: guides/high-availability/topologies/mlag-core.md
+              - Virtual machines on two hosts: guides/high-availability/topologies/vm-two-hosts.md
+              - Virtual machines on one host: guides/high-availability/topologies/vm-one-host.md
+              - Virtual machine requirements: guides/high-availability/topologies/virtual-machines.md
+          - DHCP on a cluster: guides/high-availability/dhcp.md
           - Monitoring and failover: guides/high-availability/monitoring.md
           - Troubleshooting: guides/high-availability/troubleshooting.md
   - Monitoring & Logs:

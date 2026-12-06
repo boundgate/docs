@@ -26,7 +26,7 @@ explained in the [High Availability overview](index.md).
 | Cluster | Group Name *Office-HA*, Group ID 10, the same HA Password | the same |
 
 Both units are the same appliance model (or virtual machines with the same
-adapters, see [Virtual machines](virtual-machines.md)) and run the same
+adapters, see [Virtual machine requirements](topologies/virtual-machines.md)) and run the same
 Boundgate version.
 
 ## How it works
@@ -98,7 +98,7 @@ status at the top and the settings below.
 | Field | Value | Description |
 |---|---|---|
 | Heartbeat Interfaces | port7, port8 | The heartbeat ports, chosen from the Ethernet ports that are not assigned to an interface. One port is enough, more add redundancy. They must have the same names on both units. |
-| Heartbeat Connection | Direct cables (load balance) | **Direct cables (load balance)**: the ports connect the units directly; traffic is spread over all of them. **Switch with LACP**: the ports form an LACP group with the switch. **Switch without LACP (failover in port order)**: one port at a time, in the listed order. See [Topologies](topologies.md). |
+| Heartbeat Connection | Direct cables (load balance) | **Direct cables (load balance)**: the ports connect the units directly; traffic is spread over all of them. **Switch with LACP**: the ports form an LACP group with the switch. **Switch without LACP (failover in port order)**: one port at a time, in the listed order. See [Topologies](topologies/index.md). |
 
 **Failover**
 
@@ -241,6 +241,6 @@ which only the primary answers for.
 ## Related guides
 
 - [High Availability overview](index.md)
-- [Topologies](topologies.md)
+- [Topologies](topologies/index.md)
 - [Interfaces & Zones](../interfaces-zones.md)
 - [Setup wizard](../../getting-started/setup-wizard.md)

@@ -52,7 +52,7 @@ each other at all:
   *Switch with LACP*. IPv6 multicast must pass in that VLAN.
 - With virtual machines: allow MAC address changes, forged transmits and
   promiscuous mode (or MAC address spoofing) on the heartbeat virtual switch
-  too, see [Virtual machines](virtual-machines.md#the-virtual-mac-address).
+  too, see [Virtual machines](topologies/virtual-machines.md#the-virtual-mac-address).
 
 ## Configuration synchronisation errors
 
@@ -94,7 +94,7 @@ messages starting with `HA:` on both units for the reason.
 | Failover with *Monitored interface without link* | A monitored port lost its link, or a port that is not connected at all is monitored. Remove unused interfaces from **Monitor Interfaces**. |
 | Failover with *Remote link monitor: not reachable* | The target did not answer the primary. Choose a target that answers ping reliably, raise **Failover Threshold**, or remove the link monitor when SD-WAN already handles the connection. |
 | Role moves back and forth | **Override** is on and the unit with the higher priority keeps failing and returning. Turn **Override** off, fix the cause on that unit. |
-| Failover during live migration of a virtual machine | The primary was paused too long. Migrate the secondary, or fail over by hand first (see [Virtual machines](virtual-machines.md#live-migration-and-snapshots)). |
+| Failover during live migration of a virtual machine | The primary was paused too long. Migrate the secondary, or fail over by hand first (see [Virtual machines](topologies/virtual-machines.md#live-migration-and-snapshots)). |
 | The unit that should be primary stays secondary | **Override** is off: the current primary keeps its role after a failover. This is intended. To move the role, use **Fail over to another unit** on the current primary, then **Undo failover**. |
 | A unit stays out of the primary role for a long time | The flip timeout of the remote link monitor is running (notice on the status page). It ends after **Flip Timeout (minutes)**. |
 
@@ -121,5 +121,5 @@ the change on the primary; it reaches the secondary within seconds.
 
 - [High Availability overview](index.md)
 - [Monitoring and failover](monitoring.md)
-- [Virtual machines](virtual-machines.md)
+- [Virtual machine requirements](topologies/virtual-machines.md)
 - [Logs & Reports](../../monitoring/logs.md)

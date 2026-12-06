@@ -17,8 +17,8 @@ monitored link or can no longer reach the internet.
 |---|---|
 | High Availability overview (this page) | What a cluster is, how the units find each other, shared addresses, heartbeat, configuration and session synchronisation, what each unit keeps for itself |
 | [Set up a cluster](setup.md) | Step by step from two new units to a running cluster, every field of **System > High Availability** |
-| [Topologies](topologies.md) | Direct heartbeat cables, switches and switch stacks, two internet connections, DHCP on a cluster |
-| [Virtual machines](virtual-machines.md) | Both units as virtual machines on one or two hosts: virtual switch settings, heartbeat network, placement |
+| [Topologies](topologies/index.md) | Which design to use for what you have, and one page per topology: same rack, switched, two ISPs, MLAG core with two ISPs, virtual machines on two hosts or one host |
+| [DHCP on a cluster](dhcp.md) | DHCP server and router advertisements on the primary, leases and reservations after a failover |
 | [Monitoring and failover](monitoring.md) | Status page, dashboard widget, console commands, events, what triggers a failover and what happens during one |
 | [Troubleshooting](troubleshooting.md) | Units that do not join, synchronisation errors, unexpected failovers, a step-by-step chart |
 
@@ -190,7 +190,7 @@ failover](monitoring.md#console-commands)).
 
 The DHCP server and the IPv6 router advertisements of the interfaces run on
 the primary only; the secondary starts them when it becomes primary. See
-[DHCP on a cluster](topologies.md#dhcp-on-a-cluster).
+[DHCP on a cluster](dhcp.md).
 
 ## Requirements
 
