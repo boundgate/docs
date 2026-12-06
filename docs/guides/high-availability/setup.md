@@ -90,7 +90,7 @@ status at the top and the settings below.
 | Group ID | 10 | 1 to 255, the same on both units. Separates clusters on the same networks; the cluster addresses use the virtual MAC address `00:00:5e:00:01:` with the group ID in hexadecimal (`0a` for 10). |
 | HA Password | (8 to 128 characters) | The same on both units. Only a key derived from it is stored; the field stays empty after saving (*Leave empty to keep the stored password*). Changing the group ID needs the password again, because the group ID is part of the key. |
 | Device Priority | 200 | This unit only, 0 to 255 (default 128). The unit with the higher priority becomes the primary. |
-| Override | Off | **On**: the unit with the highest priority always takes the primary role back when it returns. **Off**: after a failover the new primary keeps the role. |
+| Override | Off | Cluster setting, the same on every unit. **On**: the unit with the highest priority always takes the primary role back when it returns. **Off**: after a failover the new primary keeps the role. See [Election order](index.md#election-order). |
 | Management Interface Reservation | MGMT | This unit only. An interface with its own address that is never shared or failed over and keeps its own settings during synchronisation. **None**: no management interface. It cannot be a monitored interface. |
 
 **Heartbeat**

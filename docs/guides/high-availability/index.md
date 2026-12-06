@@ -250,6 +250,30 @@ failover, so it keeps the role and the returning unit becomes secondary;
 the cluster changes roles only once. On: the unit with the higher priority
 always takes the role back.
 
+#### Election order
+
+**Override** is a cluster setting: it is set on the primary and synchronised,
+so it is always the same on every unit. The units compare, in this order:
+
+| Step | Override on | Override off (default) |
+|---|---|---|
+| 1 | **Health**: a unit without demotion wins against a demoted one. Demotions add up, so a unit with two failure reasons loses against a unit with one. | The same. |
+| 2 | **Device Priority**: the higher priority wins. | **Current primary**: the healthy primary keeps the role, whatever its priority. |
+| 3 | **Already primary**: with equal health and priority, the current primary keeps the role. | **Device Priority**: decides only when there is no healthy primary, for example when both units start or after the primary failed. |
+| 4 | **First to start**: when equal units start at the same time, the first to send an advertisement becomes primary. | The same. |
+
+Examples, with *fw-a* priority 200 and *fw-b* priority 100:
+
+| Event | Override on | Override off |
+|---|---|---|
+| *fw-a* fails, *fw-b* takes over, *fw-a* returns | *fw-a* becomes primary again (a second, short failover) | *fw-b* stays primary, *fw-a* is secondary |
+| *fw-b* is primary and loses a monitored interface | *fw-a* becomes primary | *fw-a* becomes primary |
+| Both units have priority 150 | The unit that is primary stays primary | The same |
+
+Use the same priority on both units when the role should never move back
+by itself; use different priorities with **Override** on when one unit should
+be primary whenever it is healthy.
+
 ### Keys instead of passwords
 
 Neither unit stores the HA password. On save it is turned into a 256-bit key
