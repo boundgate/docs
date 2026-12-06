@@ -2948,15 +2948,93 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../topologies/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../topologies/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
     Topologies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9_3" id="__nav_3_9_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topologies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topologies/same-rack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same rack
   
 
     
@@ -2977,14 +3055,190 @@
   
   
     <li class="md-nav__item">
-      <a href="../virtual-machines/" class="md-nav__link">
+      <a href="../topologies/switched/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Virtual machines
+    Switched
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topologies/two-isps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two ISPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topologies/mlag-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLAG core with two ISPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topologies/vm-two-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machines on two hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topologies/vm-one-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machines on one host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topologies/virtual-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machine requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP on a cluster
   
 
     
@@ -3844,7 +4098,7 @@ each other at all:</p>
   <em>Switch with LACP</em>. IPv6 multicast must pass in that VLAN.</li>
 <li>With virtual machines: allow MAC address changes, forged transmits and
   promiscuous mode (or MAC address spoofing) on the heartbeat virtual switch
-  too, see <a href="../virtual-machines/#the-virtual-mac-address">Virtual machines</a>.</li>
+  too, see <a href="../topologies/virtual-machines/#the-virtual-mac-address">Virtual machines</a>.</li>
 </ul>
 <h2 id="configuration-synchronisation-errors">Configuration synchronisation errors<a class="headerlink" href="#configuration-synchronisation-errors" title="Permanent link">¶</a></h2>
 <p><strong>Configuration Sync</strong> shows <em>Error:</em> with a reason.</p>
@@ -3915,7 +4169,7 @@ messages starting with <code>HA:</code> on both units for the reason.</p>
 </tr>
 <tr>
 <td>Failover during live migration of a virtual machine</td>
-<td>The primary was paused too long. Migrate the secondary, or fail over by hand first (see <a href="../virtual-machines/#live-migration-and-snapshots">Virtual machines</a>).</td>
+<td>The primary was paused too long. Migrate the secondary, or fail over by hand first (see <a href="../topologies/virtual-machines/#live-migration-and-snapshots">Virtual machines</a>).</td>
 </tr>
 <tr>
 <td>The unit that should be primary stays secondary</td>
@@ -3947,7 +4201,7 @@ the change on the primary; it reaches the secondary within seconds.</p>
 <ul>
 <li><a href="../">High Availability overview</a></li>
 <li><a href="../monitoring/">Monitoring and failover</a></li>
-<li><a href="../virtual-machines/">Virtual machines</a></li>
+<li><a href="../topologies/virtual-machines/">Virtual machine requirements</a></li>
 <li><a href="../../../monitoring/logs/">Logs &amp; Reports</a></li>
 </ul>
 

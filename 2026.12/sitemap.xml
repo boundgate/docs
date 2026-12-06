@@ -101,6 +101,10 @@
          <lastmod>2026-12-06</lastmod>
     </url>
     <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/dhcp/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
          <loc>https://docs.boundgate.org/latest/guides/high-availability/monitoring/</loc>
          <lastmod>2026-12-06</lastmod>
     </url>
@@ -109,15 +113,39 @@
          <lastmod>2026-12-06</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/</loc>
-         <lastmod>2026-12-06</lastmod>
-    </url>
-    <url>
          <loc>https://docs.boundgate.org/latest/guides/high-availability/troubleshooting/</loc>
          <lastmod>2026-12-06</lastmod>
     </url>
     <url>
-         <loc>https://docs.boundgate.org/latest/guides/high-availability/virtual-machines/</loc>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/mlag-core/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/same-rack/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/switched/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/two-isps/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/virtual-machines/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/vm-one-host/</loc>
+         <lastmod>2026-12-06</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.boundgate.org/latest/guides/high-availability/topologies/vm-two-hosts/</loc>
          <lastmod>2026-12-06</lastmod>
     </url>
     <url>

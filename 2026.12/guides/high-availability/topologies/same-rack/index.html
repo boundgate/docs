@@ -7,31 +7,31 @@
       
       
       
-        <link rel="canonical" href="https://docs.boundgate.org/latest/guides/high-availability/virtual-machines/">
+        <link rel="canonical" href="https://docs.boundgate.org/latest/guides/high-availability/topologies/same-rack/">
       
       
-        <link rel="prev" href="../topologies/">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="../monitoring/">
+        <link rel="next" href="../switched/">
       
       
         
       
       
-      <link rel="icon" href="../../../assets/images/favicon.svg">
+      <link rel="icon" href="../../../../assets/images/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Virtual machines - Boundgate documentation</title>
+        <title>Same rack - Boundgate documentation</title>
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -44,21 +44,21 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/boundgate.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/boundgate.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
   
-  <link rel="icon" href="../../../assets/images/favicon.png" type="image/png" sizes="64x64">
-  <link rel="icon" href="../../../assets/images/favicon.ico" sizes="16x16 32x32 48x48 64x64">
-  <link rel="apple-touch-icon" href="../../../assets/images/apple-touch-icon.png">
+  <link rel="icon" href="../../../../assets/images/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="../../../../assets/images/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+  <link rel="apple-touch-icon" href="../../../../assets/images/apple-touch-icon.png">
   <script defer="" src="https://cloud.umami.is/script.js" data-website-id="aea9f0e9-55da-4c23-a4ff-88703d5316cd" data-domains="boundgate.org,docs.boundgate.org,pkg.boundgate.org" data-exclude-search="true" data-do-not-track="true"></script>
 
-  <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
             .gslide-title { margin-top: 0px; user-select: text; }
             .gslide-desc { color: #666; user-select: text; }
@@ -88,7 +88,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#virtual-machines" class="md-skip">
+        <a href="#same-rack" class="md-skip">
           Skip to content
         </a>
       
@@ -108,9 +108,9 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../.." title="Boundgate documentation" class="md-header__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+    <a href="../../../.." title="Boundgate documentation" class="md-header__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo">
+  <img src="../../../../assets/images/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -127,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Virtual machines
+              Same rack
             
           </span>
         </div>
@@ -255,9 +255,9 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Boundgate documentation" class="md-nav__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
+    <a href="../../../.." title="Boundgate documentation" class="md-nav__button md-logo" aria-label="Boundgate documentation" data-md-component="logo">
       
-  <img src="../../../assets/images/logo.svg" alt="logo">
+  <img src="../../../../assets/images/logo.svg" alt="logo">
 
     </a>
     Boundgate documentation
@@ -284,7 +284,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../.." class="md-nav__link">
+      <a href="../../../.." class="md-nav__link">
         
   
   
@@ -399,7 +399,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../getting-started/install/" class="md-nav__link ">
+            <a href="../../../../getting-started/install/" class="md-nav__link ">
               
   
   
@@ -443,7 +443,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/install/bare-metal/" class="md-nav__link">
+      <a href="../../../../getting-started/install/bare-metal/" class="md-nav__link">
         
   
   
@@ -471,7 +471,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/install/proxmox/" class="md-nav__link">
+      <a href="../../../../getting-started/install/proxmox/" class="md-nav__link">
         
   
   
@@ -499,7 +499,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/install/hyper-v/" class="md-nav__link">
+      <a href="../../../../getting-started/install/hyper-v/" class="md-nav__link">
         
   
   
@@ -527,7 +527,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/install/vmware-esxi/" class="md-nav__link">
+      <a href="../../../../getting-started/install/vmware-esxi/" class="md-nav__link">
         
   
   
@@ -555,7 +555,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/install/kvm/" class="md-nav__link">
+      <a href="../../../../getting-started/install/kvm/" class="md-nav__link">
         
   
   
@@ -591,7 +591,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../getting-started/setup-wizard/" class="md-nav__link">
+      <a href="../../../../getting-started/setup-wizard/" class="md-nav__link">
         
   
   
@@ -767,7 +767,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../interfaces-zones/" class="md-nav__link">
+      <a href="../../../interfaces-zones/" class="md-nav__link">
         
   
   
@@ -795,7 +795,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../dhcp/" class="md-nav__link">
+      <a href="../../../dhcp/" class="md-nav__link">
         
   
   
@@ -823,7 +823,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../dns/" class="md-nav__link">
+      <a href="../../../dns/" class="md-nav__link">
         
   
   
@@ -851,7 +851,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../routing/" class="md-nav__link">
+      <a href="../../../routing/" class="md-nav__link">
         
   
   
@@ -879,7 +879,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../sd-wan/" class="md-nav__link">
+      <a href="../../../sd-wan/" class="md-nav__link">
         
   
   
@@ -907,7 +907,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../traffic-shaping/" class="md-nav__link">
+      <a href="../../../traffic-shaping/" class="md-nav__link">
         
   
   
@@ -935,7 +935,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../load-balancing/" class="md-nav__link">
+      <a href="../../../load-balancing/" class="md-nav__link">
         
   
   
@@ -963,7 +963,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../diagnostics/" class="md-nav__link">
+      <a href="../../../diagnostics/" class="md-nav__link">
         
   
   
@@ -1058,7 +1058,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../firewall-policy/" class="md-nav__link">
+      <a href="../../../firewall-policy/" class="md-nav__link">
         
   
   
@@ -1086,7 +1086,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../objects/" class="md-nav__link">
+      <a href="../../../objects/" class="md-nav__link">
         
   
   
@@ -1114,7 +1114,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../central-snat/" class="md-nav__link">
+      <a href="../../../central-snat/" class="md-nav__link">
         
   
   
@@ -1142,7 +1142,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../local-in-policy/" class="md-nav__link">
+      <a href="../../../local-in-policy/" class="md-nav__link">
         
   
   
@@ -1263,7 +1263,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../vpn/ipsec/" class="md-nav__link ">
+            <a href="../../../vpn/ipsec/" class="md-nav__link ">
               
   
   
@@ -1307,7 +1307,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vpn/ipsec/site-to-site/" class="md-nav__link">
+      <a href="../../../vpn/ipsec/site-to-site/" class="md-nav__link">
         
   
   
@@ -1335,7 +1335,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vpn/ipsec/remote-access/" class="md-nav__link">
+      <a href="../../../vpn/ipsec/remote-access/" class="md-nav__link">
         
   
   
@@ -1363,7 +1363,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vpn/ipsec/monitoring/" class="md-nav__link">
+      <a href="../../../vpn/ipsec/monitoring/" class="md-nav__link">
         
   
   
@@ -1399,7 +1399,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vpn/wireguard/" class="md-nav__link">
+      <a href="../../../vpn/wireguard/" class="md-nav__link">
         
   
   
@@ -1427,7 +1427,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vpn/openvpn/" class="md-nav__link">
+      <a href="../../../vpn/openvpn/" class="md-nav__link">
         
   
   
@@ -1455,7 +1455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../vpn/monitors/" class="md-nav__link">
+      <a href="../../../vpn/monitors/" class="md-nav__link">
         
   
   
@@ -1552,7 +1552,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users-authentication/" class="md-nav__link">
+      <a href="../../../users-authentication/" class="md-nav__link">
         
   
   
@@ -1580,7 +1580,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users-authentication/users-groups/" class="md-nav__link">
+      <a href="../../../users-authentication/users-groups/" class="md-nav__link">
         
   
   
@@ -1608,7 +1608,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users-authentication/ldap-radius/" class="md-nav__link">
+      <a href="../../../users-authentication/ldap-radius/" class="md-nav__link">
         
   
   
@@ -1636,7 +1636,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users-authentication/user-identity/" class="md-nav__link">
+      <a href="../../../users-authentication/user-identity/" class="md-nav__link">
         
   
   
@@ -1664,7 +1664,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../users-authentication/settings/" class="md-nav__link">
+      <a href="../../../users-authentication/settings/" class="md-nav__link">
         
   
   
@@ -1700,7 +1700,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../captive-portal/" class="md-nav__link">
+      <a href="../../../captive-portal/" class="md-nav__link">
         
   
   
@@ -1762,7 +1762,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../wifi-controller/" class="md-nav__link ">
+            <a href="../../../wifi-controller/" class="md-nav__link ">
               
   
   
@@ -1806,7 +1806,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../wifi-controller/preparing-access-points/" class="md-nav__link">
+      <a href="../../../wifi-controller/preparing-access-points/" class="md-nav__link">
         
   
   
@@ -1834,7 +1834,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../wifi-controller/adopting/" class="md-nav__link">
+      <a href="../../../wifi-controller/adopting/" class="md-nav__link">
         
   
   
@@ -1862,7 +1862,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../wifi-controller/ssids/" class="md-nav__link">
+      <a href="../../../wifi-controller/ssids/" class="md-nav__link">
         
   
   
@@ -1890,7 +1890,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../wifi-controller/ap-profiles/" class="md-nav__link">
+      <a href="../../../wifi-controller/ap-profiles/" class="md-nav__link">
         
   
   
@@ -1918,7 +1918,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../wifi-controller/managed-aps-clients/" class="md-nav__link">
+      <a href="../../../wifi-controller/managed-aps-clients/" class="md-nav__link">
         
   
   
@@ -1946,7 +1946,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../wifi-controller/firmware/" class="md-nav__link">
+      <a href="../../../wifi-controller/firmware/" class="md-nav__link">
         
   
   
@@ -1974,7 +1974,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../wifi-controller/troubleshooting/" class="md-nav__link">
+      <a href="../../../wifi-controller/troubleshooting/" class="md-nav__link">
         
   
   
@@ -2056,7 +2056,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../security-profiles/" class="md-nav__link ">
+            <a href="../../../security-profiles/" class="md-nav__link ">
               
   
   
@@ -2100,7 +2100,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/antivirus/" class="md-nav__link">
+      <a href="../../../security-profiles/antivirus/" class="md-nav__link">
         
   
   
@@ -2128,7 +2128,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/web-filter/" class="md-nav__link">
+      <a href="../../../security-profiles/web-filter/" class="md-nav__link">
         
   
   
@@ -2156,7 +2156,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/dns-filter/" class="md-nav__link">
+      <a href="../../../security-profiles/dns-filter/" class="md-nav__link">
         
   
   
@@ -2184,7 +2184,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/application-control/" class="md-nav__link">
+      <a href="../../../security-profiles/application-control/" class="md-nav__link">
         
   
   
@@ -2212,7 +2212,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/geo-blocking/" class="md-nav__link">
+      <a href="../../../security-profiles/geo-blocking/" class="md-nav__link">
         
   
   
@@ -2240,7 +2240,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/intrusion-prevention/" class="md-nav__link">
+      <a href="../../../security-profiles/intrusion-prevention/" class="md-nav__link">
         
   
   
@@ -2268,7 +2268,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/file-filter/" class="md-nav__link">
+      <a href="../../../security-profiles/file-filter/" class="md-nav__link">
         
   
   
@@ -2296,7 +2296,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/ssl-inspection/" class="md-nav__link">
+      <a href="../../../security-profiles/ssl-inspection/" class="md-nav__link">
         
   
   
@@ -2324,7 +2324,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/diagnostics/" class="md-nav__link">
+      <a href="../../../security-profiles/diagnostics/" class="md-nav__link">
         
   
   
@@ -2352,7 +2352,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/threat-feeds/" class="md-nav__link">
+      <a href="../../../security-profiles/threat-feeds/" class="md-nav__link">
         
   
   
@@ -2380,7 +2380,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/internet-service-database/" class="md-nav__link">
+      <a href="../../../security-profiles/internet-service-database/" class="md-nav__link">
         
   
   
@@ -2408,7 +2408,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/scan-protection/" class="md-nav__link">
+      <a href="../../../security-profiles/scan-protection/" class="md-nav__link">
         
   
   
@@ -2436,7 +2436,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../security-profiles/security-updates/" class="md-nav__link">
+      <a href="../../../security-profiles/security-updates/" class="md-nav__link">
         
   
   
@@ -2539,7 +2539,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/administrators/" class="md-nav__link">
+      <a href="../../../system/administrators/" class="md-nav__link">
         
   
   
@@ -2567,7 +2567,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/api/" class="md-nav__link">
+      <a href="../../../system/api/" class="md-nav__link">
         
   
   
@@ -2595,7 +2595,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/settings/" class="md-nav__link">
+      <a href="../../../system/settings/" class="md-nav__link">
         
   
   
@@ -2645,7 +2645,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../system/certificates/" class="md-nav__link ">
+            <a href="../../../system/certificates/" class="md-nav__link ">
               
   
   
@@ -2689,7 +2689,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/certificates/post-quantum/" class="md-nav__link">
+      <a href="../../../system/certificates/post-quantum/" class="md-nav__link">
         
   
   
@@ -2725,7 +2725,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/firmware-updates/" class="md-nav__link">
+      <a href="../../../system/firmware-updates/" class="md-nav__link">
         
   
   
@@ -2753,7 +2753,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/backup-restore/" class="md-nav__link">
+      <a href="../../../system/backup-restore/" class="md-nav__link">
         
   
   
@@ -2781,7 +2781,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/snmp-lldp/" class="md-nav__link">
+      <a href="../../../system/snmp-lldp/" class="md-nav__link">
         
   
   
@@ -2809,7 +2809,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../system/web-console/" class="md-nav__link">
+      <a href="../../../system/web-console/" class="md-nav__link">
         
   
   
@@ -2877,7 +2877,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
+            <a href="../../" class="md-nav__link ">
               
   
   
@@ -2921,7 +2921,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../setup/" class="md-nav__link">
+      <a href="../../setup/" class="md-nav__link">
         
   
   
@@ -2946,11 +2946,47 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../topologies/" class="md-nav__link">
+  
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9_3" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2964,10 +3000,26 @@
   
   
 
-      </a>
-    </li>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9_3" id="__nav_3_9_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_9_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topologies
   
 
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
               
             
               
@@ -2993,7 +3045,7 @@
   <span class="md-ellipsis">
     
   
-    Virtual machines
+    Same rack
   
 
     
@@ -3011,7 +3063,7 @@
   <span class="md-ellipsis">
     
   
-    Virtual machines
+    Same rack
   
 
     
@@ -3056,60 +3108,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="How it works">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#the-virtual-machines" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The virtual machines
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-virtual-mac-address" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The virtual MAC address
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-heartbeat-network" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The heartbeat network
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
-  <a href="#two-hosts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Two hosts
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Two hosts">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#configuration-example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3119,19 +3120,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#placement" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Placement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#result" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3141,67 +3131,12 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#why-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
         Why it works
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#one-host" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One host
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="One host">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#configuration-example_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration example
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#result_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Result
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#live-migration-and-snapshots" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Live migration and snapshots
       
     </span>
   </a>
@@ -3235,7 +3170,211 @@
   
   
     <li class="md-nav__item">
-      <a href="../monitoring/" class="md-nav__link">
+      <a href="../switched/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switched
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../two-isps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two ISPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mlag-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLAG core with two ISPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vm-two-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machines on two hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vm-one-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machines on one host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtual-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machine requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP on a cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitoring/" class="md-nav__link">
         
   
   
@@ -3263,7 +3402,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../troubleshooting/" class="md-nav__link">
+      <a href="../../troubleshooting/" class="md-nav__link">
         
   
   
@@ -3372,7 +3511,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../monitoring-logs/" class="md-nav__link">
+      <a href="../../../../monitoring-logs/" class="md-nav__link">
         
   
   
@@ -3400,7 +3539,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../monitoring/dashboards/" class="md-nav__link">
+      <a href="../../../../monitoring/dashboards/" class="md-nav__link">
         
   
   
@@ -3428,7 +3567,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../monitoring/monitors/" class="md-nav__link">
+      <a href="../../../../monitoring/monitors/" class="md-nav__link">
         
   
   
@@ -3456,7 +3595,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../monitoring/firewall-user-monitor/" class="md-nav__link">
+      <a href="../../../../monitoring/firewall-user-monitor/" class="md-nav__link">
         
   
   
@@ -3484,7 +3623,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../monitoring/detected-devices/" class="md-nav__link">
+      <a href="../../../../monitoring/detected-devices/" class="md-nav__link">
         
   
   
@@ -3512,7 +3651,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../monitoring/logs/" class="md-nav__link">
+      <a href="../../../../monitoring/logs/" class="md-nav__link">
         
   
   
@@ -3605,7 +3744,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/menu/" class="md-nav__link">
+      <a href="../../../../reference/menu/" class="md-nav__link">
         
   
   
@@ -3633,7 +3772,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/outbound-connections/" class="md-nav__link">
+      <a href="../../../../reference/outbound-connections/" class="md-nav__link">
         
   
   
@@ -3668,7 +3807,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../release-notes/" class="md-nav__link">
+      <a href="../../../../release-notes/" class="md-nav__link">
         
   
   
@@ -3695,7 +3834,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../about/" class="md-nav__link">
+      <a href="../../../../about/" class="md-nav__link">
         
   
   
@@ -3788,60 +3927,9 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="How it works">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#the-virtual-machines" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The virtual machines
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-virtual-mac-address" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The virtual MAC address
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-heartbeat-network" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The heartbeat network
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
-  <a href="#two-hosts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Two hosts
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Two hosts">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#configuration-example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3851,19 +3939,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#placement" class="md-nav__link">
-    <span class="md-ellipsis">
       
-        Placement
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
+        <li class="md-nav__item">
   <a href="#result" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3873,67 +3950,12 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#why-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
         Why it works
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#one-host" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One host
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="One host">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#configuration-example_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration example
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#result_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Result
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#live-migration-and-snapshots" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Live migration and snapshots
       
     </span>
   </a>
@@ -3968,7 +3990,7 @@
 
 
   
-    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/high-availability/virtual-machines.md" title="Edit this page" class="md-content__button md-icon" rel="edit" data-umami-event="docs-edit">
+    <a href="https://github.com/boundgate/docs/edit/main/docs/guides/high-availability/topologies/same-rack.md" title="Edit this page" class="md-content__button md-icon" rel="edit" data-umami-event="docs-edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
     </a>
@@ -3976,155 +3998,36 @@
   
 
 
-<h1 id="virtual-machines">Virtual machines<a class="headerlink" href="#virtual-machines" title="Permanent link">¶</a></h1>
+<h1 id="same-rack">Same rack<a class="headerlink" href="#same-rack" title="Permanent link">¶</a></h1>
 <p><strong>Menu:</strong> System &gt; High Availability</p>
 <h2 id="what-it-is">What it is<a class="headerlink" href="#what-it-is" title="Permanent link">¶</a></h2>
-<p>Both units of a cluster can be virtual machines. The cluster works the same
-way as with appliances, but the virtual switches of the hypervisor (port
-groups, bridges) must let the cluster's virtual MAC address through, the
-heartbeat needs a network of its own, and the two virtual machines should
-run on different hosts.</p>
-<table>
-<thead>
-<tr>
-<th>Design</th>
-<th>Protects against</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#two-hosts">Two hosts</a> (recommended)</td>
-<td>Failure of a firewall virtual machine, of a host, of a host's network adapter or uplink</td>
-</tr>
-<tr>
-<td><a href="#one-host">One host</a></td>
-<td>Failure or update of a firewall virtual machine only</td>
-</tr>
-</tbody>
-</table>
-<p>Installation on each hypervisor is described in
-<a href="../../../getting-started/install/proxmox/">Proxmox VE</a>,
-<a href="../../../getting-started/install/hyper-v/">Microsoft Hyper-V</a>,
-<a href="../../../getting-started/install/vmware-esxi/">VMware ESXi</a> and
-<a href="../../../getting-started/install/kvm/">KVM / libvirt</a>.</p>
+<p>Both units stand next to each other, in the same rack, and are connected to each other with two heartbeat cables. The data ports of both units connect to the same WAN and LAN switches. This is the simplest cluster and the starting point for the other topologies.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../../assets/diagrams/high-availability/direct-heartbeat.svg" data-title="Two units with direct heartbeat cables: port7 and port8 of fw-a connect to port7 and port8 of fw-b" data-desc-position="bottom"><img alt="Two units with direct heartbeat cables: port7 and port8 of fw-a connect to port7 and port8 of fw-b" src="../../../../assets/diagrams/high-availability/direct-heartbeat.svg"></a></p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<h3 id="the-virtual-machines">The virtual machines<a class="headerlink" href="#the-virtual-machines" title="Permanent link">¶</a></h3>
-<ul>
-<li>Install each virtual machine from the image on its own. Do not clone an
-  installed unit: the clone keeps the host ID of the original and does not
-  join (<em>same host ID as this unit (cloned installation)</em>).</li>
-<li>Give both virtual machines the same network adapters in the same order,
-  so that the port names match: for example <code>vtnet0</code> LAN, <code>vtnet1</code> WAN,
-  <code>vtnet2</code> heartbeat. The heartbeat adapter must have the same name on both
-  units.</li>
-<li>Give both the same Boundgate version.</li>
-</ul>
-<h3 id="the-virtual-mac-address">The virtual MAC address<a class="headerlink" href="#the-virtual-mac-address" title="Permanent link">¶</a></h3>
-<p>The primary sends and receives the traffic of the cluster addresses with the
-virtual MAC address <code>00:00:5e:00:01:&lt;group ID&gt;</code>, not with the MAC address the
-hypervisor assigned to the adapter. The heartbeat also uses it. A virtual
-switch that only forwards frames for the assigned MAC address drops this
-traffic: the secondary then never sees the primary, or clients cannot reach
-the cluster address.</p>
-<p>Allow other MAC addresses on <strong>every virtual switch or port group the
-firewall adapters connect to</strong>, including the heartbeat network:</p>
+<p>port7 and port8 of <em>fw-a</em> connect to port7 and port8 of <em>fw-b</em> with two
+cables. With <strong>Heartbeat Connection</strong> <em>Direct cables (load balance)</em> the
+two ports form one heartbeat link that spreads its traffic over both
+cables. When a cable fails, both units see the link loss at the same time
+and continue on the other cable; the status line shows the failed port as
+disconnected.</p>
+<p>The data ports of both units connect to the same switches: port2 to the WAN
+switch, port1 to the LAN switch.</p>
+<h2 id="configuration-example">Configuration example<a class="headerlink" href="#configuration-example" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>Hypervisor</th>
-<th>Setting</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VMware ESXi (standard switch)</td>
-<td>Port group &gt; <strong>Edit settings &gt; Security</strong>: <strong>Promiscuous mode</strong>, <strong>MAC address changes</strong> and <strong>Forged transmits</strong> set to <strong>Accept</strong>.</td>
-</tr>
-<tr>
-<td>VMware ESXi (distributed switch)</td>
-<td>The same three settings on the distributed port group, or MAC learning on the port group with <strong>Forged transmits</strong> set to <strong>Accept</strong>.</td>
-</tr>
-<tr>
-<td>Microsoft Hyper-V</td>
-<td>Each network adapter of the virtual machine &gt; <strong>Advanced Features</strong> &gt; <strong>Enable MAC address spoofing</strong>. In PowerShell: <code>Set-VMNetworkAdapter -VMName fw-a -MacAddressSpoofing On</code>.</td>
-</tr>
-<tr>
-<td>Proxmox VE</td>
-<td>Linux bridges forward the virtual MAC address without changes. If the Proxmox VE firewall is enabled on the network devices of the virtual machine, turn off <strong>MAC filter</strong> in the firewall options of the virtual machine.</td>
-</tr>
-<tr>
-<td>KVM / libvirt</td>
-<td>Connect the adapters to a Linux bridge or Open vSwitch bridge, not with macvtap. Do not apply a network filter that blocks MAC spoofing (such as <code>clean-traffic</code>) to the adapters.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="the-heartbeat-network">The heartbeat network<a class="headerlink" href="#the-heartbeat-network" title="Permanent link">¶</a></h3>
-<p>The heartbeat gets its own virtual switch (or bridge), used only by the two
-heartbeat adapters:</p>
-<ul>
-<li><strong>One host</strong>: an internal virtual switch without uplink.</li>
-<li><strong>Two hosts</strong>: a virtual switch on each host with a dedicated physical
-  adapter as uplink, connected host to host with a direct cable, or through
-  a physical switch in a VLAN that carries nothing else.</li>
-</ul>
-<p>Do not put the heartbeat on the same virtual switch as the data networks:
-the heartbeat carries session synchronisation, which has no protection of
-its own, and must not be reachable from other machines.</p>
-<h2 id="two-hosts">Two hosts<a class="headerlink" href="#two-hosts" title="Permanent link">¶</a></h2>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/diagrams/high-availability/vm-two-hosts.svg" data-title="Cluster of two virtual machines on two hosts: each host has the firewall VM and the virtual switches WAN, HA and LAN; the HA switches are connected with a heartbeat cable" data-desc-position="bottom"><img alt="Cluster of two virtual machines on two hosts: each host has the firewall VM and the virtual switches WAN, HA and LAN; the HA switches are connected with a heartbeat cable" src="../../../assets/diagrams/high-availability/vm-two-hosts.svg"></a></p>
-<h3 id="configuration-example">Configuration example<a class="headerlink" href="#configuration-example" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Host 1</th>
-<th>Host 2</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Virtual machine</td>
-<td>fw-a, Device Priority 200</td>
-<td>fw-b, Device Priority 100</td>
-</tr>
-<tr>
-<td>vSwitch WAN</td>
-<td>uplink nic1 to the WAN switch; vtnet1 of fw-a</td>
-<td>uplink nic1 to the WAN switch; vtnet1 of fw-b</td>
-</tr>
-<tr>
-<td>vSwitch LAN</td>
-<td>uplink nic2 to the LAN switch; vtnet0 of fw-a</td>
-<td>uplink nic2 to the LAN switch; vtnet0 of fw-b</td>
-</tr>
-<tr>
-<td>vSwitch HA</td>
-<td>uplink nic3, direct cable to host 2; vtnet2 of fw-a</td>
-<td>uplink nic3, direct cable to host 1; vtnet2 of fw-b</td>
-</tr>
-<tr>
-<td>Security settings</td>
-<td>MAC addresses allowed on all three (table above)</td>
-<td>the same</td>
-</tr>
-</tbody>
-</table>
-<p>On both firewalls, <strong>System &gt; High Availability</strong>:</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
+<th>Field (both units)</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Heartbeat Interfaces</td>
-<td>vtnet2</td>
+<td>port7, port8</td>
 </tr>
 <tr>
 <td>Heartbeat Connection</td>
-<td>Direct cables (load balance) when nic3 is a direct cable between the hosts; <strong>Switch without LACP (failover in port order)</strong> when the heartbeat runs through a physical switch</td>
+<td>Direct cables (load balance)</td>
 </tr>
 <tr>
 <td>Monitor Interfaces</td>
@@ -4132,86 +4035,27 @@ its own, and must not be reachable from other machines.</p>
 </tr>
 </tbody>
 </table>
-<p>Then follow <a href="../setup/">Set up a cluster</a> from step 2.</p>
-<h3 id="placement">Placement<a class="headerlink" href="#placement" title="Permanent link">¶</a></h3>
-<p>Keep the two virtual machines on different hosts at all times. If the
-hypervisor moves virtual machines automatically, add a rule that keeps them
-apart (an anti-affinity rule), for example:</p>
+<h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">¶</a></h2>
 <ul>
-<li>VMware vSphere DRS: a VM/Host rule of the type <em>Separate Virtual Machines</em>
-  with fw-a and fw-b;</li>
-<li>Microsoft failover clustering: the same anti-affinity class name on both
-  virtual machines;</li>
-<li>Proxmox VE: a High Availability rule that keeps the two virtual machines
-  on different nodes.</li>
+<li>A failed heartbeat cable: the cluster continues on the other cable, no
+  failover.</li>
+<li>A failed LAN or WAN cable on the primary: the monitored interface loses
+  its link and the secondary takes over in less than a second.</li>
+<li>A failed primary: the secondary takes over after about three seconds.</li>
 </ul>
-<h3 id="result">Result<a class="headerlink" href="#result" title="Permanent link">¶</a></h3>
-<ul>
-<li>Host 1 fails or loses power: fw-b stops receiving advertisements from fw-a
-  and takes over after about three seconds.</li>
-<li>The LAN uplink nic2 of host 1 fails: the virtual adapter of fw-a keeps
-  its link (the virtual switch is still up), so a monitored interface does
-  not react. Add a <strong>Remote Link Monitor</strong> target, for example a core switch
-  or the ISP gateway, to cover uplink failures of a host.</li>
-</ul>
-<h3 id="why-it-works">Why it works<a class="headerlink" href="#why-it-works" title="Permanent link">¶</a></h3>
-<p>The virtual adapter of a virtual machine stays up when the physical uplink
-of its host fails, so link loss is only seen for failures inside the virtual
-machine. A remote link monitor tests the whole path through the host's
-uplink and reacts when that path breaks.</p>
-<h2 id="one-host">One host<a class="headerlink" href="#one-host" title="Permanent link">¶</a></h2>
-<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../../assets/diagrams/high-availability/vm-one-host.svg" data-title="Cluster of two virtual machines on one host: fw-a and fw-b share the virtual switches WAN and LAN and are connected by the internal virtual switch HA" data-desc-position="bottom"><img alt="Cluster of two virtual machines on one host: fw-a and fw-b share the virtual switches WAN and LAN and are connected by the internal virtual switch HA" src="../../../assets/diagrams/high-availability/vm-one-host.svg"></a></p>
-<h3 id="configuration-example_1">Configuration example<a class="headerlink" href="#configuration-example_1" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>Virtual switch</th>
-<th>Uplink</th>
-<th>Adapters</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>vSwitch WAN</td>
-<td>nic1 to the internet connection</td>
-<td>vtnet1 of fw-a and fw-b</td>
-</tr>
-<tr>
-<td>vSwitch LAN</td>
-<td>nic2 to the LAN switch</td>
-<td>vtnet0 of fw-a and fw-b</td>
-</tr>
-<tr>
-<td>vSwitch HA</td>
-<td>none (internal)</td>
-<td>vtnet2 of fw-a and fw-b</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Heartbeat Connection</strong>: <em>Direct cables (load balance)</em>. The internal
-virtual switch never loses a link, so a monitored interface reacts only when
-an adapter of a virtual machine is disconnected.</p>
-<h3 id="result_1">Result<a class="headerlink" href="#result_1" title="Permanent link">¶</a></h3>
-<p>A failed or stopped virtual machine, or one being updated, is replaced by
-the other within seconds. A failure of the host stops both.</p>
-<h2 id="live-migration-and-snapshots">Live migration and snapshots<a class="headerlink" href="#live-migration-and-snapshots" title="Permanent link">¶</a></h2>
-<ul>
-<li>Move the <strong>secondary</strong> when a firewall virtual machine must be migrated.
-  A live migration of the primary pauses it briefly; a pause of more than
-  about three seconds makes the secondary take over. To move the primary,
-  first use <strong>Fail over to another unit</strong> on <strong>System &gt; High Availability</strong>,
-  migrate it, then <strong>Undo failover</strong>.</li>
-<li>Restoring a snapshot of a unit takes that unit back to an older
-  configuration. When it is secondary, it receives the current
-  configuration from the primary again. Restore a snapshot of the primary
-  only when you want the cluster to return to that configuration.</li>
-</ul>
+<h2 id="why-it-works">Why it works<a class="headerlink" href="#why-it-works" title="Permanent link">¶</a></h2>
+<p>On a direct cable both ends lose the link at the same moment, so neither
+unit keeps sending on a dead cable. Through a switch this is different (see <a href="../switched/">Switched</a>), which is why <em>Direct cables (load balance)</em> is only for cables that
+run from unit to unit.</p>
+<p>Use two heartbeat cables. If every heartbeat link fails while both units
+are running, they no longer see each other and both take the primary role:
+both answer for the cluster addresses, and traffic is disturbed until a
+heartbeat link is back. Two cables on different ports make this unlikely.</p>
 <h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="../">High Availability overview</a></li>
-<li><a href="../setup/">Set up a cluster</a></li>
-<li><a href="../topologies/">Topologies</a></li>
-<li><a href="../../../getting-started/install/">Install Boundgate</a></li>
+<li><a href="../">Topologies overview</a></li>
+<li><a href="../../setup/">Set up a cluster</a></li>
+<li><a href="../../monitoring/">Monitoring and failover</a></li>
 </ul>
 
 
@@ -4248,7 +4092,7 @@ the other within seconds. A failure of the host stops both.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../topologies/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Topologies">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Topologies">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -4265,13 +4109,13 @@ the other within seconds. A failure of the host stops both.</p>
         
         
           
-          <a href="../monitoring/" class="md-footer__link md-footer__link--next" aria-label="Next: Monitoring and failover">
+          <a href="../switched/" class="md-footer__link md-footer__link--next" aria-label="Next: Switched">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Monitoring and failover
+                Switched
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -4336,11 +4180,11 @@ the other within seconds. A failure of the host stops both.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "content.action.edit", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
 

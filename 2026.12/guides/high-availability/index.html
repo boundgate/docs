@@ -2948,15 +2948,93 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="topologies/" class="md-nav__link">
+    
+    
+      
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="topologies/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
     Topologies
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9_3" id="__nav_3_9_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Topologies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="topologies/same-rack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same rack
   
 
     
@@ -2977,14 +3055,190 @@
   
   
     <li class="md-nav__item">
-      <a href="virtual-machines/" class="md-nav__link">
+      <a href="topologies/switched/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Virtual machines
+    Switched
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="topologies/two-isps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two ISPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="topologies/mlag-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLAG core with two ISPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="topologies/vm-two-hosts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machines on two hosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="topologies/vm-one-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machines on one host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="topologies/virtual-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtual machine requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DHCP on a cluster
   
 
     
@@ -3799,11 +4053,11 @@ monitored link or can no longer reach the internet.</p>
 </tr>
 <tr>
 <td><a href="topologies/">Topologies</a></td>
-<td>Direct heartbeat cables, switches and switch stacks, two internet connections, DHCP on a cluster</td>
+<td>Which design to use for what you have, and one page per topology: same rack, switched, two ISPs, MLAG core with two ISPs, virtual machines on two hosts or one host</td>
 </tr>
 <tr>
-<td><a href="virtual-machines/">Virtual machines</a></td>
-<td>Both units as virtual machines on one or two hosts: virtual switch settings, heartbeat network, placement</td>
+<td><a href="dhcp/">DHCP on a cluster</a></td>
+<td>DHCP server and router advertisements on the primary, leases and reservations after a failover</td>
 </tr>
 <tr>
 <td><a href="monitoring/">Monitoring and failover</a></td>
@@ -3979,7 +4233,7 @@ failover</a>).</p>
 <h3 id="services-on-the-primary-only">Services on the primary only<a class="headerlink" href="#services-on-the-primary-only" title="Permanent link">¶</a></h3>
 <p>The DHCP server and the IPv6 router advertisements of the interfaces run on
 the primary only; the secondary starts them when it becomes primary. See
-<a href="topologies/#dhcp-on-a-cluster">DHCP on a cluster</a>.</p>
+<a href="dhcp/">DHCP on a cluster</a>.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">¶</a></h2>
 <ul>
 <li>Two units with the same port names: the same appliance model, or virtual
